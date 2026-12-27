@@ -1,5 +1,5 @@
 /* Aufbau und Aktualisierung der Ansicht – Methoden der Klasse ReolinkAppCard */
-import { BTN_DEFAULT, DOMAIN_ICON, EVT, Q, Q_ORDER } from '../constants.js';
+import { BTN_DEFAULT, DOMAIN_ICON, EVT, ORDER_DEFAULT, Q, Q_ORDER } from '../constants.js';
 import { modeIcon } from '../entities.js';
 import { LOCALES, STR } from '../i18n.js';
 import { RAC_CSS } from '../styles.js';
@@ -373,6 +373,34 @@ export default {
     });
   },
 
+  /* Option order: Reihenfolge der Bereiche (Kameraauswahl, Modus, Kamerabild, Live/Wiedergabe, Bedienpanel).
+     Ungültige Namen fallen weg, fehlende kommen in der Standard-Reihenfolge hinten dazu. null = Standard */
+  _order() {
+    const o = this._config.order;
+    if (!Array.isArray(o)) return null;
+    const list = [...new Set(o.map((x) => String(x).toLowerCase()).filter((x) => ORDER_DEFAULT.includes(x)))];
+    ORDER_DEFAULT.forEach((x) => { if (!list.includes(x)) list.push(x); });
+    return list.join() === ORDER_DEFAULT.join() ? null : list;
+  },
+
+  /* Reihenfolge anwenden: untereinander über flex-order, mit Seitenleiste über die Zeilen der Bildspalte */
+  _applyOrder(card, side) {
+    const list = this._order();
+    const $ = this.$, root = this.shadowRoot;
+    const PARTS = { tabs: [root.querySelector('.top')], mode: [$('hub')], camera: [$('warns'), $('stage')], switch: [root.querySelector('.seg')], controls: [root.querySelector('.barwrap'), $('backlive'), $('ptz')] };
+    card.classList.toggle('ordered', !!list && !side);
+    let row = 2;
+    ORDER_DEFAULT.forEach((k) => PARTS[k].forEach((el) => { if (el) { el.style.order = ''; el.style.gridRow = ''; } }));
+    if (!list) return;
+    list.forEach((k, i) => PARTS[k].forEach((el, j) => {
+      if (!el) return;
+      if (!side) { el.style.order = String(10 + i * 10 + j); return; }
+      // Seitenleiste: Live/Wiedergabe steht in der Seitenleiste; „Zurück zum Livebild“ bleibt, wo es ist
+      if (k === 'switch' || el.id === 'backlive') return;
+      el.style.gridRow = String(row++);
+    }));
+  },
+
   _update() {
     if (!this._built || !this._hass) return;
     if (this.shadowRoot.querySelector('ha-card').dataset.layout === undefined) this._applyLayout();
@@ -572,7 +600,10 @@ export default {
       $('pedge').classList.toggle('left', left);
       $('pedge').querySelector('ha-icon').setAttribute('icon', left ? 'mdi:chevron-right' : 'mdi:chevron-left');
     }
-    $('pane-live').style.display = side ? 'contents' : this._mode === 'live' ? '' : 'none';
+    // Mit eigener Reihenfolge stehen Bedienpanel & Co. direkt in der Karte (sonst könnten sie nicht nach oben)
+    const ordered = !side && !!this._order();
+    $('pane-live').style.display = side ? 'contents' : this._mode === 'live' ? (ordered ? 'contents' : '') : 'none';
+    this._applyOrder(root.querySelector('ha-card'), side);
     $('pane-play').style.display = side ? (pan === 'events' ? '' : 'none') : this._mode === 'play' ? '' : 'none';
 
     if (side) {

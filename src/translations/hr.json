@@ -299,6 +299,14 @@
     "cs_theme": "Kao tema Home Assistanta (svijetla ili tamna)",
     "cs_custom": "Vlastite boje",
     "controls_color": "Boja upravljačke ploče",
-    "controls_icon_color": "Boja ikona"
+    "controls_icon_color": "Boja ikona",
+    "order": "Redoslijed",
+    "order_sub": "Redoslijed područja odozgo prema dolje",
+    "order_hint": "Pomičite područja strelicama. Postavke i snimke uvijek ostaju dolje. S bočnom trakom (široka kartica) redoslijed vrijedi za stupac sa slikom.",
+    "order_tabs": "Odabir kamere",
+    "order_mode": "Način scene i SD kartica",
+    "order_camera": "Slika kamere",
+    "order_switch": "Uživo / Reprodukcija",
+    "order_controls": "Upravljačka ploča"
   }
 }

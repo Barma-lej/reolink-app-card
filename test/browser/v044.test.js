@@ -122,3 +122,73 @@ test('controls_style im Editor: Farbwähler nur bei „Eigene Farben“, Farben 
   assert.deepEqual(c.errors, []);
   await c.close();
 });
+
+/* ---------- Reihenfolge der Bereiche (order) ---------- */
+const ORD_STATES = { ...CAM_STATES, 'siren.garten_sirene': 'off', 'select.reolink_hub_szenenmodus': ['home', { options: ['off', 'disarm', 'home', 'away'] }], 'sensor.reolink_hub_sd_0_speicher': ['37', { unit_of_measurement: '%' }], 'switch.garten_aufzeichnen': 'on' };
+const ordCfg = (extra = {}) => ({ cameras: [{ name: 'Garten', prefix: 'garten', media_name: 'Garten' }, { name: 'Eingang', prefix: 'eingang' }], auto_live: false, ...extra });
+const tops = (c) => c.run(() => {
+  const r = window.__card.shadowRoot, y = (el) => Math.round(el.getBoundingClientRect().top);
+  const parts = { tabs: r.querySelector('.top'), mode: r.getElementById('hub'), camera: r.getElementById('stage'), switch: r.querySelector('.seg'), controls: r.getElementById('ctrls'), settings: r.getElementById('more') };
+  return Object.entries(parts).filter(([, el]) => el && el.getBoundingClientRect().height > 0).sort((a, b) => y(a[1]) - y(b[1])).map(([k]) => k);
+});
+
+test('order: Bereiche in eigener Reihenfolge, Standard unverändert, ungültige Namen fallen weg', async () => {
+  let c = await openCard(browser, server, { config: ordCfg(), hass: { states: ORD_STATES, mediaCameras: ['Garten'], files: ['08:00:00 0:00:30 Person'] } });
+  assert.deepEqual(await tops(c), ['tabs', 'mode', 'camera', 'switch', 'controls', 'settings']);
+  assert.equal(await c.run(() => window.__card.shadowRoot.querySelector('ha-card').classList.contains('ordered')), false);
+  await c.close();
+
+  c = await openCard(browser, server, { config: ordCfg({ order: ['controls', 'camera', 'quatsch', 'tabs'] }), hass: { states: ORD_STATES, mediaCameras: ['Garten'], files: ['08:00:00 0:00:30 Person'] } });
+  assert.deepEqual(await tops(c), ['controls', 'camera', 'tabs', 'mode', 'switch', 'settings'], 'fehlende hinten, Einstellungen bleiben unten');
+  // Wiedergabe: Bedienpanel weg, Aufnahmen unten
+  await c.click('#m-play');
+  await wait(400);
+  const t = await tops(c);
+  assert.ok(!t.includes('controls'));
+  assert.deepEqual(t, ['camera', 'tabs', 'mode', 'switch']);
+  const below = await c.run(() => { const r = window.__card.shadowRoot; return r.getElementById('pane-play').getBoundingClientRect().top >= r.querySelector('.seg').getBoundingClientRect().bottom - 1; });
+  assert.ok(below, 'Aufnahmen unter allem');
+  assert.deepEqual(c.errors, []);
+  await c.close();
+});
+
+test('order mit Seitenleiste: Reihenfolge in der Bildspalte', async () => {
+  const c = await openCard(browser, server, { config: ordCfg({ order: ['camera', 'controls', 'tabs', 'mode'] }), hass: { states: ORD_STATES, mediaCameras: ['Garten'], files: ['08:00:00 0:00:30 Person'] } });
+  await c.page.setViewportSize({ width: 1140, height: 900 });
+  await c.run(() => { document.getElementById('wrap').style.width = '1100px'; });
+  await wait(600);
+  assert.equal(await c.run(() => window.__card.shadowRoot.querySelector('ha-card').dataset.layout), 'right');
+  const t = (await tops(c)).filter((k) => k !== 'switch' && k !== 'settings');
+  assert.deepEqual(t, ['camera', 'controls', 'tabs', 'mode']);
+  // Zurück auf schmal: wieder untereinander in derselben Reihenfolge
+  await c.run(() => { document.getElementById('wrap').style.width = '420px'; });
+  await wait(600);
+  assert.deepEqual(await tops(c), ['camera', 'controls', 'tabs', 'mode', 'switch', 'settings']);
+  assert.deepEqual(c.errors, []);
+  await c.close();
+});
+
+test('order im Editor: Pfeile verschieben, Standard wird nicht gespeichert', async () => {
+  const c = await openCard(browser, server, { config: ordCfg(), hass: { states: ORD_STATES } });
+  await c.run(async (cfg) => {
+    const ed = document.createElement('reolink-app-card-editor');
+    document.body.appendChild(ed);
+    ed.hass = window.__hass;
+    ed.addEventListener('config-changed', (e) => { window.__edCfg = e.detail.config; ed.setConfig(e.detail.config); });
+    ed.setConfig(cfg);
+    await new Promise((r) => setTimeout(r, 100));
+    window.__ed = ed;
+  }, ordCfg());
+  const rows = () => c.run(() => [...window.__ed.shadowRoot.querySelectorAll('#ord .brow')].map((r) => r.dataset.o));
+  const tapOrd = (k, a) => c.run(([key, act]) => window.__ed.shadowRoot.querySelector(`#ord .brow[data-o="${key}"] button[data-a="${act}"]`).click(), [k, a]);
+  assert.deepEqual(await rows(), ['tabs', 'mode', 'camera', 'switch', 'controls']);
+  await tapOrd('controls', 'up');
+  await wait(100);
+  assert.deepEqual(await c.run(() => window.__edCfg.order), ['tabs', 'mode', 'camera', 'controls', 'switch']);
+  assert.deepEqual(await rows(), ['tabs', 'mode', 'camera', 'controls', 'switch']);
+  await tapOrd('controls', 'down');
+  await wait(100);
+  assert.equal(await c.run(() => window.__edCfg.order), undefined);
+  assert.deepEqual(c.errors, []);
+  await c.close();
+});

@@ -299,6 +299,14 @@
     "cs_theme": "Comme le thème de Home Assistant (clair ou sombre)",
     "cs_custom": "Couleurs personnalisées",
     "controls_color": "Couleur du panneau",
-    "controls_icon_color": "Couleur des icônes"
+    "controls_icon_color": "Couleur des icônes",
+    "order": "Ordre",
+    "order_sub": "Ordre des zones de haut en bas",
+    "order_hint": "Déplacez les zones avec les flèches. Les réglages et les enregistrements restent toujours en bas. Avec une barre latérale (carte large), l’ordre s’applique à la colonne de l’image.",
+    "order_tabs": "Choix de la caméra",
+    "order_mode": "Mode de scène et carte SD",
+    "order_camera": "Image de la caméra",
+    "order_switch": "Direct / Lecture",
+    "order_controls": "Panneau de commande"
   }
 }

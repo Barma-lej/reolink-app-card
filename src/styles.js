@@ -288,6 +288,10 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .msg { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 18px; color: var(--secondary-text-color); font-size: 14px; }
 
 /* ---------- Querformat (breite Karte) ---------- */
+/* Option order: Bereiche untereinander in eigener Reihenfolge (Einstellungen und Aufnahmen bleiben unten) */
+ha-card.ordered { display: flex; flex-direction: column; }
+ha-card.ordered > .testbar { order: 0; }
+ha-card.ordered > .phead, ha-card.ordered .more, ha-card.ordered .settings, ha-card.ordered > #pane-play { order: 100; }
 ha-card.lay-side, ha-card.lay-bottom { --bar-max: 560px; }
 ha-card.lay-side .barwrap, ha-card.lay-bottom .barwrap { box-sizing: border-box; max-width: var(--bar-max); width: 100%; margin-left: auto; margin-right: auto; }
 ha-card.lay-side { display: grid; align-items: start; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr); }

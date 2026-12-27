@@ -50,6 +50,9 @@ export const DET = ['person', 'vehicle', 'animal', 'motion'];
 
 export const SPEEDS = [1, 1.5, 2, 4, 0.5];
 
+/* Bereiche der Karte, deren Reihenfolge sich mit der Option order ändern lässt (von oben nach unten) */
+export const ORDER_DEFAULT = ['tabs', 'mode', 'camera', 'switch', 'controls'];
+
 /* Eingebaute Knöpfe der Steuerleiste in der Standard-Reihenfolge (Option buttons, auch pro Kamera) */
 export const BTN_DEFAULT = ['talk', 'reply', 'siren', 'light', 'rec', 'privacy', 'snap', 'ptz', 'q'];
 /* Bezeichnung der eingebauten Knöpfe (Schlüssel der Übersetzungen) */

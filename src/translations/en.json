@@ -299,6 +299,14 @@
     "cs_theme": "Like the Home Assistant theme (light or dark)",
     "cs_custom": "Own colours",
     "controls_color": "Control panel colour",
-    "controls_icon_color": "Icon colour"
+    "controls_icon_color": "Icon colour",
+    "order": "Order",
+    "order_sub": "Order of the areas from top to bottom",
+    "order_hint": "Move the areas with the arrows. Settings and recordings always stay at the bottom. With a sidebar (wide card), the order applies to the column with the picture.",
+    "order_tabs": "Camera selection",
+    "order_mode": "Scene mode and SD card",
+    "order_camera": "Camera picture",
+    "order_switch": "Live / Playback",
+    "order_controls": "Control panel"
   }
 }

@@ -299,6 +299,14 @@
     "cs_theme": "Jak motyw Home Assistant (jasny lub ciemny)",
     "cs_custom": "Własne kolory",
     "controls_color": "Kolor panelu sterowania",
-    "controls_icon_color": "Kolor ikon"
+    "controls_icon_color": "Kolor ikon",
+    "order": "Kolejność",
+    "order_sub": "Kolejność obszarów od góry do dołu",
+    "order_hint": "Przesuwaj obszary strzałkami. Ustawienia i nagrania zawsze zostają na dole. Z panelem bocznym (szeroka karta) kolejność dotyczy kolumny z obrazem.",
+    "order_tabs": "Wybór kamery",
+    "order_mode": "Tryb sceny i karta SD",
+    "order_camera": "Obraz kamery",
+    "order_switch": "Na żywo / Odtwarzanie",
+    "order_controls": "Panel sterowania"
   }
 }

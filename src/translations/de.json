@@ -299,6 +299,14 @@
     "cs_theme": "Wie das Design von Home Assistant (hell oder dunkel)",
     "cs_custom": "Eigene Farben",
     "controls_color": "Farbe des Bedienpanels",
-    "controls_icon_color": "Farbe der Symbole"
+    "controls_icon_color": "Farbe der Symbole",
+    "order": "Reihenfolge",
+    "order_sub": "Reihenfolge der Bereiche von oben nach unten",
+    "order_hint": "Bereiche mit den Pfeilen verschieben. Einstellungen und Aufnahmen bleiben immer unten. Mit Seitenleiste (breite Karte) gilt die Reihenfolge in der Spalte mit dem Bild.",
+    "order_tabs": "Kameraauswahl",
+    "order_mode": "Szenenmodus und SD-Karte",
+    "order_camera": "Kamerabild",
+    "order_switch": "Live / Wiedergabe",
+    "order_controls": "Bedienpanel"
   }
 }

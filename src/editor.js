@@ -1,5 +1,5 @@
 /* Visueller Editor der Karte */
-import { BTN_DEFAULT, BTN_LABEL, EVT_ORDER, Q, Q_BASE } from './constants.js';
+import { BTN_DEFAULT, BTN_LABEL, EVT_ORDER, ORDER_DEFAULT, Q, Q_BASE } from './constants.js';
 import { detectCameras, hasSecondLens, lensOf, needsEntity, otherCameras, prefixOf } from './entities.js';
 import { ED_LABELS, STR, pickLang } from './i18n.js';
 import { esc } from './util.js';
@@ -160,7 +160,7 @@ export class ReolinkAppCardEditor extends HTMLElement {
     if (!this._openCams) this._openCams = new Set(this._config.cameras.length === 1 ? [0] : []);
     this.shadowRoot.innerHTML = `<style>
       .cams { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 12px; }
-      #btnbox { margin-top: 12px; }
+      #btnbox, #ordbox { margin-top: 12px; }
       .cam { border: 1px solid var(--divider-color); border-radius: 12px; }
       .ch { display: flex; align-items: center; gap: 8px; padding: 10px 12px; cursor: pointer; user-select: none; }
       .ch .tt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -188,7 +188,9 @@ export class ReolinkAppCardEditor extends HTMLElement {
     <h3>${L.cameras}</h3><div class="cams" id="cams"></div><button class="add" id="add">+ ${L.add}</button>
     <h3>${L.general}</h3><div id="gen"></div>
     <div class="cam${this._openBtns ? ' open' : ''}" id="btnbox"><div class="ch" id="btnhead"><span class="chev">›</span><span class="tt"><b>${L.buttons}</b><small>${L.buttons_sub}</small></span></div>
-      <div class="cb"><p class="hint">${L.buttons_hint}</p><div id="btns"></div></div></div>`;
+      <div class="cb"><p class="hint">${L.buttons_hint}</p><div id="btns"></div></div></div>
+    <div class="cam${this._openOrder ? ' open' : ''}" id="ordbox"><div class="ch" id="ordhead"><span class="chev">›</span><span class="tt"><b>${L.order}</b><small>${L.order_sub}</small></span></div>
+      <div class="cb"><p class="hint">${L.order_hint}</p><div class="btns" id="ord"></div></div></div>`;
     const label = (s) => L[s.name] || s.name;
 
     const cams = this.shadowRoot.getElementById('cams');
@@ -326,6 +328,32 @@ export class ReolinkAppCardEditor extends HTMLElement {
       this._openBtns = !this._openBtns;
       this.shadowRoot.getElementById('btnbox').classList.toggle('open', this._openBtns);
     };
+    // Reihenfolge der Bereiche (Option order); gespeichert nur, wenn sie vom Standard abweicht
+    this.shadowRoot.getElementById('ordhead').onclick = () => {
+      this._openOrder = !this._openOrder;
+      this.shadowRoot.getElementById('ordbox').classList.toggle('open', this._openOrder);
+    };
+    const cur = Array.isArray(this._config.order) ? this._config.order.filter((x) => ORDER_DEFAULT.includes(x)) : [];
+    const ord = [...new Set(cur), ...ORDER_DEFAULT.filter((x) => !cur.includes(x))];
+    const ordBox = this.shadowRoot.getElementById('ord');
+    ord.forEach((k, i) => {
+      const row = document.createElement('div');
+      row.className = 'brow';
+      row.dataset.o = k;
+      row.innerHTML = `<div class="bh"><span class="bl">${esc(L[`order_${k}`] || k)}</span>
+        <button data-a="up" title="${L.up}" ${i ? '' : 'disabled'}>↑</button><button data-a="down" title="${L.down}" ${i < ord.length - 1 ? '' : 'disabled'}>↓</button></div>`;
+      row.querySelectorAll('button').forEach((btn) => {
+        btn.onclick = () => {
+          const next = [...ord], j = btn.dataset.a === 'up' ? i - 1 : i + 1;
+          [next[i], next[j]] = [next[j], next[i]];
+          const cfg = { ...this._config };
+          if (next.join() === ORDER_DEFAULT.join()) delete cfg.order; else cfg.order = next;
+          this._changed(cfg);
+          this._render();
+        };
+      });
+      ordBox.appendChild(row);
+    });
     // Bedienpanel der Karte (gilt für alle Kameras ohne eigenes Bedienpanel)
     const cardBtns = Array.isArray(this._config.buttons) ? this._config.buttons : BTN_DEFAULT;
     this.shadowRoot.getElementById('btns').appendChild(this._btnEditor(cardBtns, (next) => {

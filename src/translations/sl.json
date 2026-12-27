@@ -299,6 +299,14 @@
     "cs_theme": "Kot tema Home Assistanta (svetla ali temna)",
     "cs_custom": "Lastne barve",
     "controls_color": "Barva nadzorne plošče",
-    "controls_icon_color": "Barva ikon"
+    "controls_icon_color": "Barva ikon",
+    "order": "Vrstni red",
+    "order_sub": "Vrstni red območij od zgoraj navzdol",
+    "order_hint": "Območja premikajte s puščicami. Nastavitve in posnetki vedno ostanejo spodaj. S stransko vrstico (široka kartica) vrstni red velja za stolpec s sliko.",
+    "order_tabs": "Izbira kamere",
+    "order_mode": "Način scene in kartica SD",
+    "order_camera": "Slika kamere",
+    "order_switch": "V živo / Predvajanje",
+    "order_controls": "Nadzorna plošča"
   }
 }

@@ -551,7 +551,15 @@
       cs_theme: "Wie das Design von Home Assistant (hell oder dunkel)",
       cs_custom: "Eigene Farben",
       controls_color: "Farbe des Bedienpanels",
-      controls_icon_color: "Farbe der Symbole"
+      controls_icon_color: "Farbe der Symbole",
+      order: "Reihenfolge",
+      order_sub: "Reihenfolge der Bereiche von oben nach unten",
+      order_hint: "Bereiche mit den Pfeilen verschieben. Einstellungen und Aufnahmen bleiben immer unten. Mit Seitenleiste (breite Karte) gilt die Reihenfolge in der Spalte mit dem Bild.",
+      order_tabs: "Kameraauswahl",
+      order_mode: "Szenenmodus und SD-Karte",
+      order_camera: "Kamerabild",
+      order_switch: "Live / Wiedergabe",
+      order_controls: "Bedienpanel"
     }
   };
 
@@ -857,7 +865,15 @@
       cs_theme: "Like the Home Assistant theme (light or dark)",
       cs_custom: "Own colours",
       controls_color: "Control panel colour",
-      controls_icon_color: "Icon colour"
+      controls_icon_color: "Icon colour",
+      order: "Order",
+      order_sub: "Order of the areas from top to bottom",
+      order_hint: "Move the areas with the arrows. Settings and recordings always stay at the bottom. With a sidebar (wide card), the order applies to the column with the picture.",
+      order_tabs: "Camera selection",
+      order_mode: "Scene mode and SD card",
+      order_camera: "Camera picture",
+      order_switch: "Live / Playback",
+      order_controls: "Control panel"
     }
   };
 
@@ -1163,7 +1179,15 @@
       cs_theme: "Comme le thème de Home Assistant (clair ou sombre)",
       cs_custom: "Couleurs personnalisées",
       controls_color: "Couleur du panneau",
-      controls_icon_color: "Couleur des icônes"
+      controls_icon_color: "Couleur des icônes",
+      order: "Ordre",
+      order_sub: "Ordre des zones de haut en bas",
+      order_hint: "Déplacez les zones avec les flèches. Les réglages et les enregistrements restent toujours en bas. Avec une barre latérale (carte large), l’ordre s’applique à la colonne de l’image.",
+      order_tabs: "Choix de la caméra",
+      order_mode: "Mode de scène et carte SD",
+      order_camera: "Image de la caméra",
+      order_switch: "Direct / Lecture",
+      order_controls: "Panneau de commande"
     }
   };
 
@@ -1469,7 +1493,15 @@
       cs_theme: "Kao tema Home Assistanta (svijetla ili tamna)",
       cs_custom: "Vlastite boje",
       controls_color: "Boja upravljačke ploče",
-      controls_icon_color: "Boja ikona"
+      controls_icon_color: "Boja ikona",
+      order: "Redoslijed",
+      order_sub: "Redoslijed područja odozgo prema dolje",
+      order_hint: "Pomičite područja strelicama. Postavke i snimke uvijek ostaju dolje. S bočnom trakom (široka kartica) redoslijed vrijedi za stupac sa slikom.",
+      order_tabs: "Odabir kamere",
+      order_mode: "Način scene i SD kartica",
+      order_camera: "Slika kamere",
+      order_switch: "Uživo / Reprodukcija",
+      order_controls: "Upravljačka ploča"
     }
   };
 
@@ -1775,7 +1807,15 @@
       cs_theme: "Jak motyw Home Assistant (jasny lub ciemny)",
       cs_custom: "Własne kolory",
       controls_color: "Kolor panelu sterowania",
-      controls_icon_color: "Kolor ikon"
+      controls_icon_color: "Kolor ikon",
+      order: "Kolejność",
+      order_sub: "Kolejność obszarów od góry do dołu",
+      order_hint: "Przesuwaj obszary strzałkami. Ustawienia i nagrania zawsze zostają na dole. Z panelem bocznym (szeroka karta) kolejność dotyczy kolumny z obrazem.",
+      order_tabs: "Wybór kamery",
+      order_mode: "Tryb sceny i karta SD",
+      order_camera: "Obraz kamery",
+      order_switch: "Na żywo / Odtwarzanie",
+      order_controls: "Panel sterowania"
     }
   };
 
@@ -2081,7 +2121,15 @@
       cs_theme: "Kot tema Home Assistanta (svetla ali temna)",
       cs_custom: "Lastne barve",
       controls_color: "Barva nadzorne plošče",
-      controls_icon_color: "Barva ikon"
+      controls_icon_color: "Barva ikon",
+      order: "Vrstni red",
+      order_sub: "Vrstni red območij od zgoraj navzdol",
+      order_hint: "Območja premikajte s puščicami. Nastavitve in posnetki vedno ostanejo spodaj. S stransko vrstico (široka kartica) vrstni red velja za stolpec s sliko.",
+      order_tabs: "Izbira kamere",
+      order_mode: "Način scene in kartica SD",
+      order_camera: "Slika kamere",
+      order_switch: "V živo / Predvajanje",
+      order_controls: "Nadzorna plošča"
     }
   };
 
@@ -2130,6 +2178,7 @@
   var EVT_ORDER = ["doorbell", "person", "vehicle", "animal", "package", "face", "smart", "crying", "motion", "other"];
   var DET = ["person", "vehicle", "animal", "motion"];
   var SPEEDS = [1, 1.5, 2, 4, 0.5];
+  var ORDER_DEFAULT = ["tabs", "mode", "camera", "switch", "controls"];
   var BTN_DEFAULT = ["talk", "reply", "siren", "light", "rec", "privacy", "snap", "ptz", "q"];
   var BTN_LABEL = { talk: "talk", reply: "quick_reply", siren: "siren", light: "spotlight", rec: "manual_record", privacy: "privacy", snap: "snapshot", ptz: "ptz", q: "quality" };
   var DOMAIN_ICON = {
@@ -5835,6 +5884,10 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .msg { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 18px; color: var(--secondary-text-color); font-size: 14px; }
 
 /* ---------- Querformat (breite Karte) ---------- */
+/* Option order: Bereiche untereinander in eigener Reihenfolge (Einstellungen und Aufnahmen bleiben unten) */
+ha-card.ordered { display: flex; flex-direction: column; }
+ha-card.ordered > .testbar { order: 0; }
+ha-card.ordered > .phead, ha-card.ordered .more, ha-card.ordered .settings, ha-card.ordered > #pane-play { order: 100; }
 ha-card.lay-side, ha-card.lay-bottom { --bar-max: 560px; }
 ha-card.lay-side .barwrap, ha-card.lay-bottom .barwrap { box-sizing: border-box; max-width: var(--bar-max); width: 100%; margin-left: auto; margin-right: auto; }
 ha-card.lay-side { display: grid; align-items: start; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr); }
@@ -6384,6 +6437,41 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         }
       });
     },
+    /* Option order: Reihenfolge der Bereiche (Kameraauswahl, Modus, Kamerabild, Live/Wiedergabe, Bedienpanel).
+       Ungültige Namen fallen weg, fehlende kommen in der Standard-Reihenfolge hinten dazu. null = Standard */
+    _order() {
+      const o = this._config.order;
+      if (!Array.isArray(o)) return null;
+      const list = [...new Set(o.map((x) => String(x).toLowerCase()).filter((x) => ORDER_DEFAULT.includes(x)))];
+      ORDER_DEFAULT.forEach((x) => {
+        if (!list.includes(x)) list.push(x);
+      });
+      return list.join() === ORDER_DEFAULT.join() ? null : list;
+    },
+    /* Reihenfolge anwenden: untereinander über flex-order, mit Seitenleiste über die Zeilen der Bildspalte */
+    _applyOrder(card, side) {
+      const list = this._order();
+      const $ = this.$, root = this.shadowRoot;
+      const PARTS = { tabs: [root.querySelector(".top")], mode: [$("hub")], camera: [$("warns"), $("stage")], switch: [root.querySelector(".seg")], controls: [root.querySelector(".barwrap"), $("backlive"), $("ptz")] };
+      card.classList.toggle("ordered", !!list && !side);
+      let row = 2;
+      ORDER_DEFAULT.forEach((k) => PARTS[k].forEach((el) => {
+        if (el) {
+          el.style.order = "";
+          el.style.gridRow = "";
+        }
+      }));
+      if (!list) return;
+      list.forEach((k, i) => PARTS[k].forEach((el, j) => {
+        if (!el) return;
+        if (!side) {
+          el.style.order = String(10 + i * 10 + j);
+          return;
+        }
+        if (k === "switch" || el.id === "backlive") return;
+        el.style.gridRow = String(row++);
+      }));
+    },
     _update() {
       if (!this._built || !this._hass) return;
       if (this.shadowRoot.querySelector("ha-card").dataset.layout === void 0) this._applyLayout();
@@ -6556,7 +6644,9 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         $("pedge").classList.toggle("left", left);
         $("pedge").querySelector("ha-icon").setAttribute("icon", left ? "mdi:chevron-right" : "mdi:chevron-left");
       }
-      $("pane-live").style.display = side ? "contents" : this._mode === "live" ? "" : "none";
+      const ordered = !side && !!this._order();
+      $("pane-live").style.display = side ? "contents" : this._mode === "live" ? ordered ? "contents" : "" : "none";
+      this._applyOrder(root.querySelector("ha-card"), side);
       $("pane-play").style.display = side ? pan === "events" ? "" : "none" : this._mode === "play" ? "" : "none";
       if (side) {
         this._updateLivePane();
@@ -7003,7 +7093,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
       if (!this._openCams) this._openCams = new Set(this._config.cameras.length === 1 ? [0] : []);
       this.shadowRoot.innerHTML = `<style>
       .cams { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 12px; }
-      #btnbox { margin-top: 12px; }
+      #btnbox, #ordbox { margin-top: 12px; }
       .cam { border: 1px solid var(--divider-color); border-radius: 12px; }
       .ch { display: flex; align-items: center; gap: 8px; padding: 10px 12px; cursor: pointer; user-select: none; }
       .ch .tt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -7031,7 +7121,9 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
     <h3>${L.cameras}</h3><div class="cams" id="cams"></div><button class="add" id="add">+ ${L.add}</button>
     <h3>${L.general}</h3><div id="gen"></div>
     <div class="cam${this._openBtns ? " open" : ""}" id="btnbox"><div class="ch" id="btnhead"><span class="chev">›</span><span class="tt"><b>${L.buttons}</b><small>${L.buttons_sub}</small></span></div>
-      <div class="cb"><p class="hint">${L.buttons_hint}</p><div id="btns"></div></div></div>`;
+      <div class="cb"><p class="hint">${L.buttons_hint}</p><div id="btns"></div></div></div>
+    <div class="cam${this._openOrder ? " open" : ""}" id="ordbox"><div class="ch" id="ordhead"><span class="chev">›</span><span class="tt"><b>${L.order}</b><small>${L.order_sub}</small></span></div>
+      <div class="cb"><p class="hint">${L.order_hint}</p><div class="btns" id="ord"></div></div></div>`;
       const label = (s) => L[s.name] || s.name;
       const cams = this.shadowRoot.getElementById("cams");
       this._camRefresh = [];
@@ -7207,6 +7299,32 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         this._openBtns = !this._openBtns;
         this.shadowRoot.getElementById("btnbox").classList.toggle("open", this._openBtns);
       };
+      this.shadowRoot.getElementById("ordhead").onclick = () => {
+        this._openOrder = !this._openOrder;
+        this.shadowRoot.getElementById("ordbox").classList.toggle("open", this._openOrder);
+      };
+      const cur = Array.isArray(this._config.order) ? this._config.order.filter((x) => ORDER_DEFAULT.includes(x)) : [];
+      const ord = [...new Set(cur), ...ORDER_DEFAULT.filter((x) => !cur.includes(x))];
+      const ordBox = this.shadowRoot.getElementById("ord");
+      ord.forEach((k, i) => {
+        const row = document.createElement("div");
+        row.className = "brow";
+        row.dataset.o = k;
+        row.innerHTML = `<div class="bh"><span class="bl">${esc(L[`order_${k}`] || k)}</span>
+        <button data-a="up" title="${L.up}" ${i ? "" : "disabled"}>↑</button><button data-a="down" title="${L.down}" ${i < ord.length - 1 ? "" : "disabled"}>↓</button></div>`;
+        row.querySelectorAll("button").forEach((btn) => {
+          btn.onclick = () => {
+            const next = [...ord], j = btn.dataset.a === "up" ? i - 1 : i + 1;
+            [next[i], next[j]] = [next[j], next[i]];
+            const cfg = { ...this._config };
+            if (next.join() === ORDER_DEFAULT.join()) delete cfg.order;
+            else cfg.order = next;
+            this._changed(cfg);
+            this._render();
+          };
+        });
+        ordBox.appendChild(row);
+      });
       const cardBtns = Array.isArray(this._config.buttons) ? this._config.buttons : BTN_DEFAULT;
       this.shadowRoot.getElementById("btns").appendChild(this._btnEditor(cardBtns, (next) => {
         const cfg = { ...this._config };
