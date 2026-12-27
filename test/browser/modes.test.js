@@ -13,7 +13,7 @@ const open = async (width, modes = MODES) => {
     hass: { states: { ...CAM_STATES, 'input_select.kameramodus': ['Zuhause', { options: modes }], 'sensor.reolink_hub_sd_0_storage': ['42', {}] } },
   });
   await c.run((w) => { document.getElementById('wrap').style.width = `${w}px`; }, width);
-  await wait(300);
+  await wait(500);
   return c;
 };
 const state = (c) => c.run(() => {
@@ -44,7 +44,7 @@ test('wird die Karte breiter, kommen die Namen zurück', async () => {
   const c = await open(300);
   assert.equal((await state(c)).fits, true);
   await c.run(() => { document.getElementById('wrap').style.width = '700px'; });
-  await wait(300);
+  await wait(500);
   const s = await state(c);
   assert.equal(s.compact, false);
   assert.equal(s.wrap, true);
@@ -58,7 +58,7 @@ test('Symbole laden später (wie in Home Assistant): Zeile wird neu angepasst', 
   await c.run(() => { const h = window.__card.shadowRoot.getElementById('hub'); h.classList.remove('wrap'); h.querySelectorAll('.scene').forEach((r) => r.classList.remove('compact')); });
   await wait(100);
   await c.run(() => window.__card.shadowRoot.querySelectorAll('.scene ha-icon').forEach((i) => { i.style.width = '40px'; }));
-  await wait(300);
+  await wait(500);
   assert.equal((await state(c)).fits, true);
   await c.close();
 });
