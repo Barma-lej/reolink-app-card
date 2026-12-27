@@ -293,6 +293,12 @@
     "fit_cover": "Remplir la surface (bords coupés, comme l’app Reolink)",
     "playback_start": "Début des clips",
     "start_detection": "À la détection (comme l’app Reolink)",
-    "start_beginning": "Au début du clip"
+    "start_beginning": "Au début du clip",
+    "controls_style": "Couleurs du panneau de commande",
+    "cs_dark": "Sombre (par défaut)",
+    "cs_theme": "Comme le thème de Home Assistant (clair ou sombre)",
+    "cs_custom": "Couleurs personnalisées",
+    "controls_color": "Couleur du panneau",
+    "controls_icon_color": "Couleur des icônes"
   }
 }

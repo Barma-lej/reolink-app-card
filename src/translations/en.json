@@ -293,6 +293,12 @@
     "fit_cover": "Fill the area (edges cropped, like the Reolink app)",
     "playback_start": "Clips start at",
     "start_detection": "At the detection (like the Reolink app)",
-    "start_beginning": "At the beginning of the clip"
+    "start_beginning": "At the beginning of the clip",
+    "controls_style": "Control panel colours",
+    "cs_dark": "Dark (default)",
+    "cs_theme": "Like the Home Assistant theme (light or dark)",
+    "cs_custom": "Own colours",
+    "controls_color": "Control panel colour",
+    "controls_icon_color": "Icon colour"
   }
 }

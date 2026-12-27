@@ -293,6 +293,12 @@
     "fit_cover": "Zapolni površino (robovi obrezani, kot v aplikaciji Reolink)",
     "playback_start": "Posnetki se začnejo",
     "start_detection": "Pri zaznavi (kot v aplikaciji Reolink)",
-    "start_beginning": "Na začetku posnetka"
+    "start_beginning": "Na začetku posnetka",
+    "controls_style": "Barve nadzorne plošče",
+    "cs_dark": "Temno (privzeto)",
+    "cs_theme": "Kot tema Home Assistanta (svetla ali temna)",
+    "cs_custom": "Lastne barve",
+    "controls_color": "Barva nadzorne plošče",
+    "controls_icon_color": "Barva ikon"
   }
 }

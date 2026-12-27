@@ -151,6 +151,7 @@ cameras:
 | `hub_entities`            | –             | Hub-Entitäten einzeln setzen: `scene`, `storage` |
 | `language`                | `auto`        | `auto`, `en`, `de`, `fr`, `hr`, `pl` oder `sl` |
 | `layout`                  | `auto`        | Anordnung bei breiter Karte (ab etwa 760 px): `auto` (Seitenleiste rechts), `right`, `left` oder `bottom`. Schmale Karten und Handys zeigen immer alles untereinander |
+| `controls_style`          | `dark`        | Farben des Bedienpanels (Knopfleiste, PTZ-Steuerkreuz, Menüs): `dark`, `theme` (wie das Design von Home Assistant, hell oder dunkel) oder `custom` mit `controls_color` (Hintergrund) und `controls_icon_color` (Symbole), als Farbname, `#hex` oder `[r, g, b]`. Auch pro Kamera. Aktive Knöpfe bleiben in der Akzentfarbe, Warnungen rot. In einem Design (Theme) lassen sich auch `reolink-controls-background` und `reolink-controls-icon` setzen |
 | `panel`                   | `events`      | Seitenleiste beim ersten Öffnen: `events` (Ereignisse), `settings` (Einstellungen) oder `none` (zugeklappt). Danach gilt die zuletzt auf dem Gerät gewählte |
 | `playback`                | `true`        | `false` blendet den Reiter „Wiedergabe“ aus. Bei Kameras, für die Home Assistant keine Aufnahmen anbietet, geschieht das automatisch |
 | `doorbell_timeout`        | `30`          | Wie lange die Anrufansicht der Klingel bleibt (Sekunden) |

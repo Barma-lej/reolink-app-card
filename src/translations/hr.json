@@ -293,6 +293,12 @@
     "fit_cover": "Ispuni površinu (rubovi izrezani, kao u aplikaciji Reolink)",
     "playback_start": "Isječci počinju",
     "start_detection": "Kod detekcije (kao u aplikaciji Reolink)",
-    "start_beginning": "Na početku isječka"
+    "start_beginning": "Na početku isječka",
+    "controls_style": "Boje upravljačke ploče",
+    "cs_dark": "Tamno (zadano)",
+    "cs_theme": "Kao tema Home Assistanta (svijetla ili tamna)",
+    "cs_custom": "Vlastite boje",
+    "controls_color": "Boja upravljačke ploče",
+    "controls_icon_color": "Boja ikona"
   }
 }

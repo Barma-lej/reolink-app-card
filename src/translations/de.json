@@ -293,6 +293,12 @@
     "fit_cover": "Fläche füllen (Ränder abgeschnitten, wie in der Reolink-App)",
     "playback_start": "Clips starten",
     "start_detection": "An der Erkennung (wie in der Reolink-App)",
-    "start_beginning": "Am Anfang des Clips"
+    "start_beginning": "Am Anfang des Clips",
+    "controls_style": "Farben des Bedienpanels",
+    "cs_dark": "Dunkel (Standard)",
+    "cs_theme": "Wie das Design von Home Assistant (hell oder dunkel)",
+    "cs_custom": "Eigene Farben",
+    "controls_color": "Farbe des Bedienpanels",
+    "controls_icon_color": "Farbe der Symbole"
   }
 }

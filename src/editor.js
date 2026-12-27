@@ -52,6 +52,11 @@ export class ReolinkAppCardEditor extends HTMLElement {
     const others = otherCameras(this._hass);
     others.forEach((o) => camOpts.push({ value: o.entity, label: `${o.name} · ${L.other_cam}` }));
     // Allgemeine Einstellungen in aufklappbaren Unterkategorien (Werte bleiben flach in der Konfiguration)
+    // Farbwähler nur bei „Eigene Farben“ (wird beim Umschalten ein- und ausgeblendet)
+    const colorRow = { type: 'grid', name: '', schema: [
+      { name: 'controls_color', selector: { color_rgb: {} } },
+      { name: 'controls_icon_color', selector: { color_rgb: {} } },
+    ] };
     const group = (key, icon, schema) => ({ type: 'expandable', name: key, flatten: true, title: L[key], icon, schema });
     const general = [
       group('grp_display', 'mdi:monitor-dashboard', [
@@ -63,6 +68,9 @@ export class ReolinkAppCardEditor extends HTMLElement {
           { name: 'start_view', selector: { select: { mode: 'dropdown', options: [{ value: 'single', label: L.start_single }, { value: 'grid', label: L.start_grid }] } } },
           { name: 'grid_columns', selector: { select: { mode: 'dropdown', options: [{ value: 'auto', label: L.auto }, ...['1', '2', '3', '4'].map((v) => ({ value: v, label: v }))] } } },
         ] },
+        // Farben des Bedienpanels: dunkel (Standard), wie das Design oder eigene Farben
+        { name: 'controls_style', selector: { select: { mode: 'dropdown', options: ['dark', 'theme', 'custom'].map((v) => ({ value: v, label: L[`cs_${v}`] })) } } },
+        ...(this._config.controls_style === 'custom' ? [colorRow] : []),
         { name: 'language', selector: { select: { mode: 'dropdown', options: [{ value: 'auto', label: L.auto }, { value: 'en', label: 'English' }, { value: 'de', label: 'Deutsch' }, { value: 'fr', label: 'Français' }, { value: 'hr', label: 'Hrvatski' }, { value: 'pl', label: 'Polski' }, { value: 'sl', label: 'Slovenščina' }] } } },
         { type: 'grid', name: '', schema: [
           { name: 'show_camera_tabs', selector: { boolean: {} } },
@@ -144,7 +152,7 @@ export class ReolinkAppCardEditor extends HTMLElement {
         ] },
       ] },
     ];
-    const defaults = { mode_entity: '', audio: 'manual', doorbell_timeout: 30, doorbell_sound: true, default_quality: 'fluent', live_timeout: 300, auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: 'single', talk_mode: 'ptt', grid_columns: 'auto', grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: undefined, playback_order: 'newest_first', playback_start: 'detection', doorbell_fit: 'contain', layout: 'auto', panel: 'events', playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: 'reolink_hub', language: 'auto' };
+    const defaults = { mode_entity: '', audio: 'manual', doorbell_timeout: 30, doorbell_sound: true, default_quality: 'fluent', live_timeout: 300, auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: 'single', talk_mode: 'ptt', grid_columns: 'auto', grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: undefined, playback_order: 'newest_first', playback_start: 'detection', doorbell_fit: 'contain', controls_style: 'dark', controls_color: undefined, controls_icon_color: undefined, layout: 'auto', panel: 'events', playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: 'reolink_hub', language: 'auto' };
     // Kameras mit zwei Objektiven: Auswahl, welches Objektiv die Kamera zeigt (lens; ergibt sich sonst aus entity)
     const lensField = { name: 'lens', selector: { select: { mode: 'dropdown', options: [{ value: '0', label: L.lens_0 }, { value: '1', label: L.lens_1 }] } } };
     const effLens = (c) => (c.lens != null && c.lens !== '' ? +c.lens || 0 : lensOf(c.entity));
@@ -301,6 +309,13 @@ export class ReolinkAppCardEditor extends HTMLElement {
       Object.keys(defaults).forEach((k) => { if (v[k] === undefined || v[k] === null || v[k] === '' || v[k] === defOf(k) || (Array.isArray(v[k]) && !v[k].length)) delete cfg[k]; else cfg[k] = v[k]; });
       // Spaltenzahl als Zahl speichern
       if (cfg.grid_columns !== undefined) cfg.grid_columns = +cfg.grid_columns;
+      // Eigene Farben nur speichern, solange „Eigene Farben“ gewählt ist; Farbwähler ein- oder ausblenden
+      if (cfg.controls_style !== 'custom') { delete cfg.controls_color; delete cfg.controls_icon_color; }
+      const disp = general[0].schema, at = disp.indexOf(colorRow);
+      if ((cfg.controls_style === 'custom') !== (at >= 0)) {
+        if (at >= 0) disp.splice(at, 1); else disp.splice(disp.findIndex((f) => f.name === 'controls_style') + 1, 0, colorRow);
+        gen.schema = [...general];
+      }
       gen.data = { ...v };
       this._changed(cfg);
       this._camRefresh.forEach((f) => f());

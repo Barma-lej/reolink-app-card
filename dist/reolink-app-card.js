@@ -545,7 +545,13 @@
       fit_cover: "Fläche füllen (Ränder abgeschnitten, wie in der Reolink-App)",
       playback_start: "Clips starten",
       start_detection: "An der Erkennung (wie in der Reolink-App)",
-      start_beginning: "Am Anfang des Clips"
+      start_beginning: "Am Anfang des Clips",
+      controls_style: "Farben des Bedienpanels",
+      cs_dark: "Dunkel (Standard)",
+      cs_theme: "Wie das Design von Home Assistant (hell oder dunkel)",
+      cs_custom: "Eigene Farben",
+      controls_color: "Farbe des Bedienpanels",
+      controls_icon_color: "Farbe der Symbole"
     }
   };
 
@@ -845,7 +851,13 @@
       fit_cover: "Fill the area (edges cropped, like the Reolink app)",
       playback_start: "Clips start at",
       start_detection: "At the detection (like the Reolink app)",
-      start_beginning: "At the beginning of the clip"
+      start_beginning: "At the beginning of the clip",
+      controls_style: "Control panel colours",
+      cs_dark: "Dark (default)",
+      cs_theme: "Like the Home Assistant theme (light or dark)",
+      cs_custom: "Own colours",
+      controls_color: "Control panel colour",
+      controls_icon_color: "Icon colour"
     }
   };
 
@@ -1145,7 +1157,13 @@
       fit_cover: "Remplir la surface (bords coupés, comme l’app Reolink)",
       playback_start: "Début des clips",
       start_detection: "À la détection (comme l’app Reolink)",
-      start_beginning: "Au début du clip"
+      start_beginning: "Au début du clip",
+      controls_style: "Couleurs du panneau de commande",
+      cs_dark: "Sombre (par défaut)",
+      cs_theme: "Comme le thème de Home Assistant (clair ou sombre)",
+      cs_custom: "Couleurs personnalisées",
+      controls_color: "Couleur du panneau",
+      controls_icon_color: "Couleur des icônes"
     }
   };
 
@@ -1445,7 +1463,13 @@
       fit_cover: "Ispuni površinu (rubovi izrezani, kao u aplikaciji Reolink)",
       playback_start: "Isječci počinju",
       start_detection: "Kod detekcije (kao u aplikaciji Reolink)",
-      start_beginning: "Na početku isječka"
+      start_beginning: "Na početku isječka",
+      controls_style: "Boje upravljačke ploče",
+      cs_dark: "Tamno (zadano)",
+      cs_theme: "Kao tema Home Assistanta (svijetla ili tamna)",
+      cs_custom: "Vlastite boje",
+      controls_color: "Boja upravljačke ploče",
+      controls_icon_color: "Boja ikona"
     }
   };
 
@@ -1745,7 +1769,13 @@
       fit_cover: "Wypełnij obszar (krawędzie przycięte, jak w aplikacji Reolink)",
       playback_start: "Klipy zaczynają się",
       start_detection: "Od wykrycia (jak w aplikacji Reolink)",
-      start_beginning: "Od początku klipu"
+      start_beginning: "Od początku klipu",
+      controls_style: "Kolory panelu sterowania",
+      cs_dark: "Ciemny (domyślnie)",
+      cs_theme: "Jak motyw Home Assistant (jasny lub ciemny)",
+      cs_custom: "Własne kolory",
+      controls_color: "Kolor panelu sterowania",
+      controls_icon_color: "Kolor ikon"
     }
   };
 
@@ -2045,7 +2075,13 @@
       fit_cover: "Zapolni površino (robovi obrezani, kot v aplikaciji Reolink)",
       playback_start: "Posnetki se začnejo",
       start_detection: "Pri zaznavi (kot v aplikaciji Reolink)",
-      start_beginning: "Na začetku posnetka"
+      start_beginning: "Na začetku posnetka",
+      controls_style: "Barve nadzorne plošče",
+      cs_dark: "Temno (privzeto)",
+      cs_theme: "Kot tema Home Assistanta (svetla ali temna)",
+      cs_custom: "Lastne barve",
+      controls_color: "Barva nadzorne plošče",
+      controls_icon_color: "Barva ikon"
     }
   };
 
@@ -2748,7 +2784,7 @@
         const entity = c.entity || (/^camera\./.test(String(c.prefix || "")) ? c.prefix : void 0);
         const prefix = ((c.prefix && !/^camera\./.test(c.prefix) ? c.prefix : null) || prefixOf(entity) || String(entity).split(".").pop()).replace(/_(schnappschusse_in|snapshots|fliessend)$/, "").replace(CAM_SUFFIX, "");
         const lens = c.lens != null && c.lens !== "" && !Number.isNaN(+c.lens) ? Math.max(0, Math.floor(+c.lens)) : lensOf(entity);
-        return { prefix, entity, lens, doorbell: c.doorbell, nameSet: !!c.name, mediaSet: !!c.media_name, name: c.name || prefix, media_name: c.media_name || c.name || prefix, talk_url: c.talk_url, talk_app: c.talk_app, grid: c.grid, media_folder: c.media_folder, talk_prepare: c.talk_prepare, live_timeout: c.live_timeout, aspect_ratio: c.aspect_ratio, detections: c.detections, playback_badge: c.playback_badge, ptz_speed: c.ptz_speed, playback_order: c.playback_order, doorbell_fit: c.doorbell_fit, playback: c.playback, buttons: c.buttons, zoom: c.zoom, zoom_x: c.zoom_x, zoom_y: c.zoom_y, over };
+        return { prefix, entity, lens, doorbell: c.doorbell, nameSet: !!c.name, mediaSet: !!c.media_name, name: c.name || prefix, media_name: c.media_name || c.name || prefix, talk_url: c.talk_url, talk_app: c.talk_app, grid: c.grid, media_folder: c.media_folder, talk_prepare: c.talk_prepare, live_timeout: c.live_timeout, aspect_ratio: c.aspect_ratio, detections: c.detections, playback_badge: c.playback_badge, ptz_speed: c.ptz_speed, playback_order: c.playback_order, doorbell_fit: c.doorbell_fit, controls_style: c.controls_style, controls_color: c.controls_color, controls_icon_color: c.controls_icon_color, playback: c.playback, buttons: c.buttons, zoom: c.zoom, zoom_x: c.zoom_x, zoom_y: c.zoom_y, over };
       });
       this._idx = 0;
       this._mode = "live";
@@ -5514,6 +5550,12 @@
   // src/styles.js
   var RAC_CSS = `
 :host { --ra: var(--reolink-accent, #1e8bff); --rb: var(--ha-card-background, var(--card-background-color)); }
+/* Farben des Bedienpanels (Option controls_style): dunkel (Standard), wie das Design oder eigene Farben.
+   --reolink-controls-background / --reolink-controls-icon lassen sich auch in einem Design (Theme) setzen */
+ha-card { --rc-bg: var(--reolink-controls-background, #1f1f21); --rc-fg: var(--reolink-controls-icon, #f2f2f2);
+  --rc-bg2: color-mix(in srgb, var(--rc-fg) 7%, var(--rc-bg)); --rc-line: color-mix(in srgb, var(--rc-fg) 9%, transparent); --rc-line2: color-mix(in srgb, var(--rc-fg) 13%, transparent); }
+ha-card.cs-theme { --rc-bg: var(--secondary-background-color, #f0f0f0); --rc-fg: var(--primary-text-color, #212121); --rc-bg2: var(--card-background-color, #fff); --rc-line: var(--divider-color, rgba(0,0,0,.12)); --rc-line2: var(--divider-color, rgba(0,0,0,.12)); }
+ha-card.cs-custom { --rc-bg: var(--rc-c, #1f1f21); --rc-fg: var(--rc-i, #f2f2f2); }
 ha-card { overflow: hidden; padding-bottom: 8px; position: relative; }
 .dlg { position: absolute; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.55); backdrop-filter: blur(2px); }
 .dlg.show { display: flex; }
@@ -5645,14 +5687,14 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .seg button { flex: 1; padding: 7px; border-radius: 8px; font-weight: 600; font-size: 14px; opacity: .7; }
 .seg button.sel { background: var(--rb); opacity: 1; color: var(--ra); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .barwrap { position: relative; padding: 10px 10px 4px; }
-.bar { display: flex; justify-content: space-around; align-items: center; gap: 2px; padding: 8px 10px; border-radius: 30px; background: #1f1f21; border: 1px solid rgba(255,255,255,.08); }
+.bar { display: flex; justify-content: space-around; align-items: center; gap: 2px; padding: 8px 10px; border-radius: 30px; background: var(--rc-bg); border: 1px solid var(--rc-line); }
 .bar.split { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
 .bar .side { display: flex; justify-content: space-around; align-items: center; gap: 2px; min-width: 0; }
-.tbn.big { width: 58px; height: 58px; margin: -8px 0; border-radius: 50%; background: #2c2c2e; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 2px 8px rgba(0,0,0,.35); transition: background .2s, box-shadow .08s, transform .15s; }
+.tbn.big { width: 58px; height: 58px; margin: -8px 0; border-radius: 50%; background: var(--rc-bg2); border: 1px solid var(--rc-line2); box-shadow: 0 2px 8px rgba(0,0,0,.35); transition: background .2s, box-shadow .08s, transform .15s; }
 .tbn.big ha-icon { --mdc-icon-size: 28px; }
 .tbn.big:active { transform: scale(.94); }
 .tbn.big.warn { border-color: transparent; box-shadow: 0 0 0 calc(var(--lvl, 0) * 12px) rgba(255,59,48,.3), 0 2px 8px rgba(0,0,0,.35); }
-.tbn { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #f2f2f2; transition: background .2s, color .2s; }
+.tbn { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: var(--rc-fg); transition: background .2s, color .2s; }
 .tbn ha-icon { --mdc-icon-size: 24px; }
 .tbn.on { background: var(--ra); color: #fff; }
 .tbn.warn { background: #ff3b30; color: #fff; }
@@ -5683,18 +5725,18 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .ptz { display: none; padding: 4px 10px 6px; }
 .ptz.open { display: block; }
 .pwrap { display: flex; align-items: center; justify-content: center; gap: 28px; }
-.pad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); gap: 4px; padding: 6px; border-radius: 50%; background: #1f1f21; border: 1px solid rgba(255,255,255,.08); }
-.pd, .pz { display: grid; place-items: center; color: #f2f2f2; border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); gap: 4px; padding: 6px; border-radius: 50%; background: var(--rc-bg); border: 1px solid var(--rc-line); }
+.pd, .pz { display: grid; place-items: center; color: var(--rc-fg); border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; }
 .pd:active, .pz:active { background: var(--ra); color: #fff; }
 .pd ha-icon { --mdc-icon-size: 30px; }
-.pd.u { grid-area: 1 / 2; } .pd.l { grid-area: 2 / 1; } .pd.c { grid-area: 2 / 2; background: #2c2c2e; } .pd.r { grid-area: 2 / 3; } .pd.d { grid-area: 3 / 2; }
+.pd.u { grid-area: 1 / 2; } .pd.l { grid-area: 2 / 1; } .pd.c { grid-area: 2 / 2; background: var(--rc-bg2); } .pd.r { grid-area: 2 / 3; } .pd.d { grid-area: 3 / 2; }
 .pd.c ha-icon { --mdc-icon-size: 20px; }
 .pzoom { display: flex; flex-direction: column; gap: 10px; }
 .zv { text-align: center; font-size: 12px; opacity: .75; min-height: 14px; }
-.pz { width: 48px; height: 48px; background: #1f1f21; border: 1px solid rgba(255,255,255,.08); }
+.pz { width: 48px; height: 48px; background: var(--rc-bg); border: 1px solid var(--rc-line); }
 .pre { margin-top: 10px; } .pre small { display: block; margin: 0 2px 6px; opacity: .7; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { padding: 6px 12px; border-radius: 16px; background: #2c2c2e; color: #f2f2f2; font-size: 13px; }
+.chip { padding: 6px 12px; border-radius: 16px; background: var(--rc-bg2); color: var(--rc-fg); font-size: 13px; }
 .chip.sel { background: var(--ra); color: #fff; }
 .stage.talking .talk { display: block; }
 .stage.talking .bigplay { display: none !important; }
@@ -5712,10 +5754,10 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .tbn.big.ptt { background: var(--ra); color: #fff; border-color: transparent; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .tbn.big.ptt.speaking { transform: scale(1.08); box-shadow: 0 0 0 calc(4px + var(--lvl, 0) * 12px) color-mix(in srgb, var(--ra) 35%, transparent), 0 2px 8px rgba(0,0,0,.35); }
 .talk.pttmode:not(.speaking) .tpill { background: rgba(0,0,0,.6); }
-.qmenu { position: absolute; right: 14px; bottom: calc(100% - 4px); min-width: 190px; padding: 6px; border-radius: 14px; background: #1f1f21; color: #f2f2f2; box-shadow: 0 8px 24px rgba(0,0,0,.4); z-index: 5; display: none; }
+.qmenu { position: absolute; right: 14px; bottom: calc(100% - 4px); min-width: 190px; padding: 6px; border-radius: 14px; background: var(--rc-bg); color: var(--rc-fg); box-shadow: 0 8px 24px rgba(0,0,0,.4); z-index: 5; display: none; }
 .qmenu.open { display: block; }
 /* Schnellantworten in der Anrufansicht: Liste über den Knöpfen, drei Knöpfe enger */
-.ring .rlist { position: static; flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0 0 10px; width: min(92%, 360px); min-width: 0; box-sizing: border-box; }
+.ring .rlist { background: #1f1f21; color: #f2f2f2; position: static; flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0 0 10px; width: min(92%, 360px); min-width: 0; box-sizing: border-box; }
 .ring.replying .rhead { display: none; }
 .ring .rlist .qopt { padding: 8px 10px; }
 .ring.three .rbtns { gap: 32px; }
@@ -6321,9 +6363,31 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         if (b.getAttribute("aria-label") !== b.title) b.setAttribute("aria-label", b.title);
       });
     },
+    /* Option controls_style (Karte oder pro Kamera): Farben des Bedienpanels. dark = wie bisher, theme = wie das Design
+       von Home Assistant, custom = controls_color / controls_icon_color (Farbname, #hex oder [r, g, b] aus dem Editor) */
+    _applyControlsStyle(card) {
+      const c = this._cam || {};
+      const pick = (k) => c[k] !== void 0 && c[k] !== null && c[k] !== "" ? c[k] : this._config[k];
+      const style = String(pick("controls_style") || "dark");
+      const col = (v) => {
+        if (Array.isArray(v) && v.length >= 3 && v.every((x) => Number.isFinite(+x))) return `rgb(${v.slice(0, 3).map((x) => Math.max(0, Math.min(255, Math.round(+x)))).join(", ")})`;
+        return typeof v === "string" && /^[#a-z0-9(),.%\s-]{1,40}$/i.test(v.trim()) ? v.trim() : "";
+      };
+      const custom = style === "custom";
+      card.classList.toggle("cs-theme", style === "theme");
+      card.classList.toggle("cs-custom", custom);
+      [["--rc-c", "controls_color"], ["--rc-i", "controls_icon_color"]].forEach(([v, k]) => {
+        const val = custom ? col(pick(k)) : "";
+        if (card.style.getPropertyValue(v) !== val) {
+          if (val) card.style.setProperty(v, val);
+          else card.style.removeProperty(v);
+        }
+      });
+    },
     _update() {
       if (!this._built || !this._hass) return;
       if (this.shadowRoot.querySelector("ha-card").dataset.layout === void 0) this._applyLayout();
+      this._applyControlsStyle(this.shadowRoot.querySelector("ha-card"));
       const $ = this.$, c = this._cam, root = this.shadowRoot;
       const playing = !!this._playing;
       root.querySelectorAll(".tab").forEach((b) => {
@@ -6833,6 +6897,10 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
       const camOpts = detected.map((c) => ({ value: c.prefix, label: detected.filter((d) => d.name === c.name).length > 1 ? `${c.name} (${c.prefix})` : c.name }));
       const others = otherCameras(this._hass);
       others.forEach((o) => camOpts.push({ value: o.entity, label: `${o.name} · ${L.other_cam}` }));
+      const colorRow = { type: "grid", name: "", schema: [
+        { name: "controls_color", selector: { color_rgb: {} } },
+        { name: "controls_icon_color", selector: { color_rgb: {} } }
+      ] };
       const group = (key, icon, schema) => ({ type: "expandable", name: key, flatten: true, title: L[key], icon, schema });
       const general = [
         group("grp_display", "mdi:monitor-dashboard", [
@@ -6844,6 +6912,9 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
             { name: "start_view", selector: { select: { mode: "dropdown", options: [{ value: "single", label: L.start_single }, { value: "grid", label: L.start_grid }] } } },
             { name: "grid_columns", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: L.auto }, ...["1", "2", "3", "4"].map((v) => ({ value: v, label: v }))] } } }
           ] },
+          // Farben des Bedienpanels: dunkel (Standard), wie das Design oder eigene Farben
+          { name: "controls_style", selector: { select: { mode: "dropdown", options: ["dark", "theme", "custom"].map((v) => ({ value: v, label: L[`cs_${v}`] })) } } },
+          ...this._config.controls_style === "custom" ? [colorRow] : [],
           { name: "language", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: L.auto }, { value: "en", label: "English" }, { value: "de", label: "Deutsch" }, { value: "fr", label: "Français" }, { value: "hr", label: "Hrvatski" }, { value: "pl", label: "Polski" }, { value: "sl", label: "Slovenščina" }] } } },
           { type: "grid", name: "", schema: [
             { name: "show_camera_tabs", selector: { boolean: {} } },
@@ -6925,7 +6996,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
           ] }
         ] }
       ];
-      const defaults = { mode_entity: "", audio: "manual", doorbell_timeout: 30, doorbell_sound: true, default_quality: "fluent", live_timeout: 300, auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: "single", talk_mode: "ptt", grid_columns: "auto", grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: void 0, playback_order: "newest_first", playback_start: "detection", doorbell_fit: "contain", layout: "auto", panel: "events", playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: "reolink_hub", language: "auto" };
+      const defaults = { mode_entity: "", audio: "manual", doorbell_timeout: 30, doorbell_sound: true, default_quality: "fluent", live_timeout: 300, auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: "single", talk_mode: "ptt", grid_columns: "auto", grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: void 0, playback_order: "newest_first", playback_start: "detection", doorbell_fit: "contain", controls_style: "dark", controls_color: void 0, controls_icon_color: void 0, layout: "auto", panel: "events", playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: "reolink_hub", language: "auto" };
       const lensField = { name: "lens", selector: { select: { mode: "dropdown", options: [{ value: "0", label: L.lens_0 }, { value: "1", label: L.lens_1 }] } } };
       const effLens = (c) => c.lens != null && c.lens !== "" ? +c.lens || 0 : lensOf(c.entity);
       const withLens = (c) => ({ ...c, lens: String(effLens(c)) });
@@ -7117,6 +7188,16 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
           else cfg[k] = v[k];
         });
         if (cfg.grid_columns !== void 0) cfg.grid_columns = +cfg.grid_columns;
+        if (cfg.controls_style !== "custom") {
+          delete cfg.controls_color;
+          delete cfg.controls_icon_color;
+        }
+        const disp = general[0].schema, at = disp.indexOf(colorRow);
+        if (cfg.controls_style === "custom" !== at >= 0) {
+          if (at >= 0) disp.splice(at, 1);
+          else disp.splice(disp.findIndex((f) => f.name === "controls_style") + 1, 0, colorRow);
+          gen.schema = [...general];
+        }
         gen.data = { ...v };
         this._changed(cfg);
         this._camRefresh.forEach((f) => f());

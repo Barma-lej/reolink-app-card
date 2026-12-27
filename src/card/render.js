@@ -354,9 +354,29 @@ export default {
     this.shadowRoot.querySelectorAll('button[title]').forEach((b) => { if (b.getAttribute('aria-label') !== b.title) b.setAttribute('aria-label', b.title); });
   },
 
+  /* Option controls_style (Karte oder pro Kamera): Farben des Bedienpanels. dark = wie bisher, theme = wie das Design
+     von Home Assistant, custom = controls_color / controls_icon_color (Farbname, #hex oder [r, g, b] aus dem Editor) */
+  _applyControlsStyle(card) {
+    const c = this._cam || {};
+    const pick = (k) => (c[k] !== undefined && c[k] !== null && c[k] !== '' ? c[k] : this._config[k]);
+    const style = String(pick('controls_style') || 'dark');
+    const col = (v) => {
+      if (Array.isArray(v) && v.length >= 3 && v.every((x) => Number.isFinite(+x))) return `rgb(${v.slice(0, 3).map((x) => Math.max(0, Math.min(255, Math.round(+x)))).join(', ')})`;
+      return typeof v === 'string' && /^[#a-z0-9(),.%\s-]{1,40}$/i.test(v.trim()) ? v.trim() : '';
+    };
+    const custom = style === 'custom';
+    card.classList.toggle('cs-theme', style === 'theme');
+    card.classList.toggle('cs-custom', custom);
+    [['--rc-c', 'controls_color'], ['--rc-i', 'controls_icon_color']].forEach(([v, k]) => {
+      const val = custom ? col(pick(k)) : '';
+      if (card.style.getPropertyValue(v) !== val) { if (val) card.style.setProperty(v, val); else card.style.removeProperty(v); }
+    });
+  },
+
   _update() {
     if (!this._built || !this._hass) return;
     if (this.shadowRoot.querySelector('ha-card').dataset.layout === undefined) this._applyLayout();
+    this._applyControlsStyle(this.shadowRoot.querySelector('ha-card'));
     const $ = this.$, c = this._cam, root = this.shadowRoot;
     const playing = !!this._playing;
 
