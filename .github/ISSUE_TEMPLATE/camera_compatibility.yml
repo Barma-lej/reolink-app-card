@@ -1,0 +1,87 @@
+name: Camera compatibility report
+description: Tell us how the card works with your camera – especially cameras that are not Reolink
+labels: [compatibility]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Your report helps to build a verified list of cameras and integrations (see [Camera compatibility](https://github.com/niondevelop/reolink-app-card/blob/main/docs/camera-compatibility.md)). Reports about cameras that work fine are just as welcome as problems. Please don't post personal data (names, addresses, IP addresses, serial numbers).
+  - type: input
+    id: maker
+    attributes:
+      label: Camera maker
+      placeholder: e.g. Tapo, UniFi, Hikvision, Dahua, Amcrest, Reolink
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Camera model
+      placeholder: e.g. Tapo C520WS, G4 Doorbell Pro
+    validations:
+      required: true
+  - type: input
+    id: integration
+    attributes:
+      label: Home Assistant integration
+      description: How the camera is added to Home Assistant.
+      placeholder: e.g. Tapo (tapo_control), UniFi Protect, ONVIF, Generic camera, go2rtc / WebRTC, Frigate
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: e.g. 2026.12.1
+    validations:
+      required: true
+  - type: input
+    id: card_version
+    attributes:
+      label: Card version
+      description: Shown in the browser console as `REOLINK-APP-CARD x.y.z`, or in the Marketplace.
+      placeholder: e.g. 0.4.6
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      options:
+        - label: Live view
+        - label: Grid view
+        - label: Sound in the live view
+        - label: Two-way audio
+        - label: Snapshot
+        - label: Picture in picture
+        - label: Digital zoom
+        - label: Own control panel buttons
+        - label: Doorbell call screen (`doorbell:`)
+        - label: Recordings from a media folder (`media_folder`)
+        - label: Mapped entities (`entities:`), e.g. detections, light, PTZ
+  - type: textarea
+    id: broken
+    attributes:
+      label: What doesn't work, or works differently than expected?
+      description: Anything missing, slow or wrong. Leave empty if everything works.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device used
+      multiple: true
+      options:
+        - Chrome / Edge (PC)
+        - Firefox (PC)
+        - Safari (Mac)
+        - Android Companion app
+        - iPhone / iPad Companion app
+        - Wall tablet / kiosk browser
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Card configuration (optional)
+      description: The YAML of the card, without personal data.
+      render: yaml

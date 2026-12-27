@@ -13,4 +13,4 @@ body:
     id: model
     attributes:
       label: Camera model(s) and connection
-      placeholder: e.g. Argus 4 Pro via Home Hub, Elite directly
+      placeholder: e.g. Reolink Argus 4 Pro via Home Hub, Tapo C520WS via the Tapo integration

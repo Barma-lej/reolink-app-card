@@ -1,20 +1,52 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Reolink App Card – screenshots</title>
-<!-- Nachgebautes Home Assistant für die README-Bilder (siehe scripts/screenshots.mjs).
-     Symbole: Material Design Icons (Pictogrammers, Apache License 2.0), nur die von der Karte genutzten. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"><title>Reolink App Card – screenshots</title>
+<!-- Simulated Home Assistant for the README media (see scripts/screenshots.mjs).
+     Only the card is real; ha-card, ha-icon, the camera stream and ha-form are small stand-ins.
+     Icons: Material Design Icons (Pictogrammers, Apache License 2.0), only those the card uses. -->
 <style>
-  body { margin: 0; background: #111; font-family: Inter, system-ui, sans-serif; color: #eee;
-    --primary-text-color: #eee; --secondary-text-color: #9a9a9f; --divider-color: #333; --card-background-color: #1c1c1e; --secondary-background-color: #2c2c2e; }
+  body { margin: 0; font-family: Roboto, Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body.dark { background: #111111; color: #e1e1e1;
+    --primary-text-color: #e1e1e1; --secondary-text-color: #9b9b9b; --divider-color: rgba(225,225,225,.12);
+    --card-background-color: #1c1c1c; --ha-card-background: #1c1c1c; --secondary-background-color: #282828; --primary-color: #03a9f4; }
+  body.light { background: #fafafa; color: #212121;
+    --primary-text-color: #212121; --secondary-text-color: #727272; --divider-color: rgba(0,0,0,.12);
+    --card-background-color: #ffffff; --ha-card-background: #ffffff; --secondary-background-color: #e5e5e5; --primary-color: #03a9f4; }
   #wrap { width: 420px; } reolink-app-card { display: block; }
+  /* Composition pages (hero, multi-brand, responsive) */
+  .scene { position: relative; display: flex; gap: 28px; align-items: flex-start; justify-content: center; padding: 36px; box-sizing: border-box; }
+  .scene.grad { background: radial-gradient(120% 120% at 0% 0%, #1d2a3a 0%, #111 55%, #0c0c0c 100%); }
+  body.light .scene.grad { background: radial-gradient(120% 120% at 0% 0%, #e3eefb 0%, #f5f5f5 55%, #eeeeee 100%); }
+  .frame { flex: none; }
+  .frame.phone { padding: 10px; border-radius: 34px; background: #000; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .frame.phone > div { border-radius: 26px; overflow: hidden; background: var(--card-background-color); }
+  .frame.tablet { padding: 14px; border-radius: 26px; background: #000; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .frame.tablet > div { border-radius: 14px; overflow: hidden; background: var(--card-background-color); }
+  .frame.desk { border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.45); background: var(--card-background-color); }
+  .bar-top { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #2a2a2a; }
+  body.light .bar-top { background: #e9e9e9; }
+  .bar-top i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; } .bar-top i:nth-child(2) { background: #febc2e; } .bar-top i:nth-child(3) { background: #28c840; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; max-width: 420px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 14px; font-size: 13px; background: rgba(127,127,127,.16); }
+  .legend b { font-weight: 600; }
+  .caption { font-size: 13px; text-align: center; margin-top: 10px; color: var(--secondary-text-color); }
+  /* Touch indicator for the animations */
+  .tap { position: fixed; z-index: 99999; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; pointer-events: none;
+    background: rgba(255,255,255,.35); border: 2px solid rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 2px 8px rgba(0,0,0,.35); animation: tap .6s ease-out forwards; }
+  @keyframes tap { 0% { transform: scale(.4); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+  .edwrap { width: 440px; padding: 16px; box-sizing: border-box; background: var(--card-background-color); border-radius: 12px; font-size: 14px; }
+  .edwrap h2 { margin: 0 0 8px; font-size: 20px; font-weight: 400; }
 </style>
 <script>
 (async () => {
   window.__ICONS = await (await fetch('mdi-icons.json')).json();
   window.__iconsReady = true;
+  document.querySelectorAll('ha-icon').forEach((i) => i.r && i.r());
 })();
 customElements.define('ha-icon', class extends HTMLElement {
   static get observedAttributes() { return ['icon']; }
   connectedCallback() { this.r(); } attributeChangedCallback() { this.r(); }
+  set icon(v) { this.setAttribute('icon', v); } get icon() { return this.getAttribute('icon'); }
   r() {
     const p = (window.__ICONS || {})[this.getAttribute('icon')] || '';
     const s = (getComputedStyle(this).getPropertyValue('--mdc-icon-size') || '24px').trim() || '24px';
@@ -23,26 +55,125 @@ customElements.define('ha-icon', class extends HTMLElement {
   }
 });
 customElements.define('ha-card', class extends HTMLElement {
-  constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<style>:host{display:block;background:#1c1c1e;border-radius:16px;overflow:hidden}</style><slot></slot>'; }
+  constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<style>:host{display:block;background:var(--ha-card-background,var(--card-background-color));border-radius:12px;overflow:hidden}</style><slot></slot>'; }
 });
+const fire = (el, type, detail) => el.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true }));
 customElements.define('ha-web-rtc-player', class extends HTMLElement {
   constructor() { super(); this.microphoneState = 'off'; this.muted = true; this.updateComplete = Promise.resolve(true); }
+  get entityid() { return this._eid; }
+  set entityid(v) { this._eid = v; if (v) setTimeout(() => fire(this, 'streams', { hasVideo: true, hasAudio: true }), 30); }
 });
-/* Kamera-Stream: zeigt das gerenderte Demobild der Kamera */
+
+/* Demo time: a fixed afternoon that moves on with the real clock while a page runs */
+window.__t0 = Date.now();
+window.__demoBase = (() => { const d = new Date(); d.setHours(14, 32, 6, 0); return d.getTime(); })();
+window.__clock = () => {
+  const d = new Date(window.__demoBase + (Date.now() - window.__t0));
+  const p = (n) => String(n).padStart(2, '0');
+  return `${p(d.getMonth() + 1)}/${p(d.getDate())}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+};
+/* Which picture a camera shows: window.__scenes maps entity → file, window.__sceneOver can switch it (event variants) */
+window.__scenes = {}; window.__sceneOver = {}; window.__camOf = {};
+window.__sceneOf = (ent) => window.__sceneOver[window.__camOf[ent]] || window.__scenes[ent] || 'scenes/garden.jpg';
+
+/* Camera stream: shows the demo picture of the camera with a live on-screen clock */
 customElements.define('ha-camera-stream', class extends HTMLElement {
-  constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<img style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><ha-web-rtc-player></ha-web-rtc-player>'; }
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML = `<style>
+      img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 55%; }
+      :host-context(body.anim) img { animation: kb 16s ease-in-out infinite alternate; }
+      @keyframes kb { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.035) translate(-.6%, .4%); } }
+      .t { position: absolute; color: #fff; font: 600 clamp(7px, 2.4cqw, 15px)/1 "DejaVu Sans Mono", ui-monospace, monospace; text-shadow: 0 0 2px #000, 0 0 2px #000; letter-spacing: .02em; }
+      .t { left: 50%; top: 3.5%; transform: translateX(-50%); font-size: clamp(6px, 2cqw, 13px); opacity: .92; }
+      .w { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; }
+    </style><div class="w"><img><span class="t"></span></div><ha-web-rtc-player></ha-web-rtc-player>`;
+  }
   get updateComplete() { return Promise.resolve(true); }
+  get player() { return this.shadowRoot.querySelector('ha-web-rtc-player'); }
+  get muted() { return this._muted !== false; }
+  set muted(v) { this._muted = !!v; this.player.muted = !!v; }
+  get microphoneTrack() { return this._track; }
+  /* Two-way audio as in Home Assistant: connecting, then on (a silent test tone stands in for the microphone) */
+  async toggleMicrophone() {
+    const p = this.player;
+    if (p.microphoneState !== 'off') { p.microphoneState = 'off'; if (this._track) this._track.stop(); this._track = null; fire(this, 'microphone-changed', { state: 'off' }); return; }
+    p.microphoneState = 'connecting'; fire(this, 'microphone-changed', { state: 'connecting' });
+    await new Promise((r) => setTimeout(r, 700));
+    const ac = new AudioContext(), osc = ac.createOscillator(), dest = ac.createMediaStreamDestination();
+    osc.connect(dest); osc.start();
+    this._track = dest.stream.getAudioTracks()[0];
+    p.microphoneState = 'on'; fire(this, 'microphone-changed', { state: 'on' });
+  }
   connectedCallback() {
     this.style.cssText = 'position:absolute;inset:0;display:block';
     let h = this; for (let i = 0; i < 4 && h; i++) { h = h.getRootNode().host; if (h && h.cfg) break; }
-    const ent = h && h.cfg ? h.cfg.entity : '';
-    this.shadowRoot.querySelector('img').src = ent.includes('eingang') ? 'scene-entrance.jpg' : 'scene-garden.jpg';
+    this.ent = this.dataset.entity || (this.stateObj && this.stateObj.entity_id) || (h && h.cfg ? h.cfg.entity : '') || '';
+    const tick = () => {
+      const src = window.__sceneOf(this.ent), img = this.shadowRoot.querySelector('img');
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      this.shadowRoot.querySelector('.t').textContent = window.__clock();
+    };
+    tick(); this._iv = setInterval(tick, 200);
+    this.player.entityid = this.ent || 'camera.demo';
     setTimeout(() => this.dispatchEvent(new CustomEvent('stream-type-changed', { detail: { type: 'web_rtc' }, bubbles: true, composed: true })), 50);
   }
+  disconnectedCallback() { clearInterval(this._iv); }
 });
 customElements.define('demo-img', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<ha-camera-stream></ha-camera-stream>'; } connectedCallback() { this.style.cssText = 'position:absolute;inset:0;display:block'; } });
 customElements.define('demo-pe', class extends HTMLElement { constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = '<demo-img></demo-img>'; } connectedCallback() { this.style.cssText = 'position:absolute;inset:0;display:block'; } });
 window.loadCardHelpers = async () => ({ createCardElement: (cfg) => { const e = document.createElement('demo-pe'); e.cfg = cfg; return e; } });
+
+/* Simplified stand-in for ha-form: draws the schema the card's editor hands over */
+const HF_CSS = `:host { display: block; }
+.hf { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.hf .exp { border: 1px solid var(--divider-color); border-radius: 12px; }
+.hf .exp > .eh { display: flex; align-items: center; gap: 12px; padding: 12px 14px; font-weight: 500; }
+.hf .exp > .eh .ch { margin-left: auto; color: var(--secondary-text-color); }
+.hf .exp > .eb { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+.hf .exp:not(.open) > .eb { display: none; }
+.hf .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hf .fld { position: relative; border: 1px solid var(--divider-color); border-radius: 8px; padding: 18px 12px 7px; min-height: 22px; background: color-mix(in srgb, var(--primary-text-color) 4%, transparent); }
+.hf .fld small { position: absolute; top: 4px; left: 12px; font-size: 11px; color: var(--secondary-text-color); }
+.hf .fld .dd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--secondary-text-color); }
+.hf .tg { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 36px; }
+.hf .sw { flex: none; width: 34px; height: 14px; border-radius: 7px; background: rgba(127,127,127,.45); position: relative; }
+.hf .sw::after { content: ''; position: absolute; top: -3px; left: -2px; width: 20px; height: 20px; border-radius: 50%; background: #bdbdbd; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.hf .sw.on { background: color-mix(in srgb, var(--primary-color) 50%, transparent); }
+.hf .sw.on::after { left: 16px; background: var(--primary-color); }
+.hf .sl { display: flex; flex-direction: column; gap: 4px; } .hf .sl small { color: var(--secondary-text-color); font-size: 12px; }
+.hf .sl div { height: 4px; border-radius: 2px; background: rgba(127,127,127,.35); position: relative; }
+.hf .sl div i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--primary-color); }
+.hf .sw-c { display: inline-block; width: 18px; height: 18px; border-radius: 4px; vertical-align: -4px; margin-right: 8px; border: 1px solid var(--divider-color); }`;
+customElements.define('ha-form', class extends HTMLElement {
+  set schema(v) { this._s = v; this.r(); } get schema() { return this._s; }
+  set data(v) { this._d = v; this.r(); } get data() { return this._d; }
+  set computeLabel(f) { this._l = f; this.r(); } get computeLabel() { return this._l; }
+  connectedCallback() { this.r(); }
+  r() {
+    if (!this._s || !this.isConnected) return;
+    const d = this._d || {}, lab = (s) => (this._l ? this._l(s) : s.name) || s.name, esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+    const ic = (n) => `<ha-icon icon="${n}"></ha-icon>`;
+    const field = (s) => {
+      if (s.type === 'expandable') return `<div class="exp${(window.__openGroups || []).includes(s.name) ? ' open' : ''}"><div class="eh">${s.icon ? ic(s.icon) : ''}<span>${esc(s.title || lab(s))}</span><span class="ch">⌄</span></div><div class="eb">${s.schema.map(field).join('')}</div></div>`;
+      if (s.type === 'grid') return `<div class="grid">${s.schema.map(field).join('')}</div>`;
+      const sel = s.selector || {}, v = d[s.name];
+      if (sel.boolean) return `<div class="tg"><span>${esc(lab(s))}</span><span class="sw${v ? ' on' : ''}"></span></div>`;
+      if (sel.number && sel.number.mode === 'slider') { const n = sel.number, pct = v == null ? 0 : ((+v - (n.min || 0)) / ((n.max || 100) - (n.min || 0))) * 100; return `<div class="sl"><small>${esc(lab(s))}</small><div><i style="width:${pct}%"></i></div></div>`; }
+      let shown = v;
+      if (sel.select) { const o = sel.select.options || []; const lb = (x) => { const f = o.find((p) => (p.value ?? p) === x); return f ? (f.label ?? f) : x; }; shown = Array.isArray(v) ? v.map(lb).join(', ') : lb(v); }
+      if (sel.color_rgb && Array.isArray(v)) shown = `<span class="sw-c" style="background:rgb(${v.join(',')})"></span>rgb(${v.join(', ')})`;
+      else shown = esc(shown);
+      if (sel.number && v != null && sel.number.unit_of_measurement) shown += ` ${esc(sel.number.unit_of_measurement)}`;
+      return `<div class="fld"><small>${esc(lab(s))}</small>${shown || '&nbsp;'}${sel.select || sel.entity ? '<span class="dd">▾</span>' : ''}</div>`;
+    };
+    if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
+    this.shadowRoot.innerHTML = `<style>${HF_CSS}</style><div class="hf">${this._s.map(field).join('')}</div>`;
+  }
+});
+
+/* Touch indicator: window.__tap(x, y) */
+window.__tap = (x, y) => { const t = document.createElement('div'); t.className = 'tap'; t.style.left = `${x}px`; t.style.top = `${y}px`; document.body.appendChild(t); setTimeout(() => t.remove(), 700); };
 </script>
 <script src="/dist/reolink-app-card.js"></script>
-</head><body><div id="wrap"></div></body></html>
+</head><body class="dark"><div id="root"><div id="wrap"></div></div></body></html>

@@ -2,7 +2,7 @@
   "name": "reolink-app-card",
   "version": "0.4.6",
   "private": true,
-  "description": "Lovelace card styled like the Reolink app: live view, two-way audio, controls and SD card playback for Reolink cameras (Home Hub or direct), plus live view for cameras from other makers",
+  "description": "A modern, app-like camera card for Home Assistant: live view, recordings, event timeline, two-way audio, doorbell calls and camera controls. Works with Reolink (extended features), Tapo, UniFi Protect, Hikvision, ONVIF and any Home Assistant camera.",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -11,7 +11,9 @@
     "test": "node --test \"test/unit/*.test.js\"",
     "test:browser": "node --test --test-concurrency=1 \"test/browser/*.test.js\"",
     "check": "npm run build && npm test && npm run test:browser",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "screenshots:all": "node scripts/screenshots.mjs --all",
+    "gifs": "node scripts/screenshots.mjs --gifs"
   },
   "devDependencies": {
     "esbuild": "0.25.10",
