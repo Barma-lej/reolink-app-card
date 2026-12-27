@@ -186,7 +186,12 @@
     "chk_mic_app": "Companion app: the app provides the microphone",
     "chk_twa": "two-way audio",
     "chk_ready": "Ready – tap the handset to talk",
-    "chk_app": "The handset opens the Reolink app for this camera (option “talk_app”)"
+    "chk_app": "The handset opens the Reolink app for this camera (option “talk_app”)",
+    "sim_ring": "Doorbell simulation – nobody is at the door",
+    "sim_answer": "Simulation: in a real call two-way audio would start now",
+    "sim_reply": "Simulation: “{msg}” would play at the door now",
+    "sim_ring_row": "Simulate doorbell",
+    "sim_btn": "Test"
   },
   "editor": {
     "mode_entity": "Mode selector on top (e.g. an input_select for notifications)",
@@ -288,6 +293,20 @@
     "fit_cover": "Fill the area (edges cropped, like the Reolink app)",
     "playback_start": "Clips start at",
     "start_detection": "At the detection (like the Reolink app)",
-    "start_beginning": "At the beginning of the clip"
+    "start_beginning": "At the beginning of the clip",
+    "controls_style": "Control panel colours",
+    "cs_dark": "Dark (default)",
+    "cs_theme": "Like the Home Assistant theme (light or dark)",
+    "cs_custom": "Own colours",
+    "controls_color": "Control panel colour",
+    "controls_icon_color": "Icon colour",
+    "order": "Order",
+    "order_sub": "Order of the areas from top to bottom",
+    "order_hint": "Move the areas with the arrows. Settings and recordings always stay at the bottom. With a sidebar (wide card), the order applies to the column with the picture.",
+    "order_tabs": "Camera selection",
+    "order_mode": "Scene mode and SD card",
+    "order_camera": "Camera picture",
+    "order_switch": "Live / Playback",
+    "order_controls": "Control panel"
   }
 }

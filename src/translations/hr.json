@@ -186,7 +186,12 @@
     "chk_mic_app": "Companion aplikacija: aplikacija daje mikrofon",
     "chk_twa": "dvosmjerni zvuk",
     "chk_ready": "Spremno – dodirnite slušalicu za razgovor",
-    "chk_app": "Slušalica za ovu kameru otvara aplikaciju Reolink (opcija „talk_app“)"
+    "chk_app": "Slušalica za ovu kameru otvara aplikaciju Reolink (opcija „talk_app“)",
+    "sim_ring": "Simulacija zvona – nitko nije na vratima",
+    "sim_answer": "Simulacija: u pravom pozivu sada bi započeo razgovor",
+    "sim_reply": "Simulacija: „{msg}” bi se sada reproduciralo na vratima",
+    "sim_ring_row": "Simuliraj zvono",
+    "sim_btn": "Testiraj"
   },
   "editor": {
     "mode_entity": "Odabir načina na vrhu (npr. input_select za obavijesti)",
@@ -288,6 +293,20 @@
     "fit_cover": "Ispuni površinu (rubovi izrezani, kao u aplikaciji Reolink)",
     "playback_start": "Isječci počinju",
     "start_detection": "Kod detekcije (kao u aplikaciji Reolink)",
-    "start_beginning": "Na početku isječka"
+    "start_beginning": "Na početku isječka",
+    "controls_style": "Boje upravljačke ploče",
+    "cs_dark": "Tamno (zadano)",
+    "cs_theme": "Kao tema Home Assistanta (svijetla ili tamna)",
+    "cs_custom": "Vlastite boje",
+    "controls_color": "Boja upravljačke ploče",
+    "controls_icon_color": "Boja ikona",
+    "order": "Redoslijed",
+    "order_sub": "Redoslijed područja odozgo prema dolje",
+    "order_hint": "Pomičite područja strelicama. Postavke i snimke uvijek ostaju dolje. S bočnom trakom (široka kartica) redoslijed vrijedi za stupac sa slikom.",
+    "order_tabs": "Odabir kamere",
+    "order_mode": "Način scene i SD kartica",
+    "order_camera": "Slika kamere",
+    "order_switch": "Uživo / Reprodukcija",
+    "order_controls": "Upravljačka ploča"
   }
 }

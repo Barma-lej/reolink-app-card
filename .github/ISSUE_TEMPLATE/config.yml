@@ -3,3 +3,6 @@ contact_links:
   - name: Reolink integration in Home Assistant
     url: https://www.home-assistant.io/integrations/reolink/
     about: Problems with the Reolink integration itself (entities, streams, setup) belong there.
+  - name: Questions and ideas (Discussions)
+    url: https://github.com/niondevelop/reolink-app-card/discussions
+    about: Ask questions, share your dashboard or your camera setup.

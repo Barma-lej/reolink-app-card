@@ -1,5 +1,5 @@
 /* Visueller Editor der Karte */
-import { BTN_DEFAULT, BTN_LABEL, EVT_ORDER, Q, Q_BASE } from './constants.js';
+import { BTN_DEFAULT, BTN_LABEL, EVT_ORDER, ORDER_DEFAULT, Q, Q_BASE } from './constants.js';
 import { detectCameras, hasSecondLens, lensOf, needsEntity, otherCameras, prefixOf } from './entities.js';
 import { ED_LABELS, STR, pickLang } from './i18n.js';
 import { esc } from './util.js';
@@ -52,6 +52,11 @@ export class ReolinkAppCardEditor extends HTMLElement {
     const others = otherCameras(this._hass);
     others.forEach((o) => camOpts.push({ value: o.entity, label: `${o.name} · ${L.other_cam}` }));
     // Allgemeine Einstellungen in aufklappbaren Unterkategorien (Werte bleiben flach in der Konfiguration)
+    // Farbwähler nur bei „Eigene Farben“ (wird beim Umschalten ein- und ausgeblendet)
+    const colorRow = { type: 'grid', name: '', schema: [
+      { name: 'controls_color', selector: { color_rgb: {} } },
+      { name: 'controls_icon_color', selector: { color_rgb: {} } },
+    ] };
     const group = (key, icon, schema) => ({ type: 'expandable', name: key, flatten: true, title: L[key], icon, schema });
     const general = [
       group('grp_display', 'mdi:monitor-dashboard', [
@@ -63,6 +68,9 @@ export class ReolinkAppCardEditor extends HTMLElement {
           { name: 'start_view', selector: { select: { mode: 'dropdown', options: [{ value: 'single', label: L.start_single }, { value: 'grid', label: L.start_grid }] } } },
           { name: 'grid_columns', selector: { select: { mode: 'dropdown', options: [{ value: 'auto', label: L.auto }, ...['1', '2', '3', '4'].map((v) => ({ value: v, label: v }))] } } },
         ] },
+        // Farben des Bedienpanels: dunkel (Standard), wie das Design oder eigene Farben
+        { name: 'controls_style', selector: { select: { mode: 'dropdown', options: ['dark', 'theme', 'custom'].map((v) => ({ value: v, label: L[`cs_${v}`] })) } } },
+        ...(this._config.controls_style === 'custom' ? [colorRow] : []),
         { name: 'language', selector: { select: { mode: 'dropdown', options: [{ value: 'auto', label: L.auto }, { value: 'en', label: 'English' }, { value: 'de', label: 'Deutsch' }, { value: 'fr', label: 'Français' }, { value: 'hr', label: 'Hrvatski' }, { value: 'pl', label: 'Polski' }, { value: 'sl', label: 'Slovenščina' }] } } },
         { type: 'grid', name: '', schema: [
           { name: 'show_camera_tabs', selector: { boolean: {} } },
@@ -144,7 +152,7 @@ export class ReolinkAppCardEditor extends HTMLElement {
         ] },
       ] },
     ];
-    const defaults = { mode_entity: '', audio: 'manual', doorbell_timeout: 30, doorbell_sound: true, default_quality: 'fluent', live_timeout: 300, auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: 'single', talk_mode: 'ptt', grid_columns: 'auto', grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: undefined, playback_order: 'newest_first', playback_start: 'detection', doorbell_fit: 'contain', layout: 'auto', panel: 'events', playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: 'reolink_hub', language: 'auto' };
+    const defaults = { mode_entity: '', audio: 'manual', doorbell_timeout: 30, doorbell_sound: true, default_quality: 'fluent', live_timeout: 300, auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: 'single', talk_mode: 'ptt', grid_columns: 'auto', grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: undefined, playback_order: 'newest_first', playback_start: 'detection', doorbell_fit: 'contain', controls_style: 'dark', controls_color: undefined, controls_icon_color: undefined, layout: 'auto', panel: 'events', playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: 'reolink_hub', language: 'auto' };
     // Kameras mit zwei Objektiven: Auswahl, welches Objektiv die Kamera zeigt (lens; ergibt sich sonst aus entity)
     const lensField = { name: 'lens', selector: { select: { mode: 'dropdown', options: [{ value: '0', label: L.lens_0 }, { value: '1', label: L.lens_1 }] } } };
     const effLens = (c) => (c.lens != null && c.lens !== '' ? +c.lens || 0 : lensOf(c.entity));
@@ -152,7 +160,7 @@ export class ReolinkAppCardEditor extends HTMLElement {
     if (!this._openCams) this._openCams = new Set(this._config.cameras.length === 1 ? [0] : []);
     this.shadowRoot.innerHTML = `<style>
       .cams { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 12px; }
-      #btnbox { margin-top: 12px; }
+      #btnbox, #ordbox { margin-top: 12px; }
       .cam { border: 1px solid var(--divider-color); border-radius: 12px; }
       .ch { display: flex; align-items: center; gap: 8px; padding: 10px 12px; cursor: pointer; user-select: none; }
       .ch .tt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -180,7 +188,9 @@ export class ReolinkAppCardEditor extends HTMLElement {
     <h3>${L.cameras}</h3><div class="cams" id="cams"></div><button class="add" id="add">+ ${L.add}</button>
     <h3>${L.general}</h3><div id="gen"></div>
     <div class="cam${this._openBtns ? ' open' : ''}" id="btnbox"><div class="ch" id="btnhead"><span class="chev">›</span><span class="tt"><b>${L.buttons}</b><small>${L.buttons_sub}</small></span></div>
-      <div class="cb"><p class="hint">${L.buttons_hint}</p><div id="btns"></div></div></div>`;
+      <div class="cb"><p class="hint">${L.buttons_hint}</p><div id="btns"></div></div></div>
+    <div class="cam${this._openOrder ? ' open' : ''}" id="ordbox"><div class="ch" id="ordhead"><span class="chev">›</span><span class="tt"><b>${L.order}</b><small>${L.order_sub}</small></span></div>
+      <div class="cb"><p class="hint">${L.order_hint}</p><div class="btns" id="ord"></div></div></div>`;
     const label = (s) => L[s.name] || s.name;
 
     const cams = this.shadowRoot.getElementById('cams');
@@ -301,6 +311,13 @@ export class ReolinkAppCardEditor extends HTMLElement {
       Object.keys(defaults).forEach((k) => { if (v[k] === undefined || v[k] === null || v[k] === '' || v[k] === defOf(k) || (Array.isArray(v[k]) && !v[k].length)) delete cfg[k]; else cfg[k] = v[k]; });
       // Spaltenzahl als Zahl speichern
       if (cfg.grid_columns !== undefined) cfg.grid_columns = +cfg.grid_columns;
+      // Eigene Farben nur speichern, solange „Eigene Farben“ gewählt ist; Farbwähler ein- oder ausblenden
+      if (cfg.controls_style !== 'custom') { delete cfg.controls_color; delete cfg.controls_icon_color; }
+      const disp = general[0].schema, at = disp.indexOf(colorRow);
+      if ((cfg.controls_style === 'custom') !== (at >= 0)) {
+        if (at >= 0) disp.splice(at, 1); else disp.splice(disp.findIndex((f) => f.name === 'controls_style') + 1, 0, colorRow);
+        gen.schema = [...general];
+      }
       gen.data = { ...v };
       this._changed(cfg);
       this._camRefresh.forEach((f) => f());
@@ -311,6 +328,32 @@ export class ReolinkAppCardEditor extends HTMLElement {
       this._openBtns = !this._openBtns;
       this.shadowRoot.getElementById('btnbox').classList.toggle('open', this._openBtns);
     };
+    // Reihenfolge der Bereiche (Option order); gespeichert nur, wenn sie vom Standard abweicht
+    this.shadowRoot.getElementById('ordhead').onclick = () => {
+      this._openOrder = !this._openOrder;
+      this.shadowRoot.getElementById('ordbox').classList.toggle('open', this._openOrder);
+    };
+    const cur = Array.isArray(this._config.order) ? this._config.order.filter((x) => ORDER_DEFAULT.includes(x)) : [];
+    const ord = [...new Set(cur), ...ORDER_DEFAULT.filter((x) => !cur.includes(x))];
+    const ordBox = this.shadowRoot.getElementById('ord');
+    ord.forEach((k, i) => {
+      const row = document.createElement('div');
+      row.className = 'brow';
+      row.dataset.o = k;
+      row.innerHTML = `<div class="bh"><span class="bl">${esc(L[`order_${k}`] || k)}</span>
+        <button data-a="up" title="${L.up}" ${i ? '' : 'disabled'}>↑</button><button data-a="down" title="${L.down}" ${i < ord.length - 1 ? '' : 'disabled'}>↓</button></div>`;
+      row.querySelectorAll('button').forEach((btn) => {
+        btn.onclick = () => {
+          const next = [...ord], j = btn.dataset.a === 'up' ? i - 1 : i + 1;
+          [next[i], next[j]] = [next[j], next[i]];
+          const cfg = { ...this._config };
+          if (next.join() === ORDER_DEFAULT.join()) delete cfg.order; else cfg.order = next;
+          this._changed(cfg);
+          this._render();
+        };
+      });
+      ordBox.appendChild(row);
+    });
     // Bedienpanel der Karte (gilt für alle Kameras ohne eigenes Bedienpanel)
     const cardBtns = Array.isArray(this._config.buttons) ? this._config.buttons : BTN_DEFAULT;
     this.shadowRoot.getElementById('btns').appendChild(this._btnEditor(cardBtns, (next) => {

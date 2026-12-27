@@ -438,7 +438,12 @@
       chk_mic_app: "Companion-App: Die App stellt das Mikrofon",
       chk_twa: "Zwei-Wege-Audio",
       chk_ready: "Bereit – auf den Hörer tippen zum Sprechen",
-      chk_app: "Der Hörer öffnet bei dieser Kamera die Reolink-App (Option „talk_app“)"
+      chk_app: "Der Hörer öffnet bei dieser Kamera die Reolink-App (Option „talk_app“)",
+      sim_ring: "Klingel-Simulation – niemand ist an der Tür",
+      sim_answer: "Simulation: Bei einem echten Anruf würde jetzt das Gespräch starten",
+      sim_reply: "Simulation: „{msg}“ würde jetzt an der Tür abgespielt",
+      sim_ring_row: "Klingeln simulieren",
+      sim_btn: "Testen"
     },
     editor: {
       mode_entity: "Modus-Auswahl oben (z. B. input_select für Benachrichtigungen)",
@@ -540,7 +545,21 @@
       fit_cover: "Fläche füllen (Ränder abgeschnitten, wie in der Reolink-App)",
       playback_start: "Clips starten",
       start_detection: "An der Erkennung (wie in der Reolink-App)",
-      start_beginning: "Am Anfang des Clips"
+      start_beginning: "Am Anfang des Clips",
+      controls_style: "Farben des Bedienpanels",
+      cs_dark: "Dunkel (Standard)",
+      cs_theme: "Wie das Design von Home Assistant (hell oder dunkel)",
+      cs_custom: "Eigene Farben",
+      controls_color: "Farbe des Bedienpanels",
+      controls_icon_color: "Farbe der Symbole",
+      order: "Reihenfolge",
+      order_sub: "Reihenfolge der Bereiche von oben nach unten",
+      order_hint: "Bereiche mit den Pfeilen verschieben. Einstellungen und Aufnahmen bleiben immer unten. Mit Seitenleiste (breite Karte) gilt die Reihenfolge in der Spalte mit dem Bild.",
+      order_tabs: "Kameraauswahl",
+      order_mode: "Szenenmodus und SD-Karte",
+      order_camera: "Kamerabild",
+      order_switch: "Live / Wiedergabe",
+      order_controls: "Bedienpanel"
     }
   };
 
@@ -733,7 +752,12 @@
       chk_mic_app: "Companion app: the app provides the microphone",
       chk_twa: "two-way audio",
       chk_ready: "Ready – tap the handset to talk",
-      chk_app: "The handset opens the Reolink app for this camera (option “talk_app”)"
+      chk_app: "The handset opens the Reolink app for this camera (option “talk_app”)",
+      sim_ring: "Doorbell simulation – nobody is at the door",
+      sim_answer: "Simulation: in a real call two-way audio would start now",
+      sim_reply: "Simulation: “{msg}” would play at the door now",
+      sim_ring_row: "Simulate doorbell",
+      sim_btn: "Test"
     },
     editor: {
       mode_entity: "Mode selector on top (e.g. an input_select for notifications)",
@@ -835,7 +859,21 @@
       fit_cover: "Fill the area (edges cropped, like the Reolink app)",
       playback_start: "Clips start at",
       start_detection: "At the detection (like the Reolink app)",
-      start_beginning: "At the beginning of the clip"
+      start_beginning: "At the beginning of the clip",
+      controls_style: "Control panel colours",
+      cs_dark: "Dark (default)",
+      cs_theme: "Like the Home Assistant theme (light or dark)",
+      cs_custom: "Own colours",
+      controls_color: "Control panel colour",
+      controls_icon_color: "Icon colour",
+      order: "Order",
+      order_sub: "Order of the areas from top to bottom",
+      order_hint: "Move the areas with the arrows. Settings and recordings always stay at the bottom. With a sidebar (wide card), the order applies to the column with the picture.",
+      order_tabs: "Camera selection",
+      order_mode: "Scene mode and SD card",
+      order_camera: "Camera picture",
+      order_switch: "Live / Playback",
+      order_controls: "Control panel"
     }
   };
 
@@ -1028,7 +1066,12 @@
       chk_mic_app: "App Companion : l’app fournit le micro",
       chk_twa: "audio bidirectionnel",
       chk_ready: "Prêt – appuyez sur le combiné pour parler",
-      chk_app: "Le combiné ouvre l’app Reolink pour cette caméra (option « talk_app »)"
+      chk_app: "Le combiné ouvre l’app Reolink pour cette caméra (option « talk_app »)",
+      sim_ring: "Simulation de sonnette – personne n’est à la porte",
+      sim_answer: "Simulation : lors d’un vrai appel, l’interphone démarrerait maintenant",
+      sim_reply: "Simulation : « {msg} » serait diffusé à la porte maintenant",
+      sim_ring_row: "Simuler la sonnette",
+      sim_btn: "Tester"
     },
     editor: {
       mode_entity: "Sélecteur de mode en haut (p. ex. un input_select pour les notifications)",
@@ -1130,7 +1173,21 @@
       fit_cover: "Remplir la surface (bords coupés, comme l’app Reolink)",
       playback_start: "Début des clips",
       start_detection: "À la détection (comme l’app Reolink)",
-      start_beginning: "Au début du clip"
+      start_beginning: "Au début du clip",
+      controls_style: "Couleurs du panneau de commande",
+      cs_dark: "Sombre (par défaut)",
+      cs_theme: "Comme le thème de Home Assistant (clair ou sombre)",
+      cs_custom: "Couleurs personnalisées",
+      controls_color: "Couleur du panneau",
+      controls_icon_color: "Couleur des icônes",
+      order: "Ordre",
+      order_sub: "Ordre des zones de haut en bas",
+      order_hint: "Déplacez les zones avec les flèches. Les réglages et les enregistrements restent toujours en bas. Avec une barre latérale (carte large), l’ordre s’applique à la colonne de l’image.",
+      order_tabs: "Choix de la caméra",
+      order_mode: "Mode de scène et carte SD",
+      order_camera: "Image de la caméra",
+      order_switch: "Direct / Lecture",
+      order_controls: "Panneau de commande"
     }
   };
 
@@ -1323,7 +1380,12 @@
       chk_mic_app: "Companion aplikacija: aplikacija daje mikrofon",
       chk_twa: "dvosmjerni zvuk",
       chk_ready: "Spremno – dodirnite slušalicu za razgovor",
-      chk_app: "Slušalica za ovu kameru otvara aplikaciju Reolink (opcija „talk_app“)"
+      chk_app: "Slušalica za ovu kameru otvara aplikaciju Reolink (opcija „talk_app“)",
+      sim_ring: "Simulacija zvona – nitko nije na vratima",
+      sim_answer: "Simulacija: u pravom pozivu sada bi započeo razgovor",
+      sim_reply: "Simulacija: „{msg}” bi se sada reproduciralo na vratima",
+      sim_ring_row: "Simuliraj zvono",
+      sim_btn: "Testiraj"
     },
     editor: {
       mode_entity: "Odabir načina na vrhu (npr. input_select za obavijesti)",
@@ -1425,7 +1487,21 @@
       fit_cover: "Ispuni površinu (rubovi izrezani, kao u aplikaciji Reolink)",
       playback_start: "Isječci počinju",
       start_detection: "Kod detekcije (kao u aplikaciji Reolink)",
-      start_beginning: "Na početku isječka"
+      start_beginning: "Na početku isječka",
+      controls_style: "Boje upravljačke ploče",
+      cs_dark: "Tamno (zadano)",
+      cs_theme: "Kao tema Home Assistanta (svijetla ili tamna)",
+      cs_custom: "Vlastite boje",
+      controls_color: "Boja upravljačke ploče",
+      controls_icon_color: "Boja ikona",
+      order: "Redoslijed",
+      order_sub: "Redoslijed područja odozgo prema dolje",
+      order_hint: "Pomičite područja strelicama. Postavke i snimke uvijek ostaju dolje. S bočnom trakom (široka kartica) redoslijed vrijedi za stupac sa slikom.",
+      order_tabs: "Odabir kamere",
+      order_mode: "Način scene i SD kartica",
+      order_camera: "Slika kamere",
+      order_switch: "Uživo / Reprodukcija",
+      order_controls: "Upravljačka ploča"
     }
   };
 
@@ -1618,7 +1694,12 @@
       chk_mic_app: "Aplikacja Companion: mikrofon zapewnia aplikacja",
       chk_twa: "dwukierunkowe audio",
       chk_ready: "Gotowe – dotknij słuchawki, aby mówić",
-      chk_app: "Słuchawka otwiera aplikację Reolink dla tej kamery (opcja „talk_app”)"
+      chk_app: "Słuchawka otwiera aplikację Reolink dla tej kamery (opcja „talk_app”)",
+      sim_ring: "Symulacja dzwonka – nikogo nie ma przy drzwiach",
+      sim_answer: "Symulacja: przy prawdziwym połączeniu rozpoczęłaby się teraz rozmowa",
+      sim_reply: "Symulacja: „{msg}” zostałoby teraz odtworzone przy drzwiach",
+      sim_ring_row: "Symuluj dzwonek",
+      sim_btn: "Testuj"
     },
     editor: {
       mode_entity: "Selektor trybu na górze (np. input_select dla powiadomień)",
@@ -1720,7 +1801,21 @@
       fit_cover: "Wypełnij obszar (krawędzie przycięte, jak w aplikacji Reolink)",
       playback_start: "Klipy zaczynają się",
       start_detection: "Od wykrycia (jak w aplikacji Reolink)",
-      start_beginning: "Od początku klipu"
+      start_beginning: "Od początku klipu",
+      controls_style: "Kolory panelu sterowania",
+      cs_dark: "Ciemny (domyślnie)",
+      cs_theme: "Jak motyw Home Assistant (jasny lub ciemny)",
+      cs_custom: "Własne kolory",
+      controls_color: "Kolor panelu sterowania",
+      controls_icon_color: "Kolor ikon",
+      order: "Kolejność",
+      order_sub: "Kolejność obszarów od góry do dołu",
+      order_hint: "Przesuwaj obszary strzałkami. Ustawienia i nagrania zawsze zostają na dole. Z panelem bocznym (szeroka karta) kolejność dotyczy kolumny z obrazem.",
+      order_tabs: "Wybór kamery",
+      order_mode: "Tryb sceny i karta SD",
+      order_camera: "Obraz kamery",
+      order_switch: "Na żywo / Odtwarzanie",
+      order_controls: "Panel sterowania"
     }
   };
 
@@ -1913,7 +2008,12 @@
       chk_mic_app: "Aplikacija Companion: mikrofon zagotovi aplikacija",
       chk_twa: "dvosmerni zvok",
       chk_ready: "Pripravljeno – tapnite slušalko za pogovor",
-      chk_app: "Slušalka pri tej kameri odpre aplikacijo Reolink (možnost »talk_app«)"
+      chk_app: "Slušalka pri tej kameri odpre aplikacijo Reolink (možnost »talk_app«)",
+      sim_ring: "Simulacija zvonca – pred vrati ni nikogar",
+      sim_answer: "Simulacija: pri pravem klicu bi se zdaj začel pogovor",
+      sim_reply: "Simulacija: »{msg}« bi se zdaj predvajalo pri vratih",
+      sim_ring_row: "Simuliraj zvonec",
+      sim_btn: "Preizkusi"
     },
     editor: {
       mode_entity: "Izbirnik načina na vrhu (npr. input_select za obvestila)",
@@ -2015,7 +2115,21 @@
       fit_cover: "Zapolni površino (robovi obrezani, kot v aplikaciji Reolink)",
       playback_start: "Posnetki se začnejo",
       start_detection: "Pri zaznavi (kot v aplikaciji Reolink)",
-      start_beginning: "Na začetku posnetka"
+      start_beginning: "Na začetku posnetka",
+      controls_style: "Barve nadzorne plošče",
+      cs_dark: "Temno (privzeto)",
+      cs_theme: "Kot tema Home Assistanta (svetla ali temna)",
+      cs_custom: "Lastne barve",
+      controls_color: "Barva nadzorne plošče",
+      controls_icon_color: "Barva ikon",
+      order: "Vrstni red",
+      order_sub: "Vrstni red območij od zgoraj navzdol",
+      order_hint: "Območja premikajte s puščicami. Nastavitve in posnetki vedno ostanejo spodaj. S stransko vrstico (široka kartica) vrstni red velja za stolpec s sliko.",
+      order_tabs: "Izbira kamere",
+      order_mode: "Način scene in kartica SD",
+      order_camera: "Slika kamere",
+      order_switch: "V živo / Predvajanje",
+      order_controls: "Nadzorna plošča"
     }
   };
 
@@ -2064,6 +2178,7 @@
   var EVT_ORDER = ["doorbell", "person", "vehicle", "animal", "package", "face", "smart", "crying", "motion", "other"];
   var DET = ["person", "vehicle", "animal", "motion"];
   var SPEEDS = [1, 1.5, 2, 4, 0.5];
+  var ORDER_DEFAULT = ["tabs", "mode", "camera", "switch", "controls"];
   var BTN_DEFAULT = ["talk", "reply", "siren", "light", "rec", "privacy", "snap", "ptz", "q"];
   var BTN_LABEL = { talk: "talk", reply: "quick_reply", siren: "siren", light: "spotlight", rec: "manual_record", privacy: "privacy", snap: "snapshot", ptz: "ptz", q: "quality" };
   var DOMAIN_ICON = {
@@ -2718,7 +2833,7 @@
         const entity = c.entity || (/^camera\./.test(String(c.prefix || "")) ? c.prefix : void 0);
         const prefix = ((c.prefix && !/^camera\./.test(c.prefix) ? c.prefix : null) || prefixOf(entity) || String(entity).split(".").pop()).replace(/_(schnappschusse_in|snapshots|fliessend)$/, "").replace(CAM_SUFFIX, "");
         const lens = c.lens != null && c.lens !== "" && !Number.isNaN(+c.lens) ? Math.max(0, Math.floor(+c.lens)) : lensOf(entity);
-        return { prefix, entity, lens, doorbell: c.doorbell, nameSet: !!c.name, mediaSet: !!c.media_name, name: c.name || prefix, media_name: c.media_name || c.name || prefix, talk_url: c.talk_url, talk_app: c.talk_app, grid: c.grid, media_folder: c.media_folder, talk_prepare: c.talk_prepare, live_timeout: c.live_timeout, aspect_ratio: c.aspect_ratio, detections: c.detections, playback_badge: c.playback_badge, ptz_speed: c.ptz_speed, playback_order: c.playback_order, doorbell_fit: c.doorbell_fit, playback: c.playback, buttons: c.buttons, zoom: c.zoom, zoom_x: c.zoom_x, zoom_y: c.zoom_y, over };
+        return { prefix, entity, lens, doorbell: c.doorbell, nameSet: !!c.name, mediaSet: !!c.media_name, name: c.name || prefix, media_name: c.media_name || c.name || prefix, talk_url: c.talk_url, talk_app: c.talk_app, grid: c.grid, media_folder: c.media_folder, talk_prepare: c.talk_prepare, live_timeout: c.live_timeout, aspect_ratio: c.aspect_ratio, detections: c.detections, playback_badge: c.playback_badge, ptz_speed: c.ptz_speed, playback_order: c.playback_order, doorbell_fit: c.doorbell_fit, controls_style: c.controls_style, controls_color: c.controls_color, controls_icon_color: c.controls_icon_color, playback: c.playback, buttons: c.buttons, zoom: c.zoom, zoom_x: c.zoom_x, zoom_y: c.zoom_y, over };
       });
       this._idx = 0;
       this._mode = "live";
@@ -3408,8 +3523,15 @@
         if (p && p.localName === "ha-camera-stream" && p.fitMode !== fit) p.fitMode = fit;
       });
     },
-    _startRing(i) {
-      const again = this._ring && this._ring.idx === i;
+    /* Klingeln simulieren (Knopf im Editor): Anrufansicht wie beim echten Klingeln, aber Annehmen startet kein Gespräch
+       und Schnellantworten werden nicht über die Klingel abgespielt */
+    _simRing(i) {
+      if (!this._built || !this._cams[i]) return;
+      this._startRing(i, true);
+      this._toast({ text: this._t("sim_ring"), color: "#636366", icon: "mdi:bell-ring-outline", wrap: true });
+    },
+    _startRing(i, sim) {
+      const again = this._ring && this._ring.idx === i && !!this._ring.sim === !!sim;
       if (this._ring && !again) this._endRing(false);
       if (!again) {
         if (this._grid) this._setGrid(false);
@@ -3423,7 +3545,7 @@
           this._expired = false;
           this._startLive();
         } else if (!this._live) this._loadSnap(i, true);
-        this._ring = { idx: i, startedLive: startLive };
+        this._ring = { idx: i, startedLive: startLive, sim: !!sim };
         if (this._config.doorbell_sound !== false) {
           this._ringTone();
           this._ringToneT = setInterval(() => this._ringTone(), 3e3);
@@ -3439,7 +3561,10 @@
       clearInterval(this._ringToneT);
       if (!r) return;
       this._ring = null;
-      if (answer) {
+      if (answer && r.sim) {
+        this._toast({ text: this._t("sim_answer"), color: "#636366", icon: "mdi:bell-ring-outline", wrap: true });
+        if (r.startedLive && this._live && this._mic === "off") this._stopLive();
+      } else if (answer) {
         this._expired = false;
         if (!this._live) this._startLive();
         if (this._mic === "off") this._toggleTalk();
@@ -3462,6 +3587,11 @@
       if (!id) return;
       this._rOpen = false;
       this._ringReply = false;
+      if (this._ring && this._ring.sim) {
+        this._toast({ text: this._t("sim_reply", { msg: opt }), color: "#636366", icon: "mdi:message-reply-text", wrap: true });
+        this._update();
+        return;
+      }
       this._toast({ text: this._t("reply_playing", { msg: opt }), color: "#636366", icon: "mdi:message-reply-text", wrap: true });
       this._update();
       try {
@@ -5469,6 +5599,12 @@
   // src/styles.js
   var RAC_CSS = `
 :host { --ra: var(--reolink-accent, #1e8bff); --rb: var(--ha-card-background, var(--card-background-color)); }
+/* Farben des Bedienpanels (Option controls_style): dunkel (Standard), wie das Design oder eigene Farben.
+   --reolink-controls-background / --reolink-controls-icon lassen sich auch in einem Design (Theme) setzen */
+ha-card { --rc-bg: var(--reolink-controls-background, #1f1f21); --rc-fg: var(--reolink-controls-icon, #f2f2f2);
+  --rc-bg2: color-mix(in srgb, var(--rc-fg) 7%, var(--rc-bg)); --rc-line: color-mix(in srgb, var(--rc-fg) 9%, transparent); --rc-line2: color-mix(in srgb, var(--rc-fg) 13%, transparent); }
+ha-card.cs-theme { --rc-bg: var(--secondary-background-color, #f0f0f0); --rc-fg: var(--primary-text-color, #212121); --rc-bg2: var(--card-background-color, #fff); --rc-line: var(--divider-color, rgba(0,0,0,.12)); --rc-line2: var(--divider-color, rgba(0,0,0,.12)); }
+ha-card.cs-custom { --rc-bg: var(--rc-c, #1f1f21); --rc-fg: var(--rc-i, #f2f2f2); }
 ha-card { overflow: hidden; padding-bottom: 8px; position: relative; }
 .dlg { position: absolute; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.55); backdrop-filter: blur(2px); }
 .dlg.show { display: flex; }
@@ -5600,14 +5736,14 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .seg button { flex: 1; padding: 7px; border-radius: 8px; font-weight: 600; font-size: 14px; opacity: .7; }
 .seg button.sel { background: var(--rb); opacity: 1; color: var(--ra); box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .barwrap { position: relative; padding: 10px 10px 4px; }
-.bar { display: flex; justify-content: space-around; align-items: center; gap: 2px; padding: 8px 10px; border-radius: 30px; background: #1f1f21; border: 1px solid rgba(255,255,255,.08); }
+.bar { display: flex; justify-content: space-around; align-items: center; gap: 2px; padding: 8px 10px; border-radius: 30px; background: var(--rc-bg); border: 1px solid var(--rc-line); }
 .bar.split { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; }
 .bar .side { display: flex; justify-content: space-around; align-items: center; gap: 2px; min-width: 0; }
-.tbn.big { width: 58px; height: 58px; margin: -8px 0; border-radius: 50%; background: #2c2c2e; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 2px 8px rgba(0,0,0,.35); transition: background .2s, box-shadow .08s, transform .15s; }
+.tbn.big { width: 58px; height: 58px; margin: -8px 0; border-radius: 50%; background: var(--rc-bg2); border: 1px solid var(--rc-line2); box-shadow: 0 2px 8px rgba(0,0,0,.35); transition: background .2s, box-shadow .08s, transform .15s; }
 .tbn.big ha-icon { --mdc-icon-size: 28px; }
 .tbn.big:active { transform: scale(.94); }
 .tbn.big.warn { border-color: transparent; box-shadow: 0 0 0 calc(var(--lvl, 0) * 12px) rgba(255,59,48,.3), 0 2px 8px rgba(0,0,0,.35); }
-.tbn { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: #f2f2f2; transition: background .2s, color .2s; }
+.tbn { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: var(--rc-fg); transition: background .2s, color .2s; }
 .tbn ha-icon { --mdc-icon-size: 24px; }
 .tbn.on { background: var(--ra); color: #fff; }
 .tbn.warn { background: #ff3b30; color: #fff; }
@@ -5638,18 +5774,18 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .ptz { display: none; padding: 4px 10px 6px; }
 .ptz.open { display: block; }
 .pwrap { display: flex; align-items: center; justify-content: center; gap: 28px; }
-.pad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); gap: 4px; padding: 6px; border-radius: 50%; background: #1f1f21; border: 1px solid rgba(255,255,255,.08); }
-.pd, .pz { display: grid; place-items: center; color: #f2f2f2; border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pad { display: grid; grid-template-columns: repeat(3, 48px); grid-template-rows: repeat(3, 48px); gap: 4px; padding: 6px; border-radius: 50%; background: var(--rc-bg); border: 1px solid var(--rc-line); }
+.pd, .pz { display: grid; place-items: center; color: var(--rc-fg); border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; }
 .pd:active, .pz:active { background: var(--ra); color: #fff; }
 .pd ha-icon { --mdc-icon-size: 30px; }
-.pd.u { grid-area: 1 / 2; } .pd.l { grid-area: 2 / 1; } .pd.c { grid-area: 2 / 2; background: #2c2c2e; } .pd.r { grid-area: 2 / 3; } .pd.d { grid-area: 3 / 2; }
+.pd.u { grid-area: 1 / 2; } .pd.l { grid-area: 2 / 1; } .pd.c { grid-area: 2 / 2; background: var(--rc-bg2); } .pd.r { grid-area: 2 / 3; } .pd.d { grid-area: 3 / 2; }
 .pd.c ha-icon { --mdc-icon-size: 20px; }
 .pzoom { display: flex; flex-direction: column; gap: 10px; }
 .zv { text-align: center; font-size: 12px; opacity: .75; min-height: 14px; }
-.pz { width: 48px; height: 48px; background: #1f1f21; border: 1px solid rgba(255,255,255,.08); }
+.pz { width: 48px; height: 48px; background: var(--rc-bg); border: 1px solid var(--rc-line); }
 .pre { margin-top: 10px; } .pre small { display: block; margin: 0 2px 6px; opacity: .7; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { padding: 6px 12px; border-radius: 16px; background: #2c2c2e; color: #f2f2f2; font-size: 13px; }
+.chip { padding: 6px 12px; border-radius: 16px; background: var(--rc-bg2); color: var(--rc-fg); font-size: 13px; }
 .chip.sel { background: var(--ra); color: #fff; }
 .stage.talking .talk { display: block; }
 .stage.talking .bigplay { display: none !important; }
@@ -5667,10 +5803,10 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .tbn.big.ptt { background: var(--ra); color: #fff; border-color: transparent; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .tbn.big.ptt.speaking { transform: scale(1.08); box-shadow: 0 0 0 calc(4px + var(--lvl, 0) * 12px) color-mix(in srgb, var(--ra) 35%, transparent), 0 2px 8px rgba(0,0,0,.35); }
 .talk.pttmode:not(.speaking) .tpill { background: rgba(0,0,0,.6); }
-.qmenu { position: absolute; right: 14px; bottom: calc(100% - 4px); min-width: 190px; padding: 6px; border-radius: 14px; background: #1f1f21; color: #f2f2f2; box-shadow: 0 8px 24px rgba(0,0,0,.4); z-index: 5; display: none; }
+.qmenu { position: absolute; right: 14px; bottom: calc(100% - 4px); min-width: 190px; padding: 6px; border-radius: 14px; background: var(--rc-bg); color: var(--rc-fg); box-shadow: 0 8px 24px rgba(0,0,0,.4); z-index: 5; display: none; }
 .qmenu.open { display: block; }
 /* Schnellantworten in der Anrufansicht: Liste über den Knöpfen, drei Knöpfe enger */
-.ring .rlist { position: static; flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0 0 10px; width: min(92%, 360px); min-width: 0; box-sizing: border-box; }
+.ring .rlist { background: #1f1f21; color: #f2f2f2; position: static; flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0 0 10px; width: min(92%, 360px); min-width: 0; box-sizing: border-box; }
 .ring.replying .rhead { display: none; }
 .ring .rlist .qopt { padding: 8px 10px; }
 .ring.three .rbtns { gap: 32px; }
@@ -5748,6 +5884,10 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .msg { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 18px; color: var(--secondary-text-color); font-size: 14px; }
 
 /* ---------- Querformat (breite Karte) ---------- */
+/* Option order: Bereiche untereinander in eigener Reihenfolge (Einstellungen und Aufnahmen bleiben unten) */
+ha-card.ordered { display: flex; flex-direction: column; }
+ha-card.ordered > .testbar { order: 0; }
+ha-card.ordered > .phead, ha-card.ordered .more, ha-card.ordered .settings, ha-card.ordered > #pane-play { order: 100; }
 ha-card.lay-side, ha-card.lay-bottom { --bar-max: 560px; }
 ha-card.lay-side .barwrap, ha-card.lay-bottom .barwrap { box-sizing: border-box; max-width: var(--bar-max); width: 100%; margin-left: auto; margin-right: auto; }
 ha-card.lay-side { display: grid; align-items: start; grid-template-columns: minmax(0, 1.75fr) minmax(320px, 1fr); }
@@ -5802,7 +5942,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
 `;
 
   // src/version.js
-  var RAC_VERSION = "0.4.5";
+  var RAC_VERSION = "0.4.6";
 
   // src/card/render.js
   var SIREN_HOLD = 5 * 60 * 1e3;
@@ -6276,9 +6416,66 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         if (b.getAttribute("aria-label") !== b.title) b.setAttribute("aria-label", b.title);
       });
     },
+    /* Option controls_style (Karte oder pro Kamera): Farben des Bedienpanels. dark = wie bisher, theme = wie das Design
+       von Home Assistant, custom = controls_color / controls_icon_color (Farbname, #hex oder [r, g, b] aus dem Editor) */
+    _applyControlsStyle(card) {
+      const c = this._cam || {};
+      const pick = (k) => c[k] !== void 0 && c[k] !== null && c[k] !== "" ? c[k] : this._config[k];
+      const style = String(pick("controls_style") || "dark");
+      const col = (v) => {
+        if (Array.isArray(v) && v.length >= 3 && v.every((x) => Number.isFinite(+x))) return `rgb(${v.slice(0, 3).map((x) => Math.max(0, Math.min(255, Math.round(+x)))).join(", ")})`;
+        return typeof v === "string" && /^[#a-z0-9(),.%\s-]{1,40}$/i.test(v.trim()) ? v.trim() : "";
+      };
+      const custom = style === "custom";
+      card.classList.toggle("cs-theme", style === "theme");
+      card.classList.toggle("cs-custom", custom);
+      [["--rc-c", "controls_color"], ["--rc-i", "controls_icon_color"]].forEach(([v, k]) => {
+        const val = custom ? col(pick(k)) : "";
+        if (card.style.getPropertyValue(v) !== val) {
+          if (val) card.style.setProperty(v, val);
+          else card.style.removeProperty(v);
+        }
+      });
+    },
+    /* Option order: Reihenfolge der Bereiche (Kameraauswahl, Modus, Kamerabild, Live/Wiedergabe, Bedienpanel).
+       Ungültige Namen fallen weg, fehlende kommen in der Standard-Reihenfolge hinten dazu. null = Standard */
+    _order() {
+      const o = this._config.order;
+      if (!Array.isArray(o)) return null;
+      const list = [...new Set(o.map((x) => String(x).toLowerCase()).filter((x) => ORDER_DEFAULT.includes(x)))];
+      ORDER_DEFAULT.forEach((x) => {
+        if (!list.includes(x)) list.push(x);
+      });
+      return list.join() === ORDER_DEFAULT.join() ? null : list;
+    },
+    /* Reihenfolge anwenden: untereinander über flex-order, mit Seitenleiste über die Zeilen der Bildspalte */
+    _applyOrder(card, side) {
+      const list = this._order();
+      const $ = this.$, root = this.shadowRoot;
+      const PARTS = { tabs: [root.querySelector(".top")], mode: [$("hub")], camera: [$("warns"), $("stage")], switch: [root.querySelector(".seg")], controls: [root.querySelector(".barwrap"), $("backlive"), $("ptz")] };
+      card.classList.toggle("ordered", !!list && !side);
+      let row = 2;
+      ORDER_DEFAULT.forEach((k) => PARTS[k].forEach((el) => {
+        if (el) {
+          el.style.order = "";
+          el.style.gridRow = "";
+        }
+      }));
+      if (!list) return;
+      list.forEach((k, i) => PARTS[k].forEach((el, j) => {
+        if (!el) return;
+        if (!side) {
+          el.style.order = String(10 + i * 10 + j);
+          return;
+        }
+        if (k === "switch" || el.id === "backlive") return;
+        el.style.gridRow = String(row++);
+      }));
+    },
     _update() {
       if (!this._built || !this._hass) return;
       if (this.shadowRoot.querySelector("ha-card").dataset.layout === void 0) this._applyLayout();
+      this._applyControlsStyle(this.shadowRoot.querySelector("ha-card"));
       const $ = this.$, c = this._cam, root = this.shadowRoot;
       const playing = !!this._playing;
       root.querySelectorAll(".tab").forEach((b) => {
@@ -6447,7 +6644,9 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         $("pedge").classList.toggle("left", left);
         $("pedge").querySelector("ha-icon").setAttribute("icon", left ? "mdi:chevron-right" : "mdi:chevron-left");
       }
-      $("pane-live").style.display = side ? "contents" : this._mode === "live" ? "" : "none";
+      const ordered = !side && !!this._order();
+      $("pane-live").style.display = side ? "contents" : this._mode === "live" ? ordered ? "contents" : "" : "none";
+      this._applyOrder(root.querySelector("ha-card"), side);
       $("pane-play").style.display = side ? pan === "events" ? "" : "none" : this._mode === "play" ? "" : "none";
       if (side) {
         this._updateLivePane();
@@ -6633,13 +6832,15 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
       if (!this._groupsOpen && groups.length) this._groupsOpen = /* @__PURE__ */ new Set([groups[0].g]);
       if (!this._groupsOpen) return;
       const open = (g) => this._groupsOpen.has(g);
-      const chk = !this._snapOnly();
-      const sig = `${this._idx}|${this._lang}|${chk}|${[...this._groupsOpen].join(",")}|${groups.map((g) => g.g + ":" + g.items.map((i) => i.key).join(",")).join(";")}`;
+      const chk = !this._snapOnly(), bell = !!this._bellId(this._cam);
+      const sig = `${this._idx}|${this._lang}|${chk}|${bell}|${[...this._groupsOpen].join(",")}|${groups.map((g) => g.g + ":" + g.items.map((i) => i.key).join(",")).join(";")}`;
       if (box.dataset.sig !== sig) {
         box.dataset.sig = sig;
-        box.innerHTML = groups.map((g) => `<div class="grp${open(g.g) ? " open" : ""}">
+        box.innerHTML = (bell ? `<div class="chkgrp"><div class="gb"><div class="row btn" data-k="sim_ring"><ha-icon icon="mdi:bell-ring-outline"></ha-icon><span class="rl">${this._t("sim_ring_row")}</span><button class="rowbtn" id="simring">${this._t("sim_btn")}</button></div></div></div>` : "") + groups.map((g) => `<div class="grp${open(g.g) ? " open" : ""}">
         <button class="gh" data-g="${g.g}" aria-expanded="${open(g.g)}"><ha-icon icon="${g.icon}"></ha-icon><span>${this._t(g.g)}</span><ha-icon class="gc" icon="mdi:chevron-${open(g.g) ? "up" : "down"}"></ha-icon></button>
         ${open(g.g) ? `<div class="gb">${g.items.map((it) => this._rowHtml(it)).join("")}</div>` : ""}</div>`).join("") + (chk ? `<div class="chkgrp"><div class="gb"><div class="row btn" data-k="talk_check"><ha-icon icon="mdi:phone-check"></ha-icon><span class="rl">${this._t("talk_check")}</span><button class="rowbtn" id="talkchk">${this._t("check_btn")}</button></div></div></div>` : "");
+        const sr = box.querySelector("#simring");
+        if (sr) sr.onclick = () => this._simRing(this._idx);
         const tc = box.querySelector("#talkchk");
         if (tc) tc.onclick = () => this._checkTalk();
         box.querySelectorAll(".gh").forEach((b) => {
@@ -6786,6 +6987,10 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
       const camOpts = detected.map((c) => ({ value: c.prefix, label: detected.filter((d) => d.name === c.name).length > 1 ? `${c.name} (${c.prefix})` : c.name }));
       const others = otherCameras(this._hass);
       others.forEach((o) => camOpts.push({ value: o.entity, label: `${o.name} · ${L.other_cam}` }));
+      const colorRow = { type: "grid", name: "", schema: [
+        { name: "controls_color", selector: { color_rgb: {} } },
+        { name: "controls_icon_color", selector: { color_rgb: {} } }
+      ] };
       const group = (key, icon, schema) => ({ type: "expandable", name: key, flatten: true, title: L[key], icon, schema });
       const general = [
         group("grp_display", "mdi:monitor-dashboard", [
@@ -6797,6 +7002,9 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
             { name: "start_view", selector: { select: { mode: "dropdown", options: [{ value: "single", label: L.start_single }, { value: "grid", label: L.start_grid }] } } },
             { name: "grid_columns", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: L.auto }, ...["1", "2", "3", "4"].map((v) => ({ value: v, label: v }))] } } }
           ] },
+          // Farben des Bedienpanels: dunkel (Standard), wie das Design oder eigene Farben
+          { name: "controls_style", selector: { select: { mode: "dropdown", options: ["dark", "theme", "custom"].map((v) => ({ value: v, label: L[`cs_${v}`] })) } } },
+          ...this._config.controls_style === "custom" ? [colorRow] : [],
           { name: "language", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: L.auto }, { value: "en", label: "English" }, { value: "de", label: "Deutsch" }, { value: "fr", label: "Français" }, { value: "hr", label: "Hrvatski" }, { value: "pl", label: "Polski" }, { value: "sl", label: "Slovenščina" }] } } },
           { type: "grid", name: "", schema: [
             { name: "show_camera_tabs", selector: { boolean: {} } },
@@ -6878,14 +7086,14 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
           ] }
         ] }
       ];
-      const defaults = { mode_entity: "", audio: "manual", doorbell_timeout: 30, doorbell_sound: true, default_quality: "fluent", live_timeout: 300, auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: "single", talk_mode: "ptt", grid_columns: "auto", grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: void 0, playback_order: "newest_first", playback_start: "detection", doorbell_fit: "contain", layout: "auto", panel: "events", playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: "reolink_hub", language: "auto" };
+      const defaults = { mode_entity: "", audio: "manual", doorbell_timeout: 30, doorbell_sound: true, default_quality: "fluent", live_timeout: 300, auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: "single", talk_mode: "ptt", grid_columns: "auto", grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: void 0, playback_order: "newest_first", playback_start: "detection", doorbell_fit: "contain", controls_style: "dark", controls_color: void 0, controls_icon_color: void 0, layout: "auto", panel: "events", playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: "reolink_hub", language: "auto" };
       const lensField = { name: "lens", selector: { select: { mode: "dropdown", options: [{ value: "0", label: L.lens_0 }, { value: "1", label: L.lens_1 }] } } };
       const effLens = (c) => c.lens != null && c.lens !== "" ? +c.lens || 0 : lensOf(c.entity);
       const withLens = (c) => ({ ...c, lens: String(effLens(c)) });
       if (!this._openCams) this._openCams = new Set(this._config.cameras.length === 1 ? [0] : []);
       this.shadowRoot.innerHTML = `<style>
       .cams { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 12px; }
-      #btnbox { margin-top: 12px; }
+      #btnbox, #ordbox { margin-top: 12px; }
       .cam { border: 1px solid var(--divider-color); border-radius: 12px; }
       .ch { display: flex; align-items: center; gap: 8px; padding: 10px 12px; cursor: pointer; user-select: none; }
       .ch .tt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -6913,7 +7121,9 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
     <h3>${L.cameras}</h3><div class="cams" id="cams"></div><button class="add" id="add">+ ${L.add}</button>
     <h3>${L.general}</h3><div id="gen"></div>
     <div class="cam${this._openBtns ? " open" : ""}" id="btnbox"><div class="ch" id="btnhead"><span class="chev">›</span><span class="tt"><b>${L.buttons}</b><small>${L.buttons_sub}</small></span></div>
-      <div class="cb"><p class="hint">${L.buttons_hint}</p><div id="btns"></div></div></div>`;
+      <div class="cb"><p class="hint">${L.buttons_hint}</p><div id="btns"></div></div></div>
+    <div class="cam${this._openOrder ? " open" : ""}" id="ordbox"><div class="ch" id="ordhead"><span class="chev">›</span><span class="tt"><b>${L.order}</b><small>${L.order_sub}</small></span></div>
+      <div class="cb"><p class="hint">${L.order_hint}</p><div class="btns" id="ord"></div></div></div>`;
       const label = (s) => L[s.name] || s.name;
       const cams = this.shadowRoot.getElementById("cams");
       this._camRefresh = [];
@@ -7070,6 +7280,16 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
           else cfg[k] = v[k];
         });
         if (cfg.grid_columns !== void 0) cfg.grid_columns = +cfg.grid_columns;
+        if (cfg.controls_style !== "custom") {
+          delete cfg.controls_color;
+          delete cfg.controls_icon_color;
+        }
+        const disp = general[0].schema, at = disp.indexOf(colorRow);
+        if (cfg.controls_style === "custom" !== at >= 0) {
+          if (at >= 0) disp.splice(at, 1);
+          else disp.splice(disp.findIndex((f) => f.name === "controls_style") + 1, 0, colorRow);
+          gen.schema = [...general];
+        }
         gen.data = { ...v };
         this._changed(cfg);
         this._camRefresh.forEach((f) => f());
@@ -7079,6 +7299,32 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         this._openBtns = !this._openBtns;
         this.shadowRoot.getElementById("btnbox").classList.toggle("open", this._openBtns);
       };
+      this.shadowRoot.getElementById("ordhead").onclick = () => {
+        this._openOrder = !this._openOrder;
+        this.shadowRoot.getElementById("ordbox").classList.toggle("open", this._openOrder);
+      };
+      const cur = Array.isArray(this._config.order) ? this._config.order.filter((x) => ORDER_DEFAULT.includes(x)) : [];
+      const ord = [...new Set(cur), ...ORDER_DEFAULT.filter((x) => !cur.includes(x))];
+      const ordBox = this.shadowRoot.getElementById("ord");
+      ord.forEach((k, i) => {
+        const row = document.createElement("div");
+        row.className = "brow";
+        row.dataset.o = k;
+        row.innerHTML = `<div class="bh"><span class="bl">${esc(L[`order_${k}`] || k)}</span>
+        <button data-a="up" title="${L.up}" ${i ? "" : "disabled"}>↑</button><button data-a="down" title="${L.down}" ${i < ord.length - 1 ? "" : "disabled"}>↓</button></div>`;
+        row.querySelectorAll("button").forEach((btn) => {
+          btn.onclick = () => {
+            const next = [...ord], j = btn.dataset.a === "up" ? i - 1 : i + 1;
+            [next[i], next[j]] = [next[j], next[i]];
+            const cfg = { ...this._config };
+            if (next.join() === ORDER_DEFAULT.join()) delete cfg.order;
+            else cfg.order = next;
+            this._changed(cfg);
+            this._render();
+          };
+        });
+        ordBox.appendChild(row);
+      });
       const cardBtns = Array.isArray(this._config.buttons) ? this._config.buttons : BTN_DEFAULT;
       this.shadowRoot.getElementById("btns").appendChild(this._btnEditor(cardBtns, (next) => {
         const cfg = { ...this._config };
@@ -7198,7 +7444,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         preview: false,
         documentationURL: "https://github.com/niondevelop/reolink-app-card",
         getEntitySuggestion: (hass, entityId) => cardSuggestion(hass, entityId),
-        description: "Live view, two-way audio, controls, settings and SD card playback for Reolink cameras, styled like the Reolink app. Cameras from other makers work too"
+        description: "App-like camera card: live view, recordings, event timeline, two-way audio, doorbell calls and camera controls. Works with Reolink (extended features), Tapo, UniFi Protect, Hikvision, ONVIF and any Home Assistant camera"
       });
     }
     console.info(`%c REOLINK-APP-CARD %c ${RAC_VERSION}${label ? ` ${label}` : ""} `, "background:#1e8bff;color:#fff", "");

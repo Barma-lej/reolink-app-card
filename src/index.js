@@ -14,7 +14,7 @@ function register(label) {
   if (!window.customCards.some((c) => c.type === 'reolink-app-card')) {
     window.customCards.push({ type: 'reolink-app-card', name: 'Reolink App Card', preview: false, documentationURL: 'https://github.com/niondevelop/reolink-app-card',
       getEntitySuggestion: (hass, entityId) => cardSuggestion(hass, entityId),
-      description: 'Live view, two-way audio, controls, settings and SD card playback for Reolink cameras, styled like the Reolink app. Cameras from other makers work too' });
+      description: 'App-like camera card: live view, recordings, event timeline, two-way audio, doorbell calls and camera controls. Works with Reolink (extended features), Tapo, UniFi Protect, Hikvision, ONVIF and any Home Assistant camera' });
   }
   console.info(`%c REOLINK-APP-CARD %c ${RAC_VERSION}${label ? ` ${label}` : ''} `, 'background:#1e8bff;color:#fff', '');
 }

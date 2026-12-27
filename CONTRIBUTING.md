@@ -17,7 +17,7 @@ Thanks for helping! Issues and pull requests are welcome.
 | `src/card/render.js` | HTML of the card |
 | `src/editor.js` | Visual editor |
 | `src/channel.js` | Per-browser switch to a test file in `/local/reolink-test/` |
-| `src/translations/*.json` | Texts in English, German and French (`card` and `editor`); `src/i18n.js` loads them |
+| `src/translations/*.json` | Texts in English, German, French, Croatian, Polish and Slovenian (`card` and `editor`); `src/i18n.js` loads them |
 | `src/entities.js`, `constants.js`, `suggestions.js`, `styles.js`, `util.js` | Shared helpers |
 | `dist/reolink-app-card.js` | **Generated** – the file HACS installs. Don't edit it by hand |
 | `test/unit/` | Unit tests (Node test runner) |
@@ -51,7 +51,7 @@ To try a change in Home Assistant, copy `dist/reolink-app-card.js` to `/config/w
 
 ## Screenshots
 
-`npm run screenshots` renders the README images in `images/` from a simulated Home Assistant with two demo cameras (run `npm run build` first). The demo camera pictures in `scripts/screenshots/` are rendered, not real cameras; `scripts/screenshots/render-scenes.py` recreates them (needs Python with numpy and Pillow).
+`npm run screenshots`, `npm run screenshots:all` and `npm run gifs` render the README images and animations in `images/` from a simulated Home Assistant with five demo cameras (run `npm run build` first; needs ffmpeg and Python with Pillow). The camera pictures are demo photos in `scripts/screenshots/scenes/`. Details: [docs/development.md](docs/development.md#screenshots-and-animations).
 
 ## Releasing
 

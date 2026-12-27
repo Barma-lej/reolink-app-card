@@ -41,8 +41,16 @@ export default {
     (this._pics || []).forEach((p) => { if (p && p.localName === 'ha-camera-stream' && p.fitMode !== fit) p.fitMode = fit; });
   },
 
-  _startRing(i) {
-    const again = this._ring && this._ring.idx === i;
+  /* Klingeln simulieren (Knopf im Editor): Anrufansicht wie beim echten Klingeln, aber Annehmen startet kein Gespräch
+     und Schnellantworten werden nicht über die Klingel abgespielt */
+  _simRing(i) {
+    if (!this._built || !this._cams[i]) return;
+    this._startRing(i, true);
+    this._toast({ text: this._t('sim_ring'), color: '#636366', icon: 'mdi:bell-ring-outline', wrap: true });
+  },
+
+  _startRing(i, sim) {
+    const again = this._ring && this._ring.idx === i && !!this._ring.sim === !!sim;
     if (this._ring && !again) this._endRing(false);
     if (!again) {
       if (this._grid) this._setGrid(false);
@@ -51,7 +59,7 @@ export default {
       // Livebild nur während des Klingelns und nur, wenn die Karte sichtbar ist (Akku)
       const startLive = !this._live && this._visible && !document.hidden;
       if (startLive) { this._expired = false; this._startLive(); } else if (!this._live) this._loadSnap(i, true);
-      this._ring = { idx: i, startedLive: startLive };
+      this._ring = { idx: i, startedLive: startLive, sim: !!sim };
       if (this._config.doorbell_sound !== false) { this._ringTone(); this._ringToneT = setInterval(() => this._ringTone(), 3000); }
     }
     clearTimeout(this._ringT);
@@ -64,7 +72,10 @@ export default {
     clearTimeout(this._ringT); clearInterval(this._ringToneT);
     if (!r) return;
     this._ring = null;
-    if (answer) {
+    if (answer && r.sim) {
+      this._toast({ text: this._t('sim_answer'), color: '#636366', icon: 'mdi:bell-ring-outline', wrap: true });
+      if (r.startedLive && this._live && this._mic === 'off') this._stopLive();
+    } else if (answer) {
       this._expired = false;
       if (!this._live) this._startLive();
       if (this._mic === 'off') this._toggleTalk();
@@ -86,6 +97,11 @@ export default {
     const id = this._replyEnt(cam);
     if (!id) return;
     this._rOpen = false; this._ringReply = false;
+    if (this._ring && this._ring.sim) {
+      this._toast({ text: this._t('sim_reply', { msg: opt }), color: '#636366', icon: 'mdi:message-reply-text', wrap: true });
+      this._update();
+      return;
+    }
     this._toast({ text: this._t('reply_playing', { msg: opt }), color: '#636366', icon: 'mdi:message-reply-text', wrap: true });
     this._update();
     try {

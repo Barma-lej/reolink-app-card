@@ -186,7 +186,12 @@
     "chk_mic_app": "Companion-App: Die App stellt das Mikrofon",
     "chk_twa": "Zwei-Wege-Audio",
     "chk_ready": "Bereit – auf den Hörer tippen zum Sprechen",
-    "chk_app": "Der Hörer öffnet bei dieser Kamera die Reolink-App (Option „talk_app“)"
+    "chk_app": "Der Hörer öffnet bei dieser Kamera die Reolink-App (Option „talk_app“)",
+    "sim_ring": "Klingel-Simulation – niemand ist an der Tür",
+    "sim_answer": "Simulation: Bei einem echten Anruf würde jetzt das Gespräch starten",
+    "sim_reply": "Simulation: „{msg}“ würde jetzt an der Tür abgespielt",
+    "sim_ring_row": "Klingeln simulieren",
+    "sim_btn": "Testen"
   },
   "editor": {
     "mode_entity": "Modus-Auswahl oben (z. B. input_select für Benachrichtigungen)",
@@ -288,6 +293,20 @@
     "fit_cover": "Fläche füllen (Ränder abgeschnitten, wie in der Reolink-App)",
     "playback_start": "Clips starten",
     "start_detection": "An der Erkennung (wie in der Reolink-App)",
-    "start_beginning": "Am Anfang des Clips"
+    "start_beginning": "Am Anfang des Clips",
+    "controls_style": "Farben des Bedienpanels",
+    "cs_dark": "Dunkel (Standard)",
+    "cs_theme": "Wie das Design von Home Assistant (hell oder dunkel)",
+    "cs_custom": "Eigene Farben",
+    "controls_color": "Farbe des Bedienpanels",
+    "controls_icon_color": "Farbe der Symbole",
+    "order": "Reihenfolge",
+    "order_sub": "Reihenfolge der Bereiche von oben nach unten",
+    "order_hint": "Bereiche mit den Pfeilen verschieben. Einstellungen und Aufnahmen bleiben immer unten. Mit Seitenleiste (breite Karte) gilt die Reihenfolge in der Spalte mit dem Bild.",
+    "order_tabs": "Kameraauswahl",
+    "order_mode": "Szenenmodus und SD-Karte",
+    "order_camera": "Kamerabild",
+    "order_switch": "Live / Wiedergabe",
+    "order_controls": "Bedienpanel"
   }
 }

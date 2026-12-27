@@ -186,7 +186,12 @@
     "chk_mic_app": "App Companion : l’app fournit le micro",
     "chk_twa": "audio bidirectionnel",
     "chk_ready": "Prêt – appuyez sur le combiné pour parler",
-    "chk_app": "Le combiné ouvre l’app Reolink pour cette caméra (option « talk_app »)"
+    "chk_app": "Le combiné ouvre l’app Reolink pour cette caméra (option « talk_app »)",
+    "sim_ring": "Simulation de sonnette – personne n’est à la porte",
+    "sim_answer": "Simulation : lors d’un vrai appel, l’interphone démarrerait maintenant",
+    "sim_reply": "Simulation : « {msg} » serait diffusé à la porte maintenant",
+    "sim_ring_row": "Simuler la sonnette",
+    "sim_btn": "Tester"
   },
   "editor": {
     "mode_entity": "Sélecteur de mode en haut (p. ex. un input_select pour les notifications)",
@@ -288,6 +293,20 @@
     "fit_cover": "Remplir la surface (bords coupés, comme l’app Reolink)",
     "playback_start": "Début des clips",
     "start_detection": "À la détection (comme l’app Reolink)",
-    "start_beginning": "Au début du clip"
+    "start_beginning": "Au début du clip",
+    "controls_style": "Couleurs du panneau de commande",
+    "cs_dark": "Sombre (par défaut)",
+    "cs_theme": "Comme le thème de Home Assistant (clair ou sombre)",
+    "cs_custom": "Couleurs personnalisées",
+    "controls_color": "Couleur du panneau",
+    "controls_icon_color": "Couleur des icônes",
+    "order": "Ordre",
+    "order_sub": "Ordre des zones de haut en bas",
+    "order_hint": "Déplacez les zones avec les flèches. Les réglages et les enregistrements restent toujours en bas. Avec une barre latérale (carte large), l’ordre s’applique à la colonne de l’image.",
+    "order_tabs": "Choix de la caméra",
+    "order_mode": "Mode de scène et carte SD",
+    "order_camera": "Image de la caméra",
+    "order_switch": "Direct / Lecture",
+    "order_controls": "Panneau de commande"
   }
 }
