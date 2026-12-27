@@ -41,7 +41,7 @@ test('Seitenleiste: offene Gruppen werden nicht gestaucht (die Leiste scrollt st
   const c = await openCard(browser, server, { config: { cameras: [{ prefix: 'hof' }], auto_live: false, show_hub: false }, hass: { states } });
   await c.page.setViewportSize({ width: 1140, height: 900 });
   await c.run(() => { document.getElementById('wrap').style.width = '1100px'; });
-  await wait(300);
+  await wait(500);
   await c.click('#p-set');
   await wait(300);
   const n = await c.run(() => window.__card.shadowRoot.querySelectorAll('#settings .gh').length);

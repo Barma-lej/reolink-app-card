@@ -25,7 +25,7 @@ export default {
           <div class="media" id="media">
             <img class="prev" id="prev" alt="">
             <div class="pic" id="pic"></div>
-            <video id="video" playsinline controls></video>
+            <video id="video" playsinline controls controlslist="nofullscreen"></video>
           </div>
           <div class="preload" id="preload" role="status" aria-live="polite" hidden><ha-icon icon="mdi:download"></ha-icon><span id="preload-t"></span><i><b id="preload-b"></b></i></div>
           <div class="grid" id="grid"></div>
@@ -327,13 +327,19 @@ export default {
 
   /* Anordnung: hochkant (Handy, schmale Spalte) oder bei breiter Karte Seitenleiste rechts/links bzw. alles unten.
      layout: auto (breit → rechts) | right | left | bottom */
-  _applyLayout() {
+  _applyLayout(now) {
     const card = this.shadowRoot && this.shadowRoot.querySelector('ha-card');
     if (!card) return;
-    const wide = card.clientWidth >= 760;
+    // Im Vollbild (auch dem des Android-Videoplayers) ändert sich die Breite nur vorübergehend: Layout nicht wechseln
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    const cur = card.dataset.layout;
+    // Abstand zur Grenze: breit ab 760 px, zurück erst unter 720 px – sonst kann es hin- und herspringen
+    const wide = card.clientWidth >= (cur ? 720 : 760);
     const want = String(this._config.layout || 'auto');
     const lay = !wide ? '' : want === 'auto' ? 'right' : ['right', 'left', 'bottom'].includes(want) ? want : '';
-    if (card.dataset.layout === lay) return;
+    if (cur === lay) { clearTimeout(this._layT); return; }
+    // Beim ersten Mal sofort, danach erst, wenn die neue Breite kurz stabil bleibt (z. B. beim Drehen des Handys)
+    if (cur !== undefined && !now) { clearTimeout(this._layT); this._layT = setTimeout(() => this._applyLayout(true), 200); return; }
     card.dataset.layout = lay;
     ['right', 'left', 'bottom'].forEach((x) => card.classList.toggle(`lay-${x}`, lay === x));
     card.classList.toggle('lay-side', lay === 'right' || lay === 'left');

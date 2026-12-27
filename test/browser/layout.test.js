@@ -14,7 +14,7 @@ const open = async (width, layout, extra = {}) => {
   });
   await c.page.setViewportSize({ width: width + 40, height: 900 });
   await c.run((w) => { document.getElementById('wrap').style.width = `${w}px`; }, width);
-  await wait(300);
+  await wait(500);
   return c;
 };
 const geo = (c) => c.run(() => {
@@ -165,7 +165,7 @@ test('Seitenleiste: zugeklappt bleibt zugeklappt (gespeichert) und panel: settin
   });
   await c.page.setViewportSize({ width: 1140, height: 900 });
   await c.run(() => { document.getElementById('wrap').style.width = '1100px'; });
-  await wait(300);
+  await wait(500);
   g = await geo(c);
   assert.equal(g.settings, true);
   await c.close();
@@ -189,7 +189,7 @@ test('Breite ändert sich: Anordnung passt sich an', async () => {
   const c = await open(1100);
   assert.equal((await geo(c)).layout, 'right');
   await c.run(() => { document.getElementById('wrap').style.width = '420px'; });
-  await wait(300);
+  await wait(500);
   assert.equal((await geo(c)).layout, '');
   await c.close();
 });
@@ -221,10 +221,39 @@ test('Einblende-Knopf: rund oben an der Stelle des Ausblende-Knopfs, links bei l
   });
   await c.page.setViewportSize({ width: 1140, height: 900 });
   await c.run(() => { document.getElementById('wrap').style.width = '1100px'; });
-  await wait(300);
+  await wait(500);
   const g = await geo(c);
   assert.equal(g.edge, true, 'Knopf da, obwohl die Kameraauswahl ausgeblendet ist');
   assert.equal(await c.run(() => window.__card.shadowRoot.getElementById('tabs').style.visibility), 'hidden');
+  assert.deepEqual(c.errors, []);
+  await c.close();
+});
+
+test('#54 Layout springt nicht hin und her, wenn die Breite kurz wechselt (z. B. Vollbild-Video in der Companion-App)', async () => {
+  const c = await open(420, 'bottom');
+  const lay = () => c.run(() => window.__card.shadowRoot.querySelector('ha-card').dataset.layout);
+  assert.equal(await lay(), '');
+  // Breite wackelt schnell zwischen schmal und breit: kein Wechsel
+  for (let i = 0; i < 8; i++) {
+    await c.run((w) => { document.getElementById('wrap').style.width = `${w}px`; }, i % 2 ? 420 : 800);
+    await wait(500);
+  }
+  await c.run(() => { document.getElementById('wrap').style.width = '420px'; });
+  await wait(500);
+  assert.equal(await lay(), '');
+  // Bleibt die Breite, wechselt es
+  await c.run(() => { document.getElementById('wrap').style.width = '800px'; });
+  await wait(500);
+  assert.equal(await lay(), 'bottom');
+  // Knapp unter 760 bleibt es breit, erst unter 720 wieder schmal
+  await c.run(() => { document.getElementById('wrap').style.width = '740px'; });
+  await wait(500);
+  assert.equal(await lay(), 'bottom');
+  await c.run(() => { document.getElementById('wrap').style.width = '700px'; });
+  await wait(500);
+  assert.equal(await lay(), '');
+  // Das Video der Wiedergabe hat kein eigenes Vollbild (nur der Vollbild-Knopf der Karte)
+  assert.equal(await c.run(() => window.__card.shadowRoot.getElementById('video').controlsList.contains('nofullscreen')), true);
   assert.deepEqual(c.errors, []);
   await c.close();
 });

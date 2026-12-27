@@ -4818,6 +4818,10 @@
       if (el.updateComplete) await el.updateComplete;
       const v = this._vid();
       if (v && v !== this.$("video")) {
+        try {
+          if (v.controlsList) v.controlsList.add("nofullscreen");
+        } catch (_) {
+        }
         v.playbackRate = this._speed;
         v.addEventListener("loadedmetadata", () => {
           v.playbackRate = this._speed;
@@ -5798,7 +5802,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
 `;
 
   // src/version.js
-  var RAC_VERSION = "0.4.4";
+  var RAC_VERSION = "0.4.5";
 
   // src/card/render.js
   var SIREN_HOLD = 5 * 60 * 1e3;
@@ -5818,7 +5822,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
           <div class="media" id="media">
             <img class="prev" id="prev" alt="">
             <div class="pic" id="pic"></div>
-            <video id="video" playsinline controls></video>
+            <video id="video" playsinline controls controlslist="nofullscreen"></video>
           </div>
           <div class="preload" id="preload" role="status" aria-live="polite" hidden><ha-icon icon="mdi:download"></ha-icon><span id="preload-t"></span><i><b id="preload-b"></b></i></div>
           <div class="grid" id="grid"></div>
@@ -6238,13 +6242,23 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
     },
     /* Anordnung: hochkant (Handy, schmale Spalte) oder bei breiter Karte Seitenleiste rechts/links bzw. alles unten.
        layout: auto (breit → rechts) | right | left | bottom */
-    _applyLayout() {
+    _applyLayout(now) {
       const card = this.shadowRoot && this.shadowRoot.querySelector("ha-card");
       if (!card) return;
-      const wide = card.clientWidth >= 760;
+      if (document.fullscreenElement || document.webkitFullscreenElement) return;
+      const cur = card.dataset.layout;
+      const wide = card.clientWidth >= (cur ? 720 : 760);
       const want = String(this._config.layout || "auto");
       const lay = !wide ? "" : want === "auto" ? "right" : ["right", "left", "bottom"].includes(want) ? want : "";
-      if (card.dataset.layout === lay) return;
+      if (cur === lay) {
+        clearTimeout(this._layT);
+        return;
+      }
+      if (cur !== void 0 && !now) {
+        clearTimeout(this._layT);
+        this._layT = setTimeout(() => this._applyLayout(true), 200);
+        return;
+      }
       card.dataset.layout = lay;
       ["right", "left", "bottom"].forEach((x) => card.classList.toggle(`lay-${x}`, lay === x));
       card.classList.toggle("lay-side", lay === "right" || lay === "left");

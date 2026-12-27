@@ -114,7 +114,7 @@ test('Raster: Leertaste auf einer Kachel wählt nur aus und startet keinen Clip'
   const c = await openCard(browser, server, { config: { ...CFG, layout: 'right', cameras: [{ ...CFG.cameras[0], media_name: 'Garten' }, { ...CFG.cameras[1], media_name: 'Eingang' }] }, hass: { states: STATES, mediaCameras: ['Garten', 'Eingang'], files: ['08:00:00 0:00:40 Person'] } });
   await c.page.setViewportSize({ width: 1140, height: 900 });
   await c.run(() => { document.getElementById('wrap').style.width = '1100px'; });
-  await wait(300);
+  await wait(500);
   await c.run(() => window.__card._setGrid(true));
   await wait(600);
   const pre = await c.run(() => ({ ev: window.__card._eventsShown(), files: (window.__card._visibleFiles || []).length }));

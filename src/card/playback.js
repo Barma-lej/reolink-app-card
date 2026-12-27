@@ -455,6 +455,8 @@ export default {
     if (el.updateComplete) await el.updateComplete;
     const v = this._vid();
     if (v && v !== this.$('video')) {
+      // Nur unser Vollbild-Knopf: das Vollbild des Android-Videoplayers flackert in der Companion-App
+      try { if (v.controlsList) v.controlsList.add('nofullscreen'); } catch (_) { /* ignorieren */ }
       v.playbackRate = this._speed;
       v.addEventListener('loadedmetadata', () => { v.playbackRate = this._speed; });
       v.addEventListener('ended', () => { if (this._config.autoplay_next) this._playNext(true); });
