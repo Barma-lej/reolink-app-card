@@ -247,6 +247,98 @@ def scene_entrance():
     return img
 
 
+def scene_terrace():
+    horizon = 330
+    img = sky(horizon)
+    img = treeline(img, horizon + 40, 130, seed=121, tint=(58, 84, 56), haze=0.45)
+    img = lawn(img, horizon + 40)
+    # Holzdeck mit Dielen in Perspektive (vorne breit, hinten schmal)
+    deck = (yy > 520).astype(float)
+    gx, gz, _ = ground_uv(horizon + 40)
+    plank = np.abs(((gx * 3.2) % 1.0) - 0.5) < 0.47
+    grain = fbm(gx * 4, gz * 0.6, 3, seed=122)
+    wood = mix(col(118, 84, 56), col(168, 124, 84), grain) * (0.82 + 0.18 * plank)[..., None]
+    img = paint(img, deck, wood)
+    img = paint(img, ((yy > 512) & (yy < 524)).astype(float), col(92, 66, 46))
+    # Tisch mit zwei Stühlen und Sonnenschirm
+    img = shadow(img, 800, 700, 230, 34, 0.38)
+    img = paint(img, ((xx > 640) & (xx < 960) & (yy > 600) & (yy < 622)).astype(float), col(226, 224, 218))
+    for lx in (660, 940):
+        img = paint(img, ((np.abs(xx - lx) < 6) & (yy > 622) & (yy < 700)).astype(float), col(60, 60, 62))
+    for (cx, flip) in ((560, 1), (1040, -1)):
+        img = paint(img, ((np.abs(xx - cx) < 55) & (yy > 640) & (yy < 656)).astype(float), col(70, 72, 76))
+        img = paint(img, ((np.abs(xx - cx - flip * 48) < 7) & (yy > 560) & (yy < 656)).astype(float), col(70, 72, 76))
+        for lx in (cx - 48, cx + 48):
+            img = paint(img, ((np.abs(xx - lx) < 4) & (yy > 656) & (yy < 712)).astype(float), col(50, 50, 52))
+    img = paint(img, ((np.abs(xx - 800) < 5) & (yy > 330) & (yy < 600)).astype(float), col(200, 200, 196))
+    canopy = (yy > 300) & (yy < 380) & (np.abs(xx - 800) < 60 + (yy - 300) * 3.2)
+    img = paint(img, canopy.astype(float), mix(col(196, 70, 52), col(232, 110, 80), smooth(380, 300, yy)))
+    # Pflanzkübel und Beet hinten
+    for (px, s) in ((240, 123), (1380, 124)):
+        img = paint(img, ((np.abs(xx - px) < 60) & (yy > 600) & (yy < 720)).astype(float), col(84, 86, 90))
+        img = bush(img, px, 560, 90, 80, s, dark=(38, 70, 38), light=(96, 136, 64))
+    img = bush(img, 800, 470, 520, 60, 125, dark=(46, 80, 40), light=(104, 144, 70))
+    img = flowers(img, 800, 465, 480, 40, 126, [(236, 168, 52), (196, 120, 196), (240, 232, 220)])
+    return img
+
+
+def scene_garage():
+    horizon = 280
+    img = sky(horizon)
+    img = treeline(img, horizon + 50, 150, seed=131, tint=(54, 80, 52), haze=0.4)
+    img = lawn(img, horizon + 50)
+    # Gebäude mit Sektionaltor
+    wall = (xx > 300) & (xx < 1500) & (yy < 600)
+    plaster = fbm(xx / 3, yy / 3, 3, seed=132) * 0.06 + fbm(xx / 60, yy / 60, 3, seed=133) * 0.07
+    img = paint(img, wall.astype(float), col(196, 192, 184) * (0.92 + plaster)[..., None])
+    img = paint(img, ((xx > 280) & (xx < 1520) & (yy < 70)).astype(float), col(70, 62, 58))
+    gate = (xx > 520) & (xx < 1160) & (yy > 200) & (yy < 600)
+    panels = (np.abs(((yy - 200) / 100.0) % 1.0 - 0.5) > 0.46)
+    ribs = (np.abs(((xx - 520) / 32.0) % 1.0 - 0.5) > 0.44)
+    img = paint(img, gate.astype(float), col(226, 228, 230) * (1 - 0.16 * panels - 0.05 * ribs)[..., None] * (0.9 + 0.1 * smooth(600, 200, yy))[..., None])
+    img = paint(img, (((xx > 506) & (xx < 1174) & (yy > 186) & (yy < 200)) | ((xx > 506) & (xx < 520) & (yy > 186) & (yy < 600)) | ((xx > 1160) & (xx < 1174) & (yy > 186) & (yy < 600))).astype(float), col(150, 150, 152))
+    # Seitentür und Lampe
+    img = paint(img, ((xx > 1260) & (xx < 1380) & (yy > 300) & (yy < 600)).astype(float), col(82, 86, 92))
+    img = paint(img, ((np.abs(xx - 1365) < 4) & (np.abs(yy - 450) < 16)).astype(float), col(200, 200, 196))
+    img = paint(img, (((xx - 1320) ** 2 + (yy - 260) ** 2) < 200).astype(float), col(240, 230, 196))
+    # Einfahrt mit Pflaster, Mülltonnen
+    yard = (yy > 600).astype(float)
+    img = pavers(img, yard, horizon + 50, size=1.2, tone=(140, 136, 130), seed=134)
+    img = shadow(img, 840, 610, 340, 10, 0.4)
+    for (bx, c) in ((380, (52, 92, 60)), (450, (60, 64, 70))):
+        img = paint(img, ((np.abs(xx - bx) < 30) & (yy > 500) & (yy < 610)).astype(float), col(*c))
+        img = paint(img, ((np.abs(xx - bx) < 34) & (yy > 492) & (yy < 504)).astype(float), col(*c) * 0.8)
+    img = bush(img, 120, 520, 200, 150, 135, dark=(30, 56, 32), light=(78, 112, 58))
+    return img
+
+
+def scene_driveway():
+    horizon = 320
+    img = sky(horizon)
+    img = treeline(img, horizon + 20, 120, seed=141, tint=(60, 86, 58), haze=0.5)
+    img = treeline(img, horizon + 40, 80, seed=142, tint=(46, 72, 42), haze=0.25)
+    img = lawn(img, horizon + 30)
+    # Asphaltweg, der sich nach hinten verjüngt
+    road = path_mask(horizon + 30, 90, 900, 820, 760, horizon + 40)
+    asphalt = mix(col(70, 70, 72), col(98, 98, 100), fbm(xx / 4, yy / 4, 3, seed=143))
+    img = paint(img, road, asphalt)
+    edge = path_mask(horizon + 30, 96, 930, 820, 760, horizon + 40) - road
+    img = paint(img, np.clip(edge, 0, 1), col(170, 168, 160))
+    # Torpfosten und offenes Tor
+    for px in (430, 1170):
+        img = paint(img, ((np.abs(xx - px) < 34) & (yy > 330) & (yy < 640)).astype(float), col(150, 146, 140) * (0.9 + 0.1 * fbm(xx / 6, yy / 6, 2, seed=px))[..., None])
+        img = paint(img, ((np.abs(xx - px) < 40) & (yy > 318) & (yy < 334)).astype(float), col(120, 116, 112))
+        img = shadow(img, px + 30, 646, 60, 8, 0.4)
+    bars = (xx > 140) & (xx < 396) & (yy > 400) & (yy < 620) & ((np.abs(((xx - 140) / 22.0) % 1.0 - 0.5) > 0.4) | (np.abs(yy - 410) < 6) | (np.abs(yy - 610) < 6))
+    img = paint(img, bars.astype(float), col(44, 46, 50))
+    # Hecken links und rechts, Briefkasten
+    img = bush(img, 120, 420, 300, 140, 144, dark=(28, 54, 30), light=(76, 110, 58))
+    img = bush(img, 1460, 430, 320, 150, 145, dark=(28, 54, 30), light=(76, 110, 58))
+    img = paint(img, ((xx > 1250) & (xx < 1310) & (yy > 470) & (yy < 520)).astype(float), col(170, 40, 40))
+    img = paint(img, ((np.abs(xx - 1280) < 5) & (yy > 520) & (yy < 640)).astype(float), col(60, 60, 62))
+    return img
+
+
 # ---------------------------------------------------------------- camera look
 def camera_look(img, name, stamp, seed):
     r = np.random.default_rng(seed)
@@ -287,4 +379,7 @@ if __name__ == '__main__':
     out = sys.argv[1]
     camera_look(scene_garden(), 'Garden', '06/15/2026 13:02:30 MON', 1).save(f'{out}/scene-garden.jpg', quality=72)
     camera_look(scene_entrance(), 'Entrance', '06/15/2026 13:02:31 MON', 2).save(f'{out}/scene-entrance.jpg', quality=72)
+    camera_look(scene_terrace(), 'Terrace', '06/15/2026 13:02:32 MON', 3).save(f'{out}/scene-terrace.jpg', quality=72)
+    camera_look(scene_garage(), 'Garage', '06/15/2026 13:02:33 MON', 4).save(f'{out}/scene-garage.jpg', quality=72)
+    camera_look(scene_driveway(), 'Driveway', '06/15/2026 13:02:34 MON', 5).save(f'{out}/scene-driveway.jpg', quality=72)
     print('ok')
