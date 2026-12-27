@@ -186,7 +186,12 @@
     "chk_mic_app": "App Companion : l’app fournit le micro",
     "chk_twa": "audio bidirectionnel",
     "chk_ready": "Prêt – appuyez sur le combiné pour parler",
-    "chk_app": "Le combiné ouvre l’app Reolink pour cette caméra (option « talk_app »)"
+    "chk_app": "Le combiné ouvre l’app Reolink pour cette caméra (option « talk_app »)",
+    "sim_ring": "Simulation de sonnette – personne n’est à la porte",
+    "sim_answer": "Simulation : lors d’un vrai appel, l’interphone démarrerait maintenant",
+    "sim_reply": "Simulation : « {msg} » serait diffusé à la porte maintenant",
+    "sim_ring_row": "Simuler la sonnette",
+    "sim_btn": "Tester"
   },
   "editor": {
     "mode_entity": "Sélecteur de mode en haut (p. ex. un input_select pour les notifications)",

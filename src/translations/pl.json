@@ -186,7 +186,12 @@
     "chk_mic_app": "Aplikacja Companion: mikrofon zapewnia aplikacja",
     "chk_twa": "dwukierunkowe audio",
     "chk_ready": "Gotowe – dotknij słuchawki, aby mówić",
-    "chk_app": "Słuchawka otwiera aplikację Reolink dla tej kamery (opcja „talk_app”)"
+    "chk_app": "Słuchawka otwiera aplikację Reolink dla tej kamery (opcja „talk_app”)",
+    "sim_ring": "Symulacja dzwonka – nikogo nie ma przy drzwiach",
+    "sim_answer": "Symulacja: przy prawdziwym połączeniu rozpoczęłaby się teraz rozmowa",
+    "sim_reply": "Symulacja: „{msg}” zostałoby teraz odtworzone przy drzwiach",
+    "sim_ring_row": "Symuluj dzwonek",
+    "sim_btn": "Testuj"
   },
   "editor": {
     "mode_entity": "Selektor trybu na górze (np. input_select dla powiadomień)",

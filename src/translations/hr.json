@@ -186,7 +186,12 @@
     "chk_mic_app": "Companion aplikacija: aplikacija daje mikrofon",
     "chk_twa": "dvosmjerni zvuk",
     "chk_ready": "Spremno – dodirnite slušalicu za razgovor",
-    "chk_app": "Slušalica za ovu kameru otvara aplikaciju Reolink (opcija „talk_app“)"
+    "chk_app": "Slušalica za ovu kameru otvara aplikaciju Reolink (opcija „talk_app“)",
+    "sim_ring": "Simulacija zvona – nitko nije na vratima",
+    "sim_answer": "Simulacija: u pravom pozivu sada bi započeo razgovor",
+    "sim_reply": "Simulacija: „{msg}” bi se sada reproduciralo na vratima",
+    "sim_ring_row": "Simuliraj zvono",
+    "sim_btn": "Testiraj"
   },
   "editor": {
     "mode_entity": "Odabir načina na vrhu (npr. input_select za obavijesti)",

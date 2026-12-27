@@ -438,7 +438,12 @@
       chk_mic_app: "Companion-App: Die App stellt das Mikrofon",
       chk_twa: "Zwei-Wege-Audio",
       chk_ready: "Bereit – auf den Hörer tippen zum Sprechen",
-      chk_app: "Der Hörer öffnet bei dieser Kamera die Reolink-App (Option „talk_app“)"
+      chk_app: "Der Hörer öffnet bei dieser Kamera die Reolink-App (Option „talk_app“)",
+      sim_ring: "Klingel-Simulation – niemand ist an der Tür",
+      sim_answer: "Simulation: Bei einem echten Anruf würde jetzt das Gespräch starten",
+      sim_reply: "Simulation: „{msg}“ würde jetzt an der Tür abgespielt",
+      sim_ring_row: "Klingeln simulieren",
+      sim_btn: "Testen"
     },
     editor: {
       mode_entity: "Modus-Auswahl oben (z. B. input_select für Benachrichtigungen)",
@@ -733,7 +738,12 @@
       chk_mic_app: "Companion app: the app provides the microphone",
       chk_twa: "two-way audio",
       chk_ready: "Ready – tap the handset to talk",
-      chk_app: "The handset opens the Reolink app for this camera (option “talk_app”)"
+      chk_app: "The handset opens the Reolink app for this camera (option “talk_app”)",
+      sim_ring: "Doorbell simulation – nobody is at the door",
+      sim_answer: "Simulation: in a real call two-way audio would start now",
+      sim_reply: "Simulation: “{msg}” would play at the door now",
+      sim_ring_row: "Simulate doorbell",
+      sim_btn: "Test"
     },
     editor: {
       mode_entity: "Mode selector on top (e.g. an input_select for notifications)",
@@ -1028,7 +1038,12 @@
       chk_mic_app: "App Companion : l’app fournit le micro",
       chk_twa: "audio bidirectionnel",
       chk_ready: "Prêt – appuyez sur le combiné pour parler",
-      chk_app: "Le combiné ouvre l’app Reolink pour cette caméra (option « talk_app »)"
+      chk_app: "Le combiné ouvre l’app Reolink pour cette caméra (option « talk_app »)",
+      sim_ring: "Simulation de sonnette – personne n’est à la porte",
+      sim_answer: "Simulation : lors d’un vrai appel, l’interphone démarrerait maintenant",
+      sim_reply: "Simulation : « {msg} » serait diffusé à la porte maintenant",
+      sim_ring_row: "Simuler la sonnette",
+      sim_btn: "Tester"
     },
     editor: {
       mode_entity: "Sélecteur de mode en haut (p. ex. un input_select pour les notifications)",
@@ -1323,7 +1338,12 @@
       chk_mic_app: "Companion aplikacija: aplikacija daje mikrofon",
       chk_twa: "dvosmjerni zvuk",
       chk_ready: "Spremno – dodirnite slušalicu za razgovor",
-      chk_app: "Slušalica za ovu kameru otvara aplikaciju Reolink (opcija „talk_app“)"
+      chk_app: "Slušalica za ovu kameru otvara aplikaciju Reolink (opcija „talk_app“)",
+      sim_ring: "Simulacija zvona – nitko nije na vratima",
+      sim_answer: "Simulacija: u pravom pozivu sada bi započeo razgovor",
+      sim_reply: "Simulacija: „{msg}” bi se sada reproduciralo na vratima",
+      sim_ring_row: "Simuliraj zvono",
+      sim_btn: "Testiraj"
     },
     editor: {
       mode_entity: "Odabir načina na vrhu (npr. input_select za obavijesti)",
@@ -1618,7 +1638,12 @@
       chk_mic_app: "Aplikacja Companion: mikrofon zapewnia aplikacja",
       chk_twa: "dwukierunkowe audio",
       chk_ready: "Gotowe – dotknij słuchawki, aby mówić",
-      chk_app: "Słuchawka otwiera aplikację Reolink dla tej kamery (opcja „talk_app”)"
+      chk_app: "Słuchawka otwiera aplikację Reolink dla tej kamery (opcja „talk_app”)",
+      sim_ring: "Symulacja dzwonka – nikogo nie ma przy drzwiach",
+      sim_answer: "Symulacja: przy prawdziwym połączeniu rozpoczęłaby się teraz rozmowa",
+      sim_reply: "Symulacja: „{msg}” zostałoby teraz odtworzone przy drzwiach",
+      sim_ring_row: "Symuluj dzwonek",
+      sim_btn: "Testuj"
     },
     editor: {
       mode_entity: "Selektor trybu na górze (np. input_select dla powiadomień)",
@@ -1913,7 +1938,12 @@
       chk_mic_app: "Aplikacija Companion: mikrofon zagotovi aplikacija",
       chk_twa: "dvosmerni zvok",
       chk_ready: "Pripravljeno – tapnite slušalko za pogovor",
-      chk_app: "Slušalka pri tej kameri odpre aplikacijo Reolink (možnost »talk_app«)"
+      chk_app: "Slušalka pri tej kameri odpre aplikacijo Reolink (možnost »talk_app«)",
+      sim_ring: "Simulacija zvonca – pred vrati ni nikogar",
+      sim_answer: "Simulacija: pri pravem klicu bi se zdaj začel pogovor",
+      sim_reply: "Simulacija: »{msg}« bi se zdaj predvajalo pri vratih",
+      sim_ring_row: "Simuliraj zvonec",
+      sim_btn: "Preizkusi"
     },
     editor: {
       mode_entity: "Izbirnik načina na vrhu (npr. input_select za obvestila)",
@@ -3408,8 +3438,15 @@
         if (p && p.localName === "ha-camera-stream" && p.fitMode !== fit) p.fitMode = fit;
       });
     },
-    _startRing(i) {
-      const again = this._ring && this._ring.idx === i;
+    /* Klingeln simulieren (Knopf im Editor): Anrufansicht wie beim echten Klingeln, aber Annehmen startet kein Gespräch
+       und Schnellantworten werden nicht über die Klingel abgespielt */
+    _simRing(i) {
+      if (!this._built || !this._cams[i]) return;
+      this._startRing(i, true);
+      this._toast({ text: this._t("sim_ring"), color: "#636366", icon: "mdi:bell-ring-outline", wrap: true });
+    },
+    _startRing(i, sim) {
+      const again = this._ring && this._ring.idx === i && !!this._ring.sim === !!sim;
       if (this._ring && !again) this._endRing(false);
       if (!again) {
         if (this._grid) this._setGrid(false);
@@ -3423,7 +3460,7 @@
           this._expired = false;
           this._startLive();
         } else if (!this._live) this._loadSnap(i, true);
-        this._ring = { idx: i, startedLive: startLive };
+        this._ring = { idx: i, startedLive: startLive, sim: !!sim };
         if (this._config.doorbell_sound !== false) {
           this._ringTone();
           this._ringToneT = setInterval(() => this._ringTone(), 3e3);
@@ -3439,7 +3476,10 @@
       clearInterval(this._ringToneT);
       if (!r) return;
       this._ring = null;
-      if (answer) {
+      if (answer && r.sim) {
+        this._toast({ text: this._t("sim_answer"), color: "#636366", icon: "mdi:bell-ring-outline", wrap: true });
+        if (r.startedLive && this._live && this._mic === "off") this._stopLive();
+      } else if (answer) {
         this._expired = false;
         if (!this._live) this._startLive();
         if (this._mic === "off") this._toggleTalk();
@@ -3462,6 +3502,11 @@
       if (!id) return;
       this._rOpen = false;
       this._ringReply = false;
+      if (this._ring && this._ring.sim) {
+        this._toast({ text: this._t("sim_reply", { msg: opt }), color: "#636366", icon: "mdi:message-reply-text", wrap: true });
+        this._update();
+        return;
+      }
       this._toast({ text: this._t("reply_playing", { msg: opt }), color: "#636366", icon: "mdi:message-reply-text", wrap: true });
       this._update();
       try {
@@ -5802,7 +5847,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
 `;
 
   // src/version.js
-  var RAC_VERSION = "0.4.5";
+  var RAC_VERSION = "0.4.6";
 
   // src/card/render.js
   var SIREN_HOLD = 5 * 60 * 1e3;
@@ -6633,13 +6678,15 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
       if (!this._groupsOpen && groups.length) this._groupsOpen = /* @__PURE__ */ new Set([groups[0].g]);
       if (!this._groupsOpen) return;
       const open = (g) => this._groupsOpen.has(g);
-      const chk = !this._snapOnly();
-      const sig = `${this._idx}|${this._lang}|${chk}|${[...this._groupsOpen].join(",")}|${groups.map((g) => g.g + ":" + g.items.map((i) => i.key).join(",")).join(";")}`;
+      const chk = !this._snapOnly(), bell = !!this._bellId(this._cam);
+      const sig = `${this._idx}|${this._lang}|${chk}|${bell}|${[...this._groupsOpen].join(",")}|${groups.map((g) => g.g + ":" + g.items.map((i) => i.key).join(",")).join(";")}`;
       if (box.dataset.sig !== sig) {
         box.dataset.sig = sig;
-        box.innerHTML = groups.map((g) => `<div class="grp${open(g.g) ? " open" : ""}">
+        box.innerHTML = (bell ? `<div class="chkgrp"><div class="gb"><div class="row btn" data-k="sim_ring"><ha-icon icon="mdi:bell-ring-outline"></ha-icon><span class="rl">${this._t("sim_ring_row")}</span><button class="rowbtn" id="simring">${this._t("sim_btn")}</button></div></div></div>` : "") + groups.map((g) => `<div class="grp${open(g.g) ? " open" : ""}">
         <button class="gh" data-g="${g.g}" aria-expanded="${open(g.g)}"><ha-icon icon="${g.icon}"></ha-icon><span>${this._t(g.g)}</span><ha-icon class="gc" icon="mdi:chevron-${open(g.g) ? "up" : "down"}"></ha-icon></button>
         ${open(g.g) ? `<div class="gb">${g.items.map((it) => this._rowHtml(it)).join("")}</div>` : ""}</div>`).join("") + (chk ? `<div class="chkgrp"><div class="gb"><div class="row btn" data-k="talk_check"><ha-icon icon="mdi:phone-check"></ha-icon><span class="rl">${this._t("talk_check")}</span><button class="rowbtn" id="talkchk">${this._t("check_btn")}</button></div></div></div>` : "");
+        const sr = box.querySelector("#simring");
+        if (sr) sr.onclick = () => this._simRing(this._idx);
         const tc = box.querySelector("#talkchk");
         if (tc) tc.onclick = () => this._checkTalk();
         box.querySelectorAll(".gh").forEach((b) => {

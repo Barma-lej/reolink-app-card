@@ -186,7 +186,12 @@
     "chk_mic_app": "Companion app: the app provides the microphone",
     "chk_twa": "two-way audio",
     "chk_ready": "Ready – tap the handset to talk",
-    "chk_app": "The handset opens the Reolink app for this camera (option “talk_app”)"
+    "chk_app": "The handset opens the Reolink app for this camera (option “talk_app”)",
+    "sim_ring": "Doorbell simulation – nobody is at the door",
+    "sim_answer": "Simulation: in a real call two-way audio would start now",
+    "sim_reply": "Simulation: “{msg}” would play at the door now",
+    "sim_ring_row": "Simulate doorbell",
+    "sim_btn": "Test"
   },
   "editor": {
     "mode_entity": "Mode selector on top (e.g. an input_select for notifications)",

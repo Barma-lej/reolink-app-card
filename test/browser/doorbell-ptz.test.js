@@ -170,3 +170,39 @@ test('Schnellantworten: Liste in der Anrufansicht und in der Knopfleiste, Tipp s
   assert.deepEqual(c.errors, []);
   await c.close();
 });
+
+test('Klingeln simulieren (Einstellungen, ganz oben): Anrufansicht ohne Gespräch und ohne Ansage an der Tür', async () => {
+  const st = { ...STATES, 'select.eingang_schnellantwort_abspielen': ['unknown', { options: ['Komme gleich'] }], 'switch.eingang_aufzeichnen': 'on', 'switch.garten_aufzeichnen': 'on' };
+  delete st['binary_sensor.garten_besucher'];
+  const c = await openCard(browser, server, { config: CFG, hass: { states: st } });
+  const rows = () => c.run(() => [...window.__card.shadowRoot.querySelectorAll('#settings .row, #settings .gh')].map((r) => r.dataset.k || r.dataset.g));
+  await c.run(() => { window.__card._settingsOpen = true; window.__card._update(); });
+  await wait(100);
+  // Garten hat keine Klingel: kein Knopf
+  assert.ok(!(await rows()).includes('sim_ring'));
+  await c.run(() => { window.__card._select(1); });
+  await wait(200);
+  const r = await rows();
+  assert.equal(r[0], 'sim_ring', 'ganz oben');
+  await c.click('#simring');
+  await wait(300);
+  let i = await c.info();
+  assert.equal(i.ringing, true);
+  assert.equal(i.cam, 'Eingang');
+  assert.match(await c.run(() => window.__card.shadowRoot.getElementById('toast').textContent), /Simulation/);
+  // Schnellantwort: nichts an die Klingel
+  await tap(c, 'ring-rep');
+  await wait(100);
+  await c.run(() => window.__card.shadowRoot.querySelector('#ring-list .qopt').click());
+  await wait(200);
+  assert.ok(!(await c.rec()).calls.some((x) => x.startsWith('select.select_option')));
+  assert.match(await c.run(() => window.__card.shadowRoot.getElementById('toast').textContent), /Simulation: „Komme gleich“/);
+  // Annehmen: kein Gespräch
+  await tap(c, 'ring-yes');
+  await wait(300);
+  i = await c.info();
+  assert.equal(i.ringing, false);
+  assert.equal(i.mic, 'off');
+  assert.deepEqual(c.errors, []);
+  await c.close();
+});
