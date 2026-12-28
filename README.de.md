@@ -27,19 +27,9 @@ Ursprünglich von der Reolink-App inspiriert, gemacht für jede Kamera-Entität 
 
 **Reolink** · **Tapo** · **UniFi Protect** · **Hikvision** · **ONVIF** · **jede Kamera in Home Assistant**
 
-Die Karte zeigt jede `camera.*`-Entität über den Kamera-Player von Home Assistant: Livebild, Raster, Zoom, Schnappschuss, Bild im Bild, eigene Knöpfe und Gegensprechen, wo Home Assistant es unterstützt. Kameras aus der offiziellen [Reolink-Integration](https://www.home-assistant.io/integrations/reolink/) bekommen am meisten: Kamera-Einstellungen, Sirene, Scheinwerfer, Erkennungen, Schnellantworten, Schwenken & Neigen und die Wiedergabe der SD-Karten-Aufnahmen.
-
-| | Reolink-Integration | Andere Kameras |
-| - | :-: | :-: |
-| Livebild, Raster, Zoom, Schnappschuss, eigene Knöpfe | ✅ | ✅ |
-| Gegensprechen (Home Assistant Labs) | 🧪 | 🧪 |
-| Klingel-Anrufbildschirm | ✅ | 🔶 |
-| SD-Karten-Wiedergabe, Kamera-Einstellungen, Schnellantworten | ✅ | ❌ |
-| Aufnahmen aus einem Medienordner | ✅ | ✅ |
-| Erkennungen, PTZ, Akku, Sirene, Scheinwerfer | ✅ | 🔶 |
-| **Mit echter Hardware getestet** | ✅ | noch nicht |
-
-✅ unterstützt · 🔶 hängt von der Kamera ab, oder Entität mit `entities:` zuordnen · 🧪 experimentell · ❌ nicht unterstützt. Details in der **[Kompatibilitätsmatrix](docs/camera-compatibility.md)** (Englisch).
+- **Jede Kamera in Home Assistant:** Livebild, Raster, Zoom, Schnappschuss, Bild im Bild, eigene Knöpfe, Aufnahmen aus einem Medienordner; Gegensprechen, wo Home Assistant es unterstützt.
+- **Reolink-Kameras zusätzlich:** Kamera-Einstellungen, SD-Karten-Wiedergabe mit Ereignissen, Erkennungen, Schwenken, Neigen & Zoomen, Sirene, Scheinwerfer, Schnellantworten.
+- **Mit echter Hardware getestet:** bisher nur Reolink. Details und was sich mit `entities:` ergänzen lässt: **[Kompatibilitätsmatrix](docs/camera-compatibility.md)** (Englisch).
 
 <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/demo/overview.gif" width="320" alt="Livebild, Kamerawechsel und Rasteransicht"> <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/multi-brand.webp" width="320" alt="Reolink-, Tapo- und UniFi-Protect-Kameras in einer Karte">
 
@@ -49,6 +39,7 @@ Die Standard-Kamerakarte von Home Assistant zeigt ein Bild. Diese Karte ist eine
 
 - **Livebild, das Akku spart:** startet, wenn die Karte sichtbar ist, pausiert nach 5 Minuten oder wenn du weggehst; das rote **LIVE** steht nur da, wenn das Video wirklich läuft.
 - **Aufnahmen mit Zeitleiste:** Tagesauswahl, Filter für Person, Fahrzeug, Tier und mehr, zoombare 24-Stunden-Zeitleiste, Vorschaubilder, Geschwindigkeit und Download.
+- **Schwenken, Neigen & Zoomen:** Pfeile, Zoom und gespeicherte Positionen für PTZ-Kameras, direkt unter dem Bild.
 - **Türklingel wie ein Telefonanruf:** Ablehnen, Schnellantwort oder Annehmen – Annehmen startet gleich das Gegensprechen.
 - **Intelligente Erkennung:** sieht eine Kamera eine Person, ein Fahrzeug oder ein Tier, springt die Karte zu ihr.
 - **Alle Kameras auf einmal:** Rasteransicht; auf breiten Bildschirmen eine Seitenleiste mit Ereignissen und Einstellungen.
@@ -58,11 +49,11 @@ Die Standard-Kamerakarte von Home Assistant zeigt ein Bild. Diese Karte ist eine
 
 Alle Funktionen: **[docs/features.md](docs/features.md)** (Englisch)
 
-| Livebild | Wiedergabe | Türklingel |
+| Schwenken, Neigen & Zoomen | Wiedergabe | Türklingel |
 | :-: | :-: | :-: |
-| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/live.webp" width="250" alt="Livebild mit Schwenken und Neigen"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/playback.webp" width="250" alt="Wiedergabe mit Zeitleiste"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/doorbell.webp" width="250" alt="Klingel-Anrufbildschirm"> |
-| **Dunkles Design** | **Helles Design** | **Raster** |
-| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/dark.webp" width="250" alt="Dunkles Design"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/light.webp" width="250" alt="Helles Design"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/grid.webp" width="250" alt="Rasteransicht"> |
+| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/live.webp" width="250" alt="Schwenken, Neigen und Zoomen mit gespeicherten Positionen"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/playback.webp" width="250" alt="Wiedergabe mit Zeitleiste"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/doorbell.webp" width="250" alt="Klingel-Anrufbildschirm"> |
+| **Helles Design** | **Dunkles Design** | **Raster** |
+| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/light.webp" width="250" alt="Helles Design"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/dark.webp" width="250" alt="Dunkles Design"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/grid.webp" width="250" alt="Rasteransicht"> |
 
 **Handy, Tablet und Desktop:** schmale Karten zeigen alles untereinander, breite Karten bekommen eine Seitenleiste.
 

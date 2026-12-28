@@ -20,9 +20,9 @@ All pictures show the real card in a simulated Home Assistant with demo photos (
 
 | | | |
 | :-: | :-: | :-: |
-| Live view with PTZ<br><img src="../images/live.webp" width="260" alt="Live view"> | Playback<br><img src="../images/playback.webp" width="260" alt="Playback"> | Doorbell call<br><img src="../images/doorbell.webp" width="260" alt="Doorbell"> |
+| Pan, tilt & zoom<br><img src="../images/live.webp" width="260" alt="Live view"> | Playback<br><img src="../images/playback.webp" width="260" alt="Playback"> | Doorbell call<br><img src="../images/doorbell.webp" width="260" alt="Doorbell"> |
 | Two-way audio<br><img src="../images/talk.webp" width="260" alt="Two-way audio"> | Detection in the grid<br><img src="../images/detection.webp" width="260" alt="Detection"> | Own buttons<br><img src="../images/buttons.webp" width="260" alt="Own buttons"> |
-| Grid view<br><img src="../images/grid.webp" width="260" alt="Grid"> | Dark theme<br><img src="../images/dark.webp" width="260" alt="Dark"> | Light theme (`controls_style: theme`)<br><img src="../images/light.webp" width="260" alt="Light"> |
+| Grid view<br><img src="../images/grid.webp" width="260" alt="Grid"> | Dark theme<br><img src="../images/dark.webp" width="260" alt="Dark"> | Light theme (`controls_style: theme`, used in all pictures)<br><img src="../images/light.webp" width="260" alt="Light"> |
 | Several makers<br><img src="../images/multi-brand.webp" width="260" alt="Several makers"> | Visual editor<br><img src="../images/editor.webp" width="260" alt="Visual editor"> | |
 
 Wide card with sidebar

@@ -118,10 +118,11 @@ for (const c of CAMS) if (FILES[c.id]) { clips[c.id] = { event: c.event ? clip(c
 /* ---------- browser ---------- */
 const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
 
-async function newPage({ width = 420, height = 1000, theme = 'dark', video = null, scale = 2 }) {
+async function newPage({ width = 420, height = 1000, theme = 'light', video = null, scale = 2 }) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: video ? 1 : scale, ...(video ? { recordVideo: { dir: video, size: { width, height } } } : {}) });
   const page = await ctx.newPage();
   page.__t0 = Date.now();
+  page.__dark = theme === 'dark';
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.__errors = errors;
@@ -164,6 +165,8 @@ async function newPage({ width = 420, height = 1000, theme = 'dark', video = nul
 
 /* Put a card into a container (default #wrap) */
 async function mount(page, config, sel = '#wrap') {
+  /* Light pages: control panel in the theme colours (as most users with a light theme would set it) */
+  if (!page.__dark && !('controls_style' in config)) config = { controls_style: 'theme', ...config };
   await page.evaluate(({ config, sel }) => {
     const c = document.createElement('reolink-app-card');
     c.setConfig({ cameras: window.__CARD_CAMS, ...config });
@@ -272,7 +275,7 @@ const SHOT_LIST = {
     await save(page, 'multi-brand', '#comp');
   },
   async dark() {
-    const page = await newPage({});
+    const page = await newPage({ theme: 'dark' });
     await mount(page, { auto_live: true });
     await page.waitForTimeout(1600);
     await save(page, 'dark');

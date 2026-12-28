@@ -27,19 +27,9 @@ Originally inspired by the Reolink app, designed for any Home Assistant camera e
 
 **Reolink** · **Tapo** · **UniFi Protect** · **Hikvision** · **ONVIF** · **any Home Assistant camera**
 
-The card shows every `camera.*` entity through Home Assistant's own camera player: live view, grid, zoom, snapshot, picture in picture, your own buttons and two-way audio where Home Assistant supports it. Cameras added with the official [Reolink integration](https://www.home-assistant.io/integrations/reolink/) get the most: camera settings, siren, spotlight, detections, quick replies, pan & tilt and playback of the SD card recordings.
-
-| | Reolink integration | Other cameras |
-| - | :-: | :-: |
-| Live view, grid, zoom, snapshot, own buttons | ✅ | ✅ |
-| Two-way audio (Home Assistant Labs) | 🧪 | 🧪 |
-| Doorbell call screen | ✅ | 🔶 |
-| SD card playback, camera settings, quick replies | ✅ | ❌ |
-| Recordings from a media folder | ✅ | ✅ |
-| Detections, PTZ, battery, siren, spotlight | ✅ | 🔶 |
-| **Tested on real hardware** | ✅ | not yet |
-
-✅ supported · 🔶 depends on the camera, or map the entity with `entities:` · 🧪 experimental · ❌ not supported. Details in the **[compatibility matrix](docs/camera-compatibility.md)**.
+- **Every camera in Home Assistant:** live view, grid, zoom, snapshot, picture in picture, own buttons, recordings from a media folder; two-way audio where Home Assistant supports it.
+- **Reolink cameras additionally:** camera settings, SD card playback with events, detections, pan, tilt & zoom, siren, spotlight, quick replies.
+- **Tested on real hardware:** so far Reolink only. Details and what can be added with `entities:`: **[compatibility matrix](docs/camera-compatibility.md)**.
 
 <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/demo/overview.gif" width="320" alt="Live view, switching cameras and grid view"> <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/multi-brand.webp" width="320" alt="Reolink, Tapo and UniFi Protect cameras in one card">
 
@@ -49,6 +39,7 @@ The standard camera card of Home Assistant shows one picture. This card is a com
 
 - **Live view that saves battery:** starts when the card is visible, pauses after 5 minutes or when you leave; the red **LIVE** only shows while the video really runs.
 - **Recordings with a timeline:** day picker, filters for person, vehicle, animal and more, a zoomable 24-hour timeline, thumbnails, speeds and download.
+- **Pan, tilt & zoom:** arrows, zoom and saved positions for PTZ cameras, right below the picture.
 - **Doorbell like a phone call:** Decline, Quick reply or Answer – answering starts two-way audio right away.
 - **Smart detection:** when a camera sees a person, vehicle or animal, the card jumps to it.
 - **All cameras at once:** grid view; on wide screens a sidebar with events and settings.
@@ -58,11 +49,11 @@ The standard camera card of Home Assistant shows one picture. This card is a com
 
 All features: **[docs/features.md](docs/features.md)**
 
-| Live view | Playback | Doorbell |
+| Pan, tilt & zoom | Playback | Doorbell |
 | :-: | :-: | :-: |
-| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/live.webp" width="250" alt="Live view with pan and tilt"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/playback.webp" width="250" alt="Playback with timeline"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/doorbell.webp" width="250" alt="Doorbell call screen"> |
-| **Dark theme** | **Light theme** | **Grid** |
-| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/dark.webp" width="250" alt="Dark theme"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/light.webp" width="250" alt="Light theme"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/grid.webp" width="250" alt="Grid view"> |
+| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/live.webp" width="250" alt="Pan, tilt and zoom with saved positions"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/playback.webp" width="250" alt="Playback with timeline"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/doorbell.webp" width="250" alt="Doorbell call screen"> |
+| **Light theme** | **Dark theme** | **Grid** |
+| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/light.webp" width="250" alt="Light theme"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/dark.webp" width="250" alt="Dark theme"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/grid.webp" width="250" alt="Grid view"> |
 
 **Phone, tablet and desktop:** narrow cards stack everything, wide cards get a sidebar.
 
