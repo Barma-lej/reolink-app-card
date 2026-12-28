@@ -24,7 +24,7 @@ export default {
     if (!config || !Array.isArray(config.cameras) || !config.cameras.length) throw new Error(STR.de.need_cameras);
     if (config.cameras.some((c) => !c || !(c.prefix || c.entity))) throw new Error(STR[pickLang(config.language)].need_prefix);
     this._config = {
-      live_timeout: 300, auto_live: true, auto_switch: true, autoplay_next: true,
+      live_timeout: 300, live_timeout_mode: 'fixed', auto_live: true, auto_switch: true, autoplay_next: true,
       default_quality: 'fluent', audio: 'manual', battery_warning: 20, temperature_warning: 45, temperature_low_warning: -10,
       hub_prefix: 'reolink_hub', show_hub: true, layout: 'auto', alert_seconds: 8, alert_other_only: false, language: 'auto', doorbell_timeout: 30, doorbell_sound: true,
       ...config,

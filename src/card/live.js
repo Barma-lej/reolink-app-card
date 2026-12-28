@@ -294,6 +294,23 @@ export default {
     return lim.length ? Math.min(...lim) : 0;
   },
 
+  /* live_timeout_mode: 'fixed' (Standard) zählt ab dem Start des Livebilds, 'idle' ab der letzten Bedienung der Karte */
+  _idleMode() { return this._config.live_timeout_mode === 'idle'; },
+
+  /* Einmal pro Karte: Tippen, Klicken, Tasten, Scrollen/Zoomen irgendwo in der Karte schiebt im Modus idle das Ende hinaus.
+     Die Ereignisse sind composed und kommen aus dem Shadow-DOM beim Host an; das Ende wird nur nach hinten verschoben. */
+  _bindIdle() {
+    if (this._idleBound) return;
+    this._idleBound = true;
+    const bump = () => {
+      if (!this._idleMode() || !this._live || !this._liveEnds) return;
+      const t = this._liveTimeout();
+      if (!(t > 0)) return;
+      const next = Date.now() + t * 1000;
+      if (next > this._liveEnds) { this._liveEnds = next; this._updateTimer(); }
+    };
+    for (const ev of ['pointerdown', 'touchstart', 'keydown', 'wheel']) this.addEventListener(ev, bump, { capture: true, passive: true });
+  },
 
   _startLive() {
     // Einzelansicht einer Kamera im Privatsphäre-Modus: kein Stream (der Hinweis im Bild bietet das Ausschalten an)
@@ -304,10 +321,13 @@ export default {
     this._live = true;
     const t = this._liveTimeout();
     this._liveEnds = t > 0 ? Date.now() + t * 1000 : 0;
+    this._bindIdle();
     clearInterval(this._tick);
     if (this._liveEnds) {
       this._tick = setInterval(() => {
-        if (this._mic !== 'off' && this._liveEnds - Date.now() < 60000) this._liveEnds = Date.now() + 60000;
+        // Beim Gegensprechen läuft das Livebild nicht ab: mindestens 60 s Rest, im Modus idle so viel wie das Live-Limit
+        const keep = this._idleMode() ? this._liveTimeout() * 1000 : 60000;
+        if (this._mic !== 'off' && keep > 0 && this._liveEnds - Date.now() < keep) this._liveEnds = Date.now() + keep;
         if (Date.now() >= this._liveEnds) { this._expired = true; this._stopLive(); }
         else this._updateTimer();
       }, 1000);

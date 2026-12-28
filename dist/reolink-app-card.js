@@ -449,6 +449,9 @@
       mode_entity: "Modus-Auswahl oben (z. B. input_select für Benachrichtigungen)",
       default_quality: "Startqualität",
       live_timeout: "Live-Limit (Sekunden, 0 = kein Limit)",
+      live_timeout_mode: "Live-Limit zählt",
+      ltm_fixed: "Ab Start des Livebilds",
+      ltm_idle: "Ab der letzten Bedienung der Karte (Leerlauf)",
       auto_live: "Live automatisch starten",
       auto_switch: "Bei Erkennung zur Kamera springen",
       alert_other_only: "Erkennungs-Hinweis nur für andere Kameras",
@@ -544,6 +547,7 @@
       fit_contain: "Ganzes Bild",
       fit_cover: "Fläche füllen (Ränder abgeschnitten, wie in der Reolink-App)",
       playback_start: "Clips starten",
+      split_recordings: "Lange Aufnahmen in Ereignisse aufteilen (Daueraufnahme)",
       start_detection: "An der Erkennung (wie in der Reolink-App)",
       start_beginning: "Am Anfang des Clips",
       controls_style: "Farben des Bedienpanels",
@@ -763,6 +767,9 @@
       mode_entity: "Mode selector on top (e.g. an input_select for notifications)",
       default_quality: "Start quality",
       live_timeout: "Live limit (seconds, 0 = no limit)",
+      live_timeout_mode: "Live limit counts",
+      ltm_fixed: "From the start of the live view",
+      ltm_idle: "From the last tap on the card (idle)",
       auto_live: "Start live automatically",
       auto_switch: "Jump to camera on detection",
       alert_other_only: "Detection notice only for other cameras",
@@ -858,6 +865,7 @@
       fit_contain: "Whole picture",
       fit_cover: "Fill the area (edges cropped, like the Reolink app)",
       playback_start: "Clips start at",
+      split_recordings: "Split long recordings into events (continuous recording)",
       start_detection: "At the detection (like the Reolink app)",
       start_beginning: "At the beginning of the clip",
       controls_style: "Control panel colours",
@@ -1077,6 +1085,9 @@
       mode_entity: "Sélecteur de mode en haut (p. ex. un input_select pour les notifications)",
       default_quality: "Qualité au démarrage",
       live_timeout: "Limite du direct (secondes, 0 = sans limite)",
+      live_timeout_mode: "La limite du direct compte",
+      ltm_fixed: "À partir du début du direct",
+      ltm_idle: "À partir de la dernière action sur la carte (inactivité)",
       auto_live: "Démarrer le direct automatiquement",
       auto_switch: "Basculer vers la caméra lors d’une détection",
       alert_other_only: "Alerte de détection uniquement pour les autres caméras",
@@ -1172,6 +1183,7 @@
       fit_contain: "Image entière",
       fit_cover: "Remplir la surface (bords coupés, comme l’app Reolink)",
       playback_start: "Début des clips",
+      split_recordings: "Découper les longs enregistrements en événements (enregistrement continu)",
       start_detection: "À la détection (comme l’app Reolink)",
       start_beginning: "Au début du clip",
       controls_style: "Couleurs du panneau de commande",
@@ -1391,6 +1403,9 @@
       mode_entity: "Odabir načina na vrhu (npr. input_select za obavijesti)",
       default_quality: "Početna kvaliteta",
       live_timeout: "Ograničenje prijenosa uživo (sekunde, 0 = bez ograničenja)",
+      live_timeout_mode: "Ograničenje uživo računa se",
+      ltm_fixed: "Od početka prijenosa uživo",
+      ltm_idle: "Od zadnjeg dodira kartice (neaktivnost)",
       auto_live: "Automatski pokreni prijenos uživo",
       auto_switch: "Prebaci na kameru pri detekciji",
       alert_other_only: "Obavijest o detekciji samo za druge kamere",
@@ -1486,6 +1501,7 @@
       fit_contain: "Cijela slika",
       fit_cover: "Ispuni površinu (rubovi izrezani, kao u aplikaciji Reolink)",
       playback_start: "Isječci počinju",
+      split_recordings: "Podijeli duge snimke na događaje (kontinuirano snimanje)",
       start_detection: "Kod detekcije (kao u aplikaciji Reolink)",
       start_beginning: "Na početku isječka",
       controls_style: "Boje upravljačke ploče",
@@ -1705,6 +1721,9 @@
       mode_entity: "Selektor trybu na górze (np. input_select dla powiadomień)",
       default_quality: "Jakość początkowa",
       live_timeout: "Limit podglądu na żywo (sekundy, 0 = bez limitu)",
+      live_timeout_mode: "Limit podglądu liczony",
+      ltm_fixed: "Od startu podglądu na żywo",
+      ltm_idle: "Od ostatniej interakcji z kartą (bezczynność)",
       auto_live: "Uruchamiaj podgląd na żywo automatycznie",
       auto_switch: "Przełącz na kamerę po wykryciu zdarzenia",
       alert_other_only: "Powiadomienie o detekcji tylko dla innych kamer",
@@ -1800,6 +1819,7 @@
       fit_contain: "Cały obraz",
       fit_cover: "Wypełnij obszar (krawędzie przycięte, jak w aplikacji Reolink)",
       playback_start: "Klipy zaczynają się",
+      split_recordings: "Dziel długie nagrania na zdarzenia (nagrywanie ciągłe)",
       start_detection: "Od wykrycia (jak w aplikacji Reolink)",
       start_beginning: "Od początku klipu",
       controls_style: "Kolory panelu sterowania",
@@ -2019,6 +2039,9 @@
       mode_entity: "Izbirnik načina na vrhu (npr. input_select za obvestila)",
       default_quality: "Začetna kakovost",
       live_timeout: "Omejitev prikaza v živo (sekunde, 0 = brez omejitve)",
+      live_timeout_mode: "Omejitev v živo se šteje",
+      ltm_fixed: "Od začetka prikaza v živo",
+      ltm_idle: "Od zadnjega dotika kartice (nedejavnost)",
       auto_live: "Samodejno zaženi prikaz v živo",
       auto_switch: "Ob zaznavi preklopi na kamero",
       alert_other_only: "Obvestilo o zaznavi samo za druge kamere",
@@ -2114,6 +2137,7 @@
       fit_contain: "Celotna slika",
       fit_cover: "Zapolni površino (robovi obrezani, kot v aplikaciji Reolink)",
       playback_start: "Posnetki se začnejo",
+      split_recordings: "Razdeli dolge posnetke na dogodke (neprekinjeno snemanje)",
       start_detection: "Pri zaznavi (kot v aplikaciji Reolink)",
       start_beginning: "Na začetku posnetka",
       controls_style: "Barve nadzorne plošče",
@@ -2807,6 +2831,7 @@
       if (config.cameras.some((c) => !c || !(c.prefix || c.entity))) throw new Error(STR[pickLang(config.language)].need_prefix);
       this._config = {
         live_timeout: 300,
+        live_timeout_mode: "fixed",
         auto_live: true,
         auto_switch: true,
         autoplay_next: true,
@@ -4066,6 +4091,27 @@
       const lim = this._cams.filter((_, i) => this._inGrid(i)).map(of).filter((v) => v > 0);
       return lim.length ? Math.min(...lim) : 0;
     },
+    /* live_timeout_mode: 'fixed' (Standard) zählt ab dem Start des Livebilds, 'idle' ab der letzten Bedienung der Karte */
+    _idleMode() {
+      return this._config.live_timeout_mode === "idle";
+    },
+    /* Einmal pro Karte: Tippen, Klicken, Tasten, Scrollen/Zoomen irgendwo in der Karte schiebt im Modus idle das Ende hinaus.
+       Die Ereignisse sind composed und kommen aus dem Shadow-DOM beim Host an; das Ende wird nur nach hinten verschoben. */
+    _bindIdle() {
+      if (this._idleBound) return;
+      this._idleBound = true;
+      const bump = () => {
+        if (!this._idleMode() || !this._live || !this._liveEnds) return;
+        const t = this._liveTimeout();
+        if (!(t > 0)) return;
+        const next = Date.now() + t * 1e3;
+        if (next > this._liveEnds) {
+          this._liveEnds = next;
+          this._updateTimer();
+        }
+      };
+      for (const ev of ["pointerdown", "touchstart", "keydown", "wheel"]) this.addEventListener(ev, bump, { capture: true, passive: true });
+    },
     _startLive() {
       if (!this._grid && this._privBlocked()) {
         this._linkLive = false;
@@ -4082,10 +4128,12 @@
       this._live = true;
       const t = this._liveTimeout();
       this._liveEnds = t > 0 ? Date.now() + t * 1e3 : 0;
+      this._bindIdle();
       clearInterval(this._tick);
       if (this._liveEnds) {
         this._tick = setInterval(() => {
-          if (this._mic !== "off" && this._liveEnds - Date.now() < 6e4) this._liveEnds = Date.now() + 6e4;
+          const keep = this._idleMode() ? this._liveTimeout() * 1e3 : 6e4;
+          if (this._mic !== "off" && keep > 0 && this._liveEnds - Date.now() < keep) this._liveEnds = Date.now() + keep;
           if (Date.now() >= this._liveEnds) {
             this._expired = true;
             this._stopLive();
@@ -4487,6 +4535,7 @@
   // src/card/playback.js
   var TL_DAY = 86400;
   var TL_MIN = 300;
+  var SPLIT_MIN = 600;
   var TL_STEPS = [21600, 10800, 7200, 3600, 1800, 900, 600, 300, 120, 60];
   var PRELOAD_MAX = 150 * 1024 * 1024;
   var playback_default = {
@@ -4497,11 +4546,12 @@
       const day = this._days[this._dayIdx], when = new Date(t * 1e3);
       const sameDay = day && day.date && day.date.toDateString() === when.toDateString();
       const sec = when.getHours() * 3600 + when.getMinutes() * 60 + when.getSeconds();
-      let best = sameDay ? this._files.find((f) => f.start <= sec + 10 && f.start + Math.max(f.dur, 30) >= sec - 10) : null;
-      if (!best && sameDay) best = this._files.filter((f) => f.start >= sec - 60 && f.start <= sec + 120).sort((x, y) => Math.abs(x.start - sec) - Math.abs(y.start - sec))[0];
+      const all = this._files.flatMap((f) => f.segs || [f]);
+      let best = sameDay ? all.find((f) => f.start <= sec + 10 && f.start + Math.max(f.dur, 30) >= sec - 10) : null;
+      if (!best && sameDay) best = all.filter((f) => f.start >= sec - 60 && f.start <= sec + 120).sort((x, y) => Math.abs(x.start - sec) - Math.abs(y.start - sec))[0];
       const recent = Date.now() / 1e3 - t < 300 && (this._eventTries || 0) < 3;
       if (!best && sameDay && !recent) {
-        const near = this._files.map((f) => ({ f, d: Math.abs(f.start - sec) })).sort((x, y) => x.d - y.d)[0];
+        const near = all.map((f) => ({ f, d: Math.abs(f.start - sec) })).sort((x, y) => x.d - y.d)[0];
         if (near && near.d <= 600) best = near.f;
       }
       if (best) {
@@ -4613,7 +4663,7 @@
       this._playQ = q;
       const day = Array.isArray(this._days) && this._days[this._dayIdx] ? this._days[this._dayIdx].date : null;
       const v = this._vid();
-      const resume = this._playing ? { start: this._playing.start, at: v.currentTime || 0 } : null;
+      const resume = this._playing ? { start: (this._playing.file || this._playing).start, at: v.currentTime || 0 } : null;
       if (!this._eventsShown()) {
         this._days = null;
         this._update();
@@ -4818,9 +4868,10 @@
       const day = this._days[this._dayIdx];
       const token = this._filesToken = Symbol();
       if (day.local) {
-        this._files = [...day.local].sort((a, b) => b.start - a.start);
+        this._files = day.local.map((f) => ({ ...f, segs: null })).sort((a, b) => b.start - a.start);
         this._renderDays();
         this._update();
+        this._splitFiles(token);
         return;
       }
       this._files = "loading";
@@ -4834,6 +4885,109 @@
         if (token !== this._filesToken) return;
         this._files = { error: e.message || String(e) };
       }
+      this._update();
+      this._splitFiles(token);
+    },
+    /* Kennung eines Eintrags: Clip oder ein Ereignis darin (aufgeteilte Daueraufnahme) */
+    _fkey(f) {
+      return f ? f.key || f.node.media_content_id : null;
+    },
+    /* ---------- Lange Aufnahmen in Ereignisse aufteilen (Option split_recordings, Standard an) ----------
+       Bei Daueraufnahme speichert z. B. der Home Hub Pro Dateien von etwa 60 Minuten; die Integration nennt nur die
+       Erkennungsarten, die irgendwo in der Datei vorkommen. Der Verlauf der Erkennungssensoren in Home Assistant sagt,
+       wann genau: daraus werden einzelne Ereignisse mit Uhrzeit, Art und Länge, die direkt an ihre Stelle springen.
+       Gilt für jede Kamera mit Aufnahmen (Reolink oder media_folder) und Erkennungssensoren (bei anderen über entities:).
+       Ohne Sensoren oder ohne Verlauf (älter als die Aufbewahrung des Recorders) bleibt die Datei ein Eintrag. */
+    async _splitFiles(token) {
+      if (this._config.split_recordings === false || !Array.isArray(this._files) || !this._hass || !this._hass.callWS) return;
+      const day = this._days && this._days[this._dayIdx];
+      if (!day || !day.date) return;
+      const files = this._files;
+      if (day.local) {
+        const asc = [...files].sort((a, b) => a.start - b.start);
+        const gaps = asc.slice(1).map((f, i) => f.start - asc[i].start).filter((g) => g > 0);
+        const med = gaps.length >= 2 ? [...gaps].sort((a, b) => a - b)[Math.floor(gaps.length / 2)] : 0;
+        const regular = med >= 300 && med <= 3900 && gaps.every((g) => g <= med * 1.5);
+        asc.forEach((f, i) => {
+          f.span = f.dur || (regular ? asc[i + 1] ? asc[i + 1].start - f.start : med : 0);
+        });
+      } else files.forEach((f) => {
+        f.span = f.dur;
+      });
+      const long = files.filter((f) => f.span >= SPLIT_MIN);
+      if (!long.length) return;
+      const SENSOR = { visitor: "doorbell", det_person: "person", det_vehicle: "vehicle", det_animal: "animal", det_motion: "motion" };
+      const ids = {};
+      Object.entries(SENSOR).forEach(([k, type]) => {
+        const id = this._e(k);
+        if (this._st(id)) ids[id] = type;
+      });
+      if (!Object.keys(ids).length) return;
+      const d = day.date, t0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      const tEnd = Math.min(Date.now(), t0 + TL_DAY * 1e3 + 36e5);
+      let r;
+      try {
+        r = await this._hass.callWS({
+          type: "history/history_during_period",
+          start_time: new Date(t0).toISOString(),
+          end_time: new Date(tEnd).toISOString(),
+          entity_ids: Object.keys(ids),
+          include_start_time_state: true,
+          significant_changes_only: false,
+          minimal_response: true,
+          no_attributes: true
+        });
+      } catch (_) {
+        return;
+      }
+      if (token !== this._filesToken || this._files !== files) return;
+      const on = [];
+      Object.entries(ids).forEach(([id, type]) => {
+        let from = null;
+        (r && r[id] || []).forEach((h) => {
+          const ts = (Math.max(t0, (h.lu ?? h.lc ?? 0) * 1e3) - t0) / 1e3;
+          if (h.s === "on") {
+            if (from === null) from = ts;
+          } else if (from !== null) {
+            on.push({ type, s: from, e: ts });
+            from = null;
+          }
+        });
+        if (from !== null) on.push({ type, s: from, e: (tEnd - t0) / 1e3 });
+      });
+      if (!on.length) return;
+      const pad = (n) => String(n).padStart(2, "0");
+      const hms = (t) => `${pad(Math.floor(t / 3600))}:${pad(Math.floor(t % 3600 / 60))}:${pad(Math.floor(t % 60))}`;
+      long.forEach((f) => {
+        const fe = f.start + f.span;
+        const parts = on.filter((p) => p.e > f.start && p.s < fe).map((p) => ({ type: p.type, s: Math.max(f.start, p.s), e: Math.min(fe, Math.max(p.e, p.s + 1)) })).sort((a, b) => a.s - b.s);
+        const groups = [];
+        parts.forEach((p) => {
+          const g = groups[groups.length - 1];
+          if (g && p.s <= g.e + 5) {
+            g.e = Math.max(g.e, p.e);
+            g.types.add(p.type);
+          } else groups.push({ s: p.s, e: p.e, types: /* @__PURE__ */ new Set([p.type]) });
+        });
+        if (!groups.length) return;
+        f.segs = groups.map((g) => {
+          let types = EVT_ORDER.filter((t) => g.types.has(t));
+          if (types.length > 1) types = types.filter((t) => t !== "motion");
+          const s = Math.floor(g.s);
+          return {
+            node: f.node,
+            file: f,
+            key: `${f.node.media_content_id}#${s}`,
+            at: s - f.start,
+            start: s,
+            dur: Math.max(1, Math.round(g.e - g.s)),
+            type: types[0],
+            types,
+            time: hms(s)
+          };
+        }).reverse();
+      });
+      this._splitV = (this._splitV || 0) + 1;
       this._update();
     },
     _parseFile(k) {
@@ -4857,7 +5011,7 @@
     get _visibleFiles() {
       if (!Array.isArray(this._files)) return [];
       const ok = this._detAllowed();
-      return this._files.filter((f) => (!ok || f.type === "other" || f.types.some((t) => ok.has(t))) && (this._filter === "all" || f.types.includes(this._filter)));
+      return this._files.flatMap((f) => f.segs || [f]).filter((f) => (!ok || f.type === "other" || f.types.some((t) => ok.has(t))) && (this._filter === "all" || f.types.includes(this._filter)));
     },
     _observeThumbnails() {
       const images = this.$("list").querySelectorAll("img[data-thumbnail]");
@@ -5044,7 +5198,7 @@
       this._playing = file;
       this._detSeek = 0;
       this._update();
-      const det = opts.noSeek ? null : this._detectionAt(file);
+      const det = opts.noSeek ? null : opts.at !== void 0 ? Promise.resolve(opts.at) : file.file ? Promise.resolve(Math.max(0, file.at - 3)) : this._detectionAt(file);
       try {
         const r = await this._hass.callWS({ type: "media_source/resolve_media", media_content_id: file.node.media_content_id, expires: 3600 });
         if (seq !== this._playSeq) return;
@@ -5086,7 +5240,7 @@
         ph.style.display = "none";
         return;
       }
-      const at = f.start + (v && v.currentTime || 0), tv = this._tlv();
+      const at = (f.file ? f.file.start : f.start) + (v && v.currentTime || 0), tv = this._tlv();
       if (tv.span < TL_DAY && at >= 0 && at <= TL_DAY && (at < tv.t0 || at > tv.t0 + tv.span)) {
         tv.t0 = this._tlClamp(at - tv.span * 0.1, tv.span);
         this._drawTimeline();
@@ -5127,12 +5281,15 @@
       const bar = this.$ && this.$("tlbar");
       if (!bar) return;
       const files = this._tlFiles || [], tv = this._tlv();
-      const cur = this._playing && this._playing.node.media_content_id;
-      bar.innerHTML = files.map((f, i) => {
+      const cur = this._fkey(this._playing);
+      const parents = this._tlParents = [...new Set(files.map((f) => f.file).filter(Boolean))];
+      const inView = (f, len) => !(f.start + Math.max(len, 1) < tv.t0 || f.start > tv.t0 + tv.span);
+      const pos = (f, len) => `left:${((f.start - tv.t0) / tv.span * 100).toFixed(3)}%;width:${Math.max(0.35, len / tv.span * 100).toFixed(3)}%`;
+      bar.innerHTML = parents.map((p, j) => inView(p, p.span) ? `<i class="cont" data-p="${j}" style="${pos(p, p.span)}"></i>` : "").join("") + files.map((f, i) => {
         if (f.start + Math.max(f.dur, 1) < tv.t0 || f.start > tv.t0 + tv.span) return "";
         const l = ((f.start - tv.t0) / tv.span * 100).toFixed(3);
         const w = Math.max(0.35, f.dur / tv.span * 100).toFixed(3);
-        return `<i data-i="${i}" class="${f.node.media_content_id === cur ? "cur" : ""}" style="left:${l}%;width:${w}%;background:${EVT[f.type].color}"></i>`;
+        return `<i data-i="${i}" class="${this._fkey(f) === cur ? "cur" : ""}" style="left:${l}%;width:${w}%;background:${EVT[f.type].color}"></i>`;
       }).join("") + '<b class="ph" id="ph"></b>';
       bar.classList.toggle("zoomed", tv.span < TL_DAY);
       if (this.$("tl")) this.$("tl").classList.toggle("zoomed", tv.span < TL_DAY);
@@ -5195,7 +5352,7 @@
         } catch (_) {
         }
         const tv = this._tlv();
-        if (pts.size === 1) down = { x: e.clientX, i: e.target && e.target.dataset ? e.target.dataset.i : void 0, t0: tv.t0, moved: false };
+        if (pts.size === 1) down = { x: e.clientX, i: e.target && e.target.dataset ? e.target.dataset.i : void 0, p: e.target && e.target.dataset ? e.target.dataset.p : void 0, t0: tv.t0, moved: false };
         if (pts.size === 2) {
           const [a, b] = [...pts.values()];
           pinch = { dist: Math.max(10, Math.abs(a - b)), span: tv.span, at: tv.t0 + frac((a + b) / 2) * tv.span };
@@ -5237,6 +5394,11 @@
         }
         const tv = this._tlv();
         const t = tv.t0 + frac(e.clientX) * tv.span;
+        const p = d.p !== void 0 && (this._tlParents || [])[+d.p];
+        if (p) {
+          this._play(p, { at: Math.max(0, Math.floor(t - p.start)) });
+          return;
+        }
         const byTime = [...files].sort((a, b) => a.start - b.start);
         const f = byTime.find((x) => x.start + x.dur >= t) || byTime[byTime.length - 1];
         if (f) this._play(f);
@@ -5247,7 +5409,7 @@
     /* Zeitlich späterer Clip (die Liste ist absteigend sortiert, „nächster Clip“ ist der ältere) */
     _playNewer() {
       const files = this._visibleFiles;
-      const i = files.findIndex((f) => this._playing && f.node.media_content_id === this._playing.node.media_content_id);
+      const i = files.findIndex((f) => this._playing && this._fkey(f) === this._fkey(this._playing));
       if (i > 0) this._play(files[i - 1]);
     },
     /* Tastenkürzel in der Wiedergabe: Leertaste Pause/Weiter, ←/→ vorheriger/nächster Clip, Umschalt+←/→ 10 Sekunden */
@@ -5281,7 +5443,7 @@
     /* Nächster Clip in Abspielrichtung (null, wenn es keinen gibt) */
     _nextFile() {
       const files = this._visibleFiles;
-      const i = files.findIndex((f) => this._playing && f.node.media_content_id === this._playing.node.media_content_id);
+      const i = files.findIndex((f) => this._playing && this._fkey(f) === this._fkey(this._playing));
       if (i < 0) return null;
       return files[i + (this._chrono() ? -1 : 1)] || null;
     },
@@ -5461,8 +5623,8 @@
       if (this._files === "loading" || this._files === null) return msg(`${spin} ${this._t("loading_day")}`);
       if (this._files.error) return msg(`${this._t("error")}: ${esc(this._files.error)}`);
       const files = this._visibleFiles;
-      const cur = this._playing && this._playing.node.media_content_id;
-      const sig = `${this._idx}|${this._dayIdx}|${this._filter}|${files.length}|${this._lang}`;
+      const cur = this._fkey(this._playing);
+      const sig = `${this._idx}|${this._dayIdx}|${this._filter}|${files.length}|${this._lang}|${this._splitV || 0}`;
       const timelineSig = `${sig}|${cur || ""}`;
       if (bar.dataset.sig === timelineSig) return;
       bar.dataset.sig = timelineSig;
@@ -5472,7 +5634,7 @@
         const previous = list.querySelector(".item.sel");
         previous?.classList.remove("sel");
         previous?.querySelector(".ep").setAttribute("icon", "mdi:play-circle-outline");
-        const selected = cur ? list.querySelector(`.item[data-i="${files.findIndex((f) => f.node.media_content_id === cur)}"]`) : null;
+        const selected = cur ? list.querySelector(`.item[data-i="${files.findIndex((f) => this._fkey(f) === cur)}"]`) : null;
         selected?.classList.add("sel");
         selected?.querySelector(".ep").setAttribute("icon", "mdi:play-circle");
         return;
@@ -5486,7 +5648,7 @@
       const thumbs = this._config.thumbnails !== false;
       list.innerHTML = files.map((f, i) => {
         const e = EVT[f.type];
-        const sel = this._playing && this._playing.node.media_content_id === f.node.media_content_id;
+        const sel = !!this._playing && this._fkey(this._playing) === this._fkey(f);
         const d = f.dur ? `${Math.floor(f.dur / 60)}:${String(f.dur % 60).padStart(2, "0")}` : "";
         return `<button class="item${sel ? " sel" : ""}" data-i="${i}">
         <span class="ei" style="--c:${e.color}"><ha-icon icon="${e.icon}"></ha-icon>${thumbs && f.node.thumbnail?.startsWith("/api/reolink/thumbnail/") ? `<img alt="" data-thumbnail="${esc(f.node.thumbnail)}">` : ""}</span>
@@ -5863,6 +6025,7 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .tlreset[hidden] { display: none; }
 .tlreset ha-icon { --mdc-icon-size: 14px; }
 .tlbar i { position: absolute; top: 3px; bottom: 3px; min-width: 3px; border-radius: 2px; cursor: pointer; }
+.tlbar i.cont { top: 8px; bottom: 8px; background: var(--secondary-text-color); opacity: .35; }
 .tlbar i.cur { top: 0; bottom: 0; box-shadow: 0 0 0 2px var(--primary-text-color); }
 .tlbar .ph { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--primary-text-color); pointer-events: none; }
 .tlh { position: relative; height: 14px; margin-top: 2px; font-size: 10px; color: var(--secondary-text-color); }
@@ -5942,7 +6105,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
 `;
 
   // src/version.js
-  var RAC_VERSION = "0.4.6";
+  var RAC_VERSION = "0.4.7";
 
   // src/card/render.js
   var SIREN_HOLD = 5 * 60 * 1e3;
@@ -7028,6 +7191,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
             { name: "default_quality", selector: { select: { mode: "dropdown", options: Q_BASE.map((q) => ({ value: q, label: STR[this._lang][Q[q].key] })) } } },
             { name: "live_timeout", selector: { number: { min: 0, max: 3600, step: 30, mode: "box", unit_of_measurement: "s" } } }
           ] },
+          { name: "live_timeout_mode", selector: { select: { mode: "dropdown", options: [{ value: "fixed", label: L.ltm_fixed }, { value: "idle", label: L.ltm_idle }] } } },
           { name: "talk_mode", selector: { select: { mode: "dropdown", options: [{ value: "ptt", label: L.talk_mode_ptt }, { value: "open", label: L.talk_mode_open }] } } },
           { name: "audio", selector: { select: { mode: "dropdown", options: [{ value: "manual", label: L.audio_manual }, { value: "auto", label: L.audio_auto }] } } },
           { type: "grid", name: "", schema: [
@@ -7045,7 +7209,8 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
             { name: "playback_badge", selector: { boolean: {} } }
           ] },
           orderField,
-          { name: "playback_start", selector: { select: { mode: "dropdown", options: [{ value: "detection", label: L.start_detection }, { value: "beginning", label: L.start_beginning }] } } }
+          { name: "playback_start", selector: { select: { mode: "dropdown", options: [{ value: "detection", label: L.start_detection }, { value: "beginning", label: L.start_beginning }] } } },
+          { name: "split_recordings", selector: { boolean: {} } }
         ]),
         group("grp_doorbell", "mdi:doorbell-video", [
           { type: "grid", name: "", schema: [
@@ -7086,7 +7251,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
           ] }
         ] }
       ];
-      const defaults = { mode_entity: "", audio: "manual", doorbell_timeout: 30, doorbell_sound: true, default_quality: "fluent", live_timeout: 300, auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: "single", talk_mode: "ptt", grid_columns: "auto", grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: void 0, playback_order: "newest_first", playback_start: "detection", doorbell_fit: "contain", controls_style: "dark", controls_color: void 0, controls_icon_color: void 0, layout: "auto", panel: "events", playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: "reolink_hub", language: "auto" };
+      const defaults = { mode_entity: "", audio: "manual", doorbell_timeout: 30, doorbell_sound: true, default_quality: "fluent", live_timeout: 300, live_timeout_mode: "fixed", auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: "single", talk_mode: "ptt", grid_columns: "auto", grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: void 0, playback_order: "newest_first", playback_start: "detection", split_recordings: true, doorbell_fit: "contain", controls_style: "dark", controls_color: void 0, controls_icon_color: void 0, layout: "auto", panel: "events", playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: "reolink_hub", language: "auto" };
       const lensField = { name: "lens", selector: { select: { mode: "dropdown", options: [{ value: "0", label: L.lens_0 }, { value: "1", label: L.lens_1 }] } } };
       const effLens = (c) => c.lens != null && c.lens !== "" ? +c.lens || 0 : lensOf(c.entity);
       const withLens = (c) => ({ ...c, lens: String(effLens(c)) });

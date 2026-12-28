@@ -3,6 +3,8 @@ import { DET, EVT, EVT_ORDER, PANEL_STORE, PLAY_Q_STORE, SPEEDS } from '../const
 
 /* Zeitleiste: ganzer Tag, kleinster Ausschnitt (5 Minuten) und mögliche Abstände der Beschriftung */
 const TL_DAY = 86400, TL_MIN = 300;
+// Aufnahmen ab dieser Länge (Sekunden) werden anhand des Sensor-Verlaufs in Ereignisse aufgeteilt
+const SPLIT_MIN = 600;
 const TL_STEPS = [21600, 10800, 7200, 3600, 1800, 900, 600, 300, 120, 60];
 import { LOCALES } from '../i18n.js';
 import { esc } from '../util.js';
@@ -19,13 +21,14 @@ export default {
     const day = this._days[this._dayIdx], when = new Date(t * 1000);
     const sameDay = day && day.date && day.date.toDateString() === when.toDateString();
     const sec = when.getHours() * 3600 + when.getMinutes() * 60 + when.getSeconds();
-    let best = sameDay ? this._files.find((f) => f.start <= sec + 10 && f.start + Math.max(f.dur, 30) >= sec - 10) : null;
+    const all = this._files.flatMap((f) => f.segs || [f]);
+    let best = sameDay ? all.find((f) => f.start <= sec + 10 && f.start + Math.max(f.dur, 30) >= sec - 10) : null;
     // Sonst: Aufnahme, die kurz vor oder bis 2 Minuten nach der Meldung beginnt
-    if (!best && sameDay) best = this._files.filter((f) => f.start >= sec - 60 && f.start <= sec + 120).sort((x, y) => Math.abs(x.start - sec) - Math.abs(y.start - sec))[0];
+    if (!best && sameDay) best = all.filter((f) => f.start >= sec - 60 && f.start <= sec + 120).sort((x, y) => Math.abs(x.start - sec) - Math.abs(y.start - sec))[0];
     // Nach mehreren Versuchen oder bei älteren Meldungen: nächstgelegene Aufnahme innerhalb von 10 Minuten
     const recent = Date.now() / 1000 - t < 300 && (this._eventTries || 0) < 3;
     if (!best && sameDay && !recent) {
-      const near = this._files.map((f) => ({ f, d: Math.abs(f.start - sec) })).sort((x, y) => x.d - y.d)[0];
+      const near = all.map((f) => ({ f, d: Math.abs(f.start - sec) })).sort((x, y) => x.d - y.d)[0];
       if (near && near.d <= 600) best = near.f;
     }
     if (best) { this._pendingEvent = null; this._filter = 'all'; this._play(best); return; }
@@ -132,7 +135,7 @@ export default {
     this._playQ = q;
     const day = Array.isArray(this._days) && this._days[this._dayIdx] ? this._days[this._dayIdx].date : null;
     const v = this._vid();
-    const resume = this._playing ? { start: this._playing.start, at: v.currentTime || 0 } : null;
+    const resume = this._playing ? { start: (this._playing.file || this._playing).start, at: v.currentTime || 0 } : null;
     if (!this._eventsShown()) { this._days = null; this._update(); return; }
     await this._loadDays({ day, resume });
   },
@@ -325,7 +328,10 @@ export default {
     const day = this._days[this._dayIdx];
     const token = (this._filesToken = Symbol());
     // Ordner (media_folder): die Clips des Tages sind schon gelesen
-    if (day.local) { this._files = [...day.local].sort((a, b) => b.start - a.start); this._renderDays(); this._update(); return; }
+    if (day.local) {
+      this._files = day.local.map((f) => ({ ...f, segs: null })).sort((a, b) => b.start - a.start);
+      this._renderDays(); this._update(); this._splitFiles(token); return;
+    }
     this._files = 'loading'; this._renderDays(); this._update();
     try {
       const node = await this._browse(day.node.media_content_id);
@@ -336,6 +342,80 @@ export default {
       if (token !== this._filesToken) return;
       this._files = { error: e.message || String(e) };
     }
+    this._update();
+    this._splitFiles(token);
+  },
+
+  /* Kennung eines Eintrags: Clip oder ein Ereignis darin (aufgeteilte Daueraufnahme) */
+  _fkey(f) { return f ? f.key || f.node.media_content_id : null; },
+
+  /* ---------- Lange Aufnahmen in Ereignisse aufteilen (Option split_recordings, Standard an) ----------
+     Bei Daueraufnahme speichert z. B. der Home Hub Pro Dateien von etwa 60 Minuten; die Integration nennt nur die
+     Erkennungsarten, die irgendwo in der Datei vorkommen. Der Verlauf der Erkennungssensoren in Home Assistant sagt,
+     wann genau: daraus werden einzelne Ereignisse mit Uhrzeit, Art und Länge, die direkt an ihre Stelle springen.
+     Gilt für jede Kamera mit Aufnahmen (Reolink oder media_folder) und Erkennungssensoren (bei anderen über entities:).
+     Ohne Sensoren oder ohne Verlauf (älter als die Aufbewahrung des Recorders) bleibt die Datei ein Eintrag. */
+  async _splitFiles(token) {
+    if (this._config.split_recordings === false || !Array.isArray(this._files) || !this._hass || !this._hass.callWS) return;
+    const day = this._days && this._days[this._dayIdx];
+    if (!day || !day.date) return;
+    const files = this._files;
+    // Länge der Clips aus einem Ordner: unbekannt; bei lückenlos aufeinanderfolgenden Dateien der Abstand zum nächsten
+    if (day.local) {
+      const asc = [...files].sort((a, b) => a.start - b.start);
+      const gaps = asc.slice(1).map((f, i) => f.start - asc[i].start).filter((g) => g > 0);
+      const med = gaps.length >= 2 ? [...gaps].sort((a, b) => a - b)[Math.floor(gaps.length / 2)] : 0;
+      const regular = med >= 300 && med <= 3900 && gaps.every((g) => g <= med * 1.5);
+      asc.forEach((f, i) => { f.span = f.dur || (regular ? (asc[i + 1] ? asc[i + 1].start - f.start : med) : 0); });
+    } else files.forEach((f) => { f.span = f.dur; });
+    const long = files.filter((f) => f.span >= SPLIT_MIN);
+    if (!long.length) return;
+    const SENSOR = { visitor: 'doorbell', det_person: 'person', det_vehicle: 'vehicle', det_animal: 'animal', det_motion: 'motion' };
+    const ids = {};
+    Object.entries(SENSOR).forEach(([k, type]) => { const id = this._e(k); if (this._st(id)) ids[id] = type; });
+    if (!Object.keys(ids).length) return;
+    const d = day.date, t0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const tEnd = Math.min(Date.now(), t0 + TL_DAY * 1000 + 3600000);
+    let r;
+    try {
+      r = await this._hass.callWS({ type: 'history/history_during_period', start_time: new Date(t0).toISOString(), end_time: new Date(tEnd).toISOString(),
+        entity_ids: Object.keys(ids), include_start_time_state: true, significant_changes_only: false, minimal_response: true, no_attributes: true });
+    } catch (_) { return; }
+    if (token !== this._filesToken || this._files !== files) return;
+    // Zeiten „an“ je Sensor, in Sekunden ab Mitternacht
+    const on = [];
+    Object.entries(ids).forEach(([id, type]) => {
+      let from = null;
+      ((r && r[id]) || []).forEach((h) => {
+        const ts = (Math.max(t0, (h.lu ?? h.lc ?? 0) * 1000) - t0) / 1000;
+        if (h.s === 'on') { if (from === null) from = ts; } else if (from !== null) { on.push({ type, s: from, e: ts }); from = null; }
+      });
+      if (from !== null) on.push({ type, s: from, e: (tEnd - t0) / 1000 });
+    });
+    if (!on.length) return;
+    const pad = (n) => String(n).padStart(2, '0');
+    const hms = (t) => `${pad(Math.floor(t / 3600))}:${pad(Math.floor((t % 3600) / 60))}:${pad(Math.floor(t % 60))}`;
+    long.forEach((f) => {
+      const fe = f.start + f.span;
+      const parts = on.filter((p) => p.e > f.start && p.s < fe).map((p) => ({ type: p.type, s: Math.max(f.start, p.s), e: Math.min(fe, Math.max(p.e, p.s + 1)) }))
+        .sort((a, b) => a.s - b.s);
+      // Überlappende oder dicht folgende Erkennungen (bis 5 s Abstand) sind ein Ereignis
+      const groups = [];
+      parts.forEach((p) => {
+        const g = groups[groups.length - 1];
+        if (g && p.s <= g.e + 5) { g.e = Math.max(g.e, p.e); g.types.add(p.type); } else groups.push({ s: p.s, e: p.e, types: new Set([p.type]) });
+      });
+      if (!groups.length) return;
+      f.segs = groups.map((g) => {
+        // Bewegung nur nennen, wenn sonst nichts erkannt wurde
+        let types = EVT_ORDER.filter((t) => g.types.has(t));
+        if (types.length > 1) types = types.filter((t) => t !== 'motion');
+        const s = Math.floor(g.s);
+        return { node: f.node, file: f, key: `${f.node.media_content_id}#${s}`, at: s - f.start, start: s, dur: Math.max(1, Math.round(g.e - g.s)),
+          type: types[0], types, time: hms(s) };
+      }).reverse();
+    });
+    this._splitV = (this._splitV || 0) + 1;
     this._update();
   },
 
@@ -356,7 +436,7 @@ export default {
     if (!Array.isArray(this._files)) return [];
     // Option detections: nur Clips mit einer gewünschten Erkennung; Clips ohne Erkennung (z. B. Daueraufnahme) bleiben
     const ok = this._detAllowed();
-    return this._files.filter((f) => (!ok || f.type === 'other' || f.types.some((t) => ok.has(t)))
+    return this._files.flatMap((f) => f.segs || [f]).filter((f) => (!ok || f.type === 'other' || f.types.some((t) => ok.has(t)))
       && (this._filter === 'all' || f.types.includes(this._filter)));
   },
 
@@ -536,7 +616,8 @@ export default {
     this._detSeek = 0;
     this._update();
     // Erkennung gleich parallel im Verlauf suchen, gesprungen wird erst, wenn der Clip läuft
-    const det = opts.noSeek ? null : this._detectionAt(file);
+    const det = opts.noSeek ? null : opts.at !== undefined ? Promise.resolve(opts.at)
+      : file.file ? Promise.resolve(Math.max(0, file.at - 3)) : this._detectionAt(file);
     try {
       const r = await this._hass.callWS({ type: 'media_source/resolve_media', media_content_id: file.node.media_content_id, expires: 3600 });
       if (seq !== this._playSeq) return;
@@ -574,7 +655,7 @@ export default {
     if (!ph) return;
     const f = this._playing, v = this._vid();
     if (!f) { ph.style.display = 'none'; return; }
-    const at = f.start + ((v && v.currentTime) || 0), tv = this._tlv();
+    const at = (f.file ? f.file.start : f.start) + ((v && v.currentTime) || 0), tv = this._tlv();
     if (tv.span < TL_DAY && at >= 0 && at <= TL_DAY && (at < tv.t0 || at > tv.t0 + tv.span)) {
       tv.t0 = this._tlClamp(at - tv.span * 0.1, tv.span);
       this._drawTimeline();
@@ -617,12 +698,16 @@ export default {
     const bar = this.$ && this.$('tlbar');
     if (!bar) return;
     const files = this._tlFiles || [], tv = this._tlv();
-    const cur = this._playing && this._playing.node.media_content_id;
-    bar.innerHTML = files.map((f, i) => {
+    const cur = this._fkey(this._playing);
+    // Aufgeteilte Daueraufnahmen: die ganze Datei blass im Hintergrund (Tippen spielt an dieser Stelle), die Ereignisse darüber
+    const parents = (this._tlParents = [...new Set(files.map((f) => f.file).filter(Boolean))]);
+    const inView = (f, len) => !(f.start + Math.max(len, 1) < tv.t0 || f.start > tv.t0 + tv.span);
+    const pos = (f, len) => `left:${(((f.start - tv.t0) / tv.span) * 100).toFixed(3)}%;width:${Math.max(0.35, (len / tv.span) * 100).toFixed(3)}%`;
+    bar.innerHTML = parents.map((p, j) => (inView(p, p.span) ? `<i class="cont" data-p="${j}" style="${pos(p, p.span)}"></i>` : '')).join('') + files.map((f, i) => {
       if (f.start + Math.max(f.dur, 1) < tv.t0 || f.start > tv.t0 + tv.span) return '';
       const l = (((f.start - tv.t0) / tv.span) * 100).toFixed(3);
       const w = Math.max(0.35, (f.dur / tv.span) * 100).toFixed(3);
-      return `<i data-i="${i}" class="${f.node.media_content_id === cur ? 'cur' : ''}" style="left:${l}%;width:${w}%;background:${EVT[f.type].color}"></i>`;
+      return `<i data-i="${i}" class="${this._fkey(f) === cur ? 'cur' : ''}" style="left:${l}%;width:${w}%;background:${EVT[f.type].color}"></i>`;
     }).join('') + '<b class="ph" id="ph"></b>';
     bar.classList.toggle('zoomed', tv.span < TL_DAY);
     if (this.$('tl')) this.$('tl').classList.toggle('zoomed', tv.span < TL_DAY);
@@ -680,7 +765,7 @@ export default {
       pts.set(e.pointerId, e.clientX);
       try { bar.setPointerCapture(e.pointerId); } catch (_) { /* ignorieren */ }
       const tv = this._tlv();
-      if (pts.size === 1) down = { x: e.clientX, i: e.target && e.target.dataset ? e.target.dataset.i : undefined, t0: tv.t0, moved: false };
+      if (pts.size === 1) down = { x: e.clientX, i: e.target && e.target.dataset ? e.target.dataset.i : undefined, p: e.target && e.target.dataset ? e.target.dataset.p : undefined, t0: tv.t0, moved: false };
       if (pts.size === 2) {
         const [a, b] = [...pts.values()];
         pinch = { dist: Math.max(10, Math.abs(a - b)), span: tv.span, at: tv.t0 + frac((a + b) / 2) * tv.span };
@@ -720,6 +805,8 @@ export default {
       if (d.i !== undefined && files[+d.i]) { this._play(files[+d.i]); return; }
       const tv = this._tlv();
       const t = tv.t0 + frac(e.clientX) * tv.span;
+      const p = d.p !== undefined && (this._tlParents || [])[+d.p];
+      if (p) { this._play(p, { at: Math.max(0, Math.floor(t - p.start)) }); return; }
       const byTime = [...files].sort((a, b) => a.start - b.start);
       const f = byTime.find((x) => x.start + x.dur >= t) || byTime[byTime.length - 1];
       if (f) this._play(f);
@@ -731,7 +818,7 @@ export default {
   /* Zeitlich späterer Clip (die Liste ist absteigend sortiert, „nächster Clip“ ist der ältere) */
   _playNewer() {
     const files = this._visibleFiles;
-    const i = files.findIndex((f) => this._playing && f.node.media_content_id === this._playing.node.media_content_id);
+    const i = files.findIndex((f) => this._playing && this._fkey(f) === this._fkey(this._playing));
     if (i > 0) this._play(files[i - 1]);
   },
 
@@ -762,7 +849,7 @@ export default {
   /* Nächster Clip in Abspielrichtung (null, wenn es keinen gibt) */
   _nextFile() {
     const files = this._visibleFiles;
-    const i = files.findIndex((f) => this._playing && f.node.media_content_id === this._playing.node.media_content_id);
+    const i = files.findIndex((f) => this._playing && this._fkey(f) === this._fkey(this._playing));
     if (i < 0) return null;
     return files[i + (this._chrono() ? -1 : 1)] || null;
   },
@@ -918,8 +1005,8 @@ export default {
     if (this._files.error) return msg(`${this._t('error')}: ${esc(this._files.error)}`);
 
     const files = this._visibleFiles;
-    const cur = this._playing && this._playing.node.media_content_id;
-    const sig = `${this._idx}|${this._dayIdx}|${this._filter}|${files.length}|${this._lang}`;
+    const cur = this._fkey(this._playing);
+    const sig = `${this._idx}|${this._dayIdx}|${this._filter}|${files.length}|${this._lang}|${this._splitV || 0}`;
     const timelineSig = `${sig}|${cur || ''}`;
     if (bar.dataset.sig === timelineSig) return;
     bar.dataset.sig = timelineSig;
@@ -931,7 +1018,7 @@ export default {
       const previous = list.querySelector('.item.sel');
       previous?.classList.remove('sel');
       previous?.querySelector('.ep').setAttribute('icon', 'mdi:play-circle-outline');
-      const selected = cur ? list.querySelector(`.item[data-i="${files.findIndex((f) => f.node.media_content_id === cur)}"]`) : null;
+      const selected = cur ? list.querySelector(`.item[data-i="${files.findIndex((f) => this._fkey(f) === cur)}"]`) : null;
       selected?.classList.add('sel');
       selected?.querySelector('.ep').setAttribute('icon', 'mdi:play-circle');
       return;
@@ -943,7 +1030,7 @@ export default {
     const thumbs = this._config.thumbnails !== false;
     list.innerHTML = files.map((f, i) => {
       const e = EVT[f.type];
-      const sel = this._playing && this._playing.node.media_content_id === f.node.media_content_id;
+      const sel = !!this._playing && this._fkey(this._playing) === this._fkey(f);
       const d = f.dur ? `${Math.floor(f.dur / 60)}:${String(f.dur % 60).padStart(2, '0')}` : '';
       return `<button class="item${sel ? ' sel' : ''}" data-i="${i}">
         <span class="ei" style="--c:${e.color}"><ha-icon icon="${e.icon}"></ha-icon>${thumbs && f.node.thumbnail?.startsWith('/api/reolink/thumbnail/') ? `<img alt="" data-thumbnail="${esc(f.node.thumbnail)}">` : ''}</span>
