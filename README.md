@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/logo.png" width="128" alt="Reolink App Card logo"></p>
+
 # Reolink App Card
 
 **Your cameras. One app-like experience. Inside Home Assistant.**
