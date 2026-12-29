@@ -2,7 +2,7 @@
 
 # Reolink App Card
 
-**Deine Kameras. Ein App-Erlebnis. In Home Assistant.**
+**Reolink, Tapo, UniFi & mehr. Ein App-Erlebnis. In Home Assistant.**
 
 [English](README.md) · **Deutsch**
 
