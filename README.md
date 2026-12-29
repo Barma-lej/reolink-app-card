@@ -18,6 +18,8 @@
 
 A modern, all-in-one camera card for Home Assistant. Watch your cameras, browse recordings, answer your doorbell and control your devices – all from one intuitive interface.
 
+**Two-way audio** with cameras and doorbells: in the browser, in the Companion app and on wall tablets (Fully Kiosk, Kiosk Satellite). What it needs: [Two-way audio](#two-way-audio).
+
 Originally inspired by the Reolink app, designed for any Home Assistant camera entity. **No Reolink camera required.**
 
 [![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=niondevelop&repository=reolink-app-card&category=plugin)
@@ -47,15 +49,25 @@ The standard camera card of Home Assistant shows one picture. This card is a com
 - **All cameras at once:** grid view; on wide screens a sidebar with events and settings.
 - **Your own control panel:** built-in buttons in any order, plus your door opener or patio light; colours from your theme or your own.
 - **Set up in a minute:** the visual editor finds your cameras; no YAML needed.
-- **Six languages:** English, German, French, Croatian, Polish and Slovenian.
+- **Seven languages:** English, German, French, Croatian, Polish, Russian and Slovenian.
 
 All features: **[docs/features.md](docs/features.md)**
 
-| Pan, tilt & zoom | Playback | Doorbell |
-| :-: | :-: | :-: |
-| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/live.webp" width="250" alt="Pan, tilt and zoom with saved positions"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/playback.webp" width="250" alt="Playback with timeline"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/doorbell.webp" width="250" alt="Doorbell call screen"> |
-| **Light theme** | **Dark theme** | **Grid** |
-| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/light.webp" width="250" alt="Light theme"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/dark.webp" width="250" alt="Dark theme"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/grid.webp" width="250" alt="Grid view"> |
+<p align="center">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/live.webp" width="32%" alt="Pan, tilt and zoom with saved positions">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/playback.webp" width="32%" alt="Playback with timeline">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/doorbell.webp" width="32%" alt="Doorbell call screen">
+  <br>
+  <b>Pan, tilt & zoom</b> · <b>Playback</b> · <b>Doorbell</b>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/light.webp" width="32%" alt="Light theme">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/dark.webp" width="32%" alt="Dark theme">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/grid.webp" width="32%" alt="Grid view">
+  <br>
+  <b>Light theme</b> · <b>Dark theme</b> · <b>Grid</b>
+</p>
 
 **Phone, tablet and desktop:** narrow cards stack everything, wide cards get a sidebar.
 
@@ -106,17 +118,20 @@ Under *Add to dashboard* on a Reolink camera, the card is also offered ready con
 
 Not needed with `talk_app: true` (the handset opens the Reolink app) or `talk_url` (your own link).
 
-| Opened in | Address | Works? | Who provides the microphone | How to talk |
-| --- | --- | :-: | --- | --- |
-| Browser (PC, phone) | **HTTPS** (Nabu Casa, reverse proxy, own certificate) | ✅ | The browser, through Home Assistant's WebRTC player (asks once for permission) | Hold to talk (default) or `talk_mode: open` |
-| Browser | **HTTP** (e.g. `http://homeassistant.local:8123`) | ❌ | Browsers block the microphone without HTTPS | – |
-| Companion app | **HTTPS** (e.g. external URL via Nabu Casa) | ✅ | The page in the app, like in a browser (the app needs microphone permission) | Hold to talk or `talk_mode: open` |
-| Companion app | **HTTP** (local internal URL) | ✅ recent apps | The app itself sends the microphone | Tap to call, tap again to hang up |
-| Fully Kiosk Browser (wall tablet) | **HTTPS** | ✅ | The browser in Fully – turn on *Web Content Settings → Enable Microphone Access* and allow the microphone for Fully in Android | Hold to talk or `talk_mode: open` |
-| Fully Kiosk Browser | **HTTP** | ❌ | Like any browser, no microphone without HTTPS | – |
-| Kiosk Satellite (wall tablet) | **HTTPS** | ✅ | The page in the app – *Enable microphone access* on (default) and the microphone allowed for the app in Android; wake word detection pauses while you talk | Hold to talk or `talk_mode: open` |
-| Kiosk Satellite | **HTTP** | ❌ | Like a browser, no microphone without HTTPS (the app does not offer the Companion app microphone) | – |
-| Away from home | usually HTTPS via Nabu Casa | ✅ if WebRTC connects | as with HTTPS | as with HTTPS |
+| Opened in | HTTPS | HTTP |
+| --- | :-: | :-: |
+| Browser (PC, phone) | ✅ | ❌ |
+| Companion app | ✅ | ✅ ¹ |
+| Fully Kiosk Browser | ✅ ² | ❌ |
+| Kiosk Satellite | ✅ ³ | ❌ |
+| Away from home | ✅ ⁴ | – |
+
+- **HTTPS** (Nabu Casa, reverse proxy, own certificate): the browser or the page in the app provides the microphone through Home Assistant's WebRTC player and asks once for permission. Hold to talk (default) or `talk_mode: open`.
+- **HTTP** (e.g. `http://homeassistant.local:8123`): browsers block the microphone without HTTPS.
+- ¹ Recent Companion apps send the microphone themselves. Tap the handset to call, tap again to hang up.
+- ² In Fully turn on *Web Content Settings → Enable Microphone Access* and allow the microphone for Fully in Android.
+- ³ *Enable microphone access* on (default) and the microphone allowed for the app in Android. Wake word detection pauses while you talk.
+- ⁴ Usually HTTPS via Nabu Casa; works when WebRTC connects.
 
 **Check two-way audio** at the end of the camera settings shows what applies on the device you are using: HTTPS or HTTP with the Companion app, microphone permission, and two-way audio and WebRTC for each stream. Details: [Setup notes](docs/troubleshooting.md#setup-notes).
 

@@ -202,6 +202,12 @@ export default {
     this._pics[i] = el;
   },
 
+  /* Kleine Kameras neben der grossen nur, wenn das Raster breit genug ist (sonst darunter) */
+  _gridSide() {
+    const grid = this.$('grid');
+    if (grid) grid.classList.toggle('side', !!grid.dataset.side && grid.clientWidth >= 400);
+  },
+
   _renderGrid(liveEls) {
     const grid = this.$('grid');
     grid.innerHTML = '';
@@ -212,6 +218,17 @@ export default {
     grid.style.setProperty('--cols', gc >= 1 && gc <= 4 ? gc : shown > 4 ? 3 : shown > 1 ? 2 : 1);
     // Option grid_focus: die gewählte Kamera oben in voller Breite, die übrigen klein darunter
     grid.classList.toggle('focus', this._config.grid_focus === true);
+    // grid_focus_position right/left: die kleinen in einer Spalte neben der grossen (ab 5 kleinen in mehreren),
+    // so breit, dass sie zusammen etwa so hoch sind wie die grosse; auf schmalen Karten wie bisher darunter
+    const pos = this._config.grid_focus === true && ['left', 'right'].includes(this._config.grid_focus_position) && shown > 1 ? this._config.grid_focus_position : '';
+    if (pos) {
+      const k = shown - 1, sc = Math.ceil(k / 4), rows = Math.ceil(k / sc);
+      grid.style.setProperty('--rows', rows);
+      grid.style.setProperty('--gtc', pos === 'right' ? `${rows}fr repeat(${sc}, 1fr)` : `repeat(${sc}, 1fr) ${rows}fr`);
+      grid.style.setProperty('--selc', pos === 'right' ? '1 / 2' : '-2 / -1');
+    }
+    grid.dataset.side = pos;
+    this._gridSide();
     this._cams.forEach((c, i) => {
       if (!this._inGrid(i)) return; // grid: false – nicht im Raster, startet dort keinen Stream
       const cell = document.createElement('div');

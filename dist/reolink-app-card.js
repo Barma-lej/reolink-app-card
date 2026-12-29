@@ -404,6 +404,7 @@
       back_live: "Zurück zum Livebild",
       confirm_action: "„{name}“ ausführen?",
       confirm_btn: "Ausführen",
+      custom_action: "Aktion",
       sd_full: "SD-Karte {name} fast voll ({v} %)",
       hub: "Hub",
       battery_history: "Verlauf des Ladestands",
@@ -503,14 +504,15 @@
       buttons: "Bedienpanel",
       buttons_hint: "Knöpfe ein- und ausblenden und mit den Pfeilen anordnen. Ein Knopf erscheint nur, wenn die Kamera die Funktion hat. Der Hörer steht immer in der Mitte: links davon, was vor ihm steht, rechts, was danach kommt.",
       own_buttons: "Eigenes Bedienpanel für diese Kamera",
-      add_button: "Eigener Knopf (z. B. Licht oder Türöffner)",
+      add_button: "Eigener Knopf (z. B. Licht, Türöffner oder Link)",
       custom_button: "eigener Knopf",
       down: "Nach unten",
-      btn_entity: "Entität",
+      btn_entity: "Entität (leer lassen, wenn eine Aktion gewählt ist)",
       btn_name: "Name (optional)",
       btn_icon: "Symbol (optional)",
       btn_service: "Dienst (optional, z. B. lock.open)",
       btn_confirm: "Mit Rückfrage",
+      btn_tap_action: "Aktion beim Antippen",
       grp_display: "Darstellung",
       grp_scene: "Szenenmodus & SD-Karte",
       grp_stream: "Streaming (Livebild)",
@@ -541,6 +543,10 @@
       media_folder: "Ordner mit Aufnahmen (optional, z. B. /media/kuna/vorne)",
       talk_app: "Hörer öffnet die Reolink-App (z. B. Akku-Kamera am Hub)",
       grid_focus: "Raster: gewählte Kamera gross",
+      grid_focus_position: "Raster: kleine Kameras",
+      gfp_bottom: "Unter der grossen",
+      gfp_right: "Rechts neben der grossen",
+      gfp_left: "Links neben der grossen",
       grid: "In der Rasteransicht zeigen",
       thumbnails: "Vorschaubilder in der Ereignisliste",
       detections: "Erkennungen (Hinweis, Sprung zur Kamera, Ereignisliste; leer = alle)",
@@ -728,6 +734,7 @@
       back_live: "Back to live view",
       confirm_action: "Run “{name}”?",
       confirm_btn: "Run",
+      custom_action: "Action",
       sd_full: "SD card {name} almost full ({v} %)",
       hub: "Hub",
       battery_history: "Battery level history",
@@ -827,14 +834,15 @@
       buttons: "Control panel",
       buttons_hint: "Show or hide buttons and arrange them with the arrows. A button only appears if the camera has the feature. The talk button always sits in the middle: what comes before it goes left, what comes after goes right.",
       own_buttons: "Own control panel for this camera",
-      add_button: "Custom button (e.g. light or door opener)",
+      add_button: "Custom button (e.g. light, door opener or link)",
       custom_button: "custom button",
       down: "Move down",
-      btn_entity: "Entity",
+      btn_entity: "Entity (leave empty when an action is chosen)",
       btn_name: "Name (optional)",
       btn_icon: "Icon (optional)",
       btn_service: "Service (optional, e.g. lock.open)",
       btn_confirm: "Ask for confirmation",
+      btn_tap_action: "Action on tap",
       grp_display: "Display",
       grp_scene: "Scene mode & SD card",
       grp_stream: "Streaming (live view)",
@@ -865,6 +873,10 @@
       media_folder: "Folder with recordings (optional, e.g. /media/kuna/front)",
       talk_app: "Handset opens the Reolink app (e.g. battery camera on a hub)",
       grid_focus: "Grid: selected camera large",
+      grid_focus_position: "Grid: small cameras",
+      gfp_bottom: "Below the large one",
+      gfp_right: "Right of the large one",
+      gfp_left: "Left of the large one",
       grid: "Show in grid view",
       thumbnails: "Thumbnails in the event list",
       detections: "Detections (alert, jump to camera, event list; empty = all)",
@@ -1052,6 +1064,7 @@
       back_live: "Retour au direct",
       confirm_action: "Exécuter « {name} » ?",
       confirm_btn: "Exécuter",
+      custom_action: "Action",
       sd_full: "Carte SD {name} presque pleine ({v} %)",
       hub: "Hub",
       battery_history: "Historique de la batterie",
@@ -1151,14 +1164,15 @@
       buttons: "Panneau de commande",
       buttons_hint: "Afficher ou masquer les boutons et les ordonner avec les flèches. Un bouton n’apparaît que si la caméra a la fonction. Le bouton de conversation reste au centre : ce qui le précède va à gauche, ce qui le suit à droite.",
       own_buttons: "Panneau de commande propre à cette caméra",
-      add_button: "Bouton personnalisé (p. ex. lumière ou gâche)",
+      add_button: "Bouton personnalisé (p. ex. lumière, ouvre-porte ou lien)",
       custom_button: "bouton personnalisé",
       down: "Descendre",
-      btn_entity: "Entité",
+      btn_entity: "Entité (laisser vide si une action est choisie)",
       btn_name: "Nom (facultatif)",
       btn_icon: "Icône (facultatif)",
       btn_service: "Service (facultatif, p. ex. lock.open)",
       btn_confirm: "Demander une confirmation",
+      btn_tap_action: "Action au toucher",
       grp_display: "Affichage",
       grp_scene: "Mode scène & carte SD",
       grp_stream: "Streaming (direct)",
@@ -1189,6 +1203,10 @@
       media_folder: "Dossier des enregistrements (optionnel, p. ex. /media/kuna/avant)",
       talk_app: "Le combiné ouvre l’app Reolink (p. ex. caméra sur batterie au hub)",
       grid_focus: "Grille : caméra choisie en grand",
+      grid_focus_position: "Grille : petites caméras",
+      gfp_bottom: "Sous la grande",
+      gfp_right: "À droite de la grande",
+      gfp_left: "À gauche de la grande",
       grid: "Afficher dans la grille",
       thumbnails: "Miniatures dans la liste des événements",
       detections: "Détections (alerte, passage à la caméra, liste des événements ; vide = toutes)",
@@ -1376,6 +1394,7 @@
       back_live: "Natrag na prikaz uživo",
       confirm_action: "Pokrenuti „{name}”?",
       confirm_btn: "Pokreni",
+      custom_action: "Radnja",
       sd_full: "SD kartica {name} gotovo puna ({v} %)",
       hub: "Hub",
       battery_history: "Povijest razine baterije",
@@ -1475,14 +1494,15 @@
       buttons: "Upravljačka ploča",
       buttons_hint: "Prikaži ili sakrij tipke i rasporedi ih strelicama. Tipka se prikazuje samo ako kamera ima tu funkciju. Tipka za govor uvijek je u sredini: ono što je prije nje ide lijevo, a ono što je poslije ide desno.",
       own_buttons: "Vlastita upravljačka ploča za ovu kameru",
-      add_button: "Prilagođena tipka (npr. svjetlo ili otvaranje vrata)",
+      add_button: "Vlastiti gumb (npr. svjetlo, otvarač vrata ili poveznica)",
       custom_button: "prilagođena tipka",
       down: "Pomakni dolje",
-      btn_entity: "Entitet",
+      btn_entity: "Entitet (ostavite prazno ako je odabrana radnja)",
       btn_name: "Naziv (neobavezno)",
       btn_icon: "Ikona (neobavezno)",
       btn_service: "Usluga (neobavezno, npr. lock.open)",
       btn_confirm: "Traži potvrdu",
+      btn_tap_action: "Radnja na dodir",
       grp_display: "Prikaz",
       grp_scene: "Način scene i SD kartica",
       grp_stream: "Streaming (uživo)",
@@ -1513,6 +1533,10 @@
       media_folder: "Mapa sa snimkama (neobavezno, npr. /media/kuna/front)",
       talk_app: "Slušalica otvara Reolink aplikaciju (npr. kamera na baterije spojena na hub)",
       grid_focus: "Mreža: odabrana kamera velika",
+      grid_focus_position: "Mreža: male kamere",
+      gfp_bottom: "Ispod velike",
+      gfp_right: "Desno od velike",
+      gfp_left: "Lijevo od velike",
       grid: "Prikaži u prikazu mreže",
       thumbnails: "Sličice u popisu događaja",
       detections: "Detekcije (obavijest, prelazak na kameru, popis događaja; prazno = sve)",
@@ -1700,6 +1724,7 @@
       back_live: "Wróć do podglądu na żywo",
       confirm_action: "Uruchomić „{name}”?",
       confirm_btn: "Uruchom",
+      custom_action: "Akcja",
       sd_full: "Karta SD {name} prawie pełna ({v} %)",
       hub: "Centrala",
       battery_history: "Historia poziomu baterii",
@@ -1799,14 +1824,15 @@
       buttons: "Panel sterowania",
       buttons_hint: "Pokaż lub ukryj przyciski i ustaw ich kolejność za pomocą strzałek. Przycisk pojawia się tylko wtedy, gdy kamera obsługuje daną funkcję. Przycisk rozmowy zawsze znajduje się na środku: elementy przed nim trafiają na lewo, a po nim na prawo.",
       own_buttons: "Własny panel sterowania dla tej kamery",
-      add_button: "Własny przycisk (np. światło lub otwieranie drzwi)",
+      add_button: "Własny przycisk (np. światło, otwieracz drzwi lub link)",
       custom_button: "własny przycisk",
       down: "Przesuń w dół",
-      btn_entity: "Encja",
+      btn_entity: "Encja (pozostaw puste, gdy wybrano akcję)",
       btn_name: "Nazwa (opcjonalnie)",
       btn_icon: "Ikona (opcjonalnie)",
       btn_service: "Usługa (opcjonalnie, np. lock.open)",
       btn_confirm: "Pytaj o potwierdzenie",
+      btn_tap_action: "Akcja po dotknięciu",
       grp_display: "Wyświetlanie",
       grp_scene: "Tryb sceny i karta SD",
       grp_stream: "Strumieniowanie (podgląd na żywo)",
@@ -1837,6 +1863,10 @@
       media_folder: "Folder z nagraniami (opcjonalnie, np. /media/kuna/front)",
       talk_app: "Słuchawka otwiera aplikację Reolink (np. kamera bateryjna z centralą)",
       grid_focus: "Siatka: wybrana kamera powiększona",
+      grid_focus_position: "Siatka: małe kamery",
+      gfp_bottom: "Pod dużą",
+      gfp_right: "Na prawo od dużej",
+      gfp_left: "Na lewo od dużej",
       grid: "Pokaż w widoku siatki",
       thumbnails: "Miniatury na liście zdarzeń",
       detections: "Detekcje (alert, przejście do kamery, lista zdarzeń; puste = wszystkie)",
@@ -1866,6 +1896,336 @@
       order_camera: "Obraz kamery",
       order_switch: "Na żywo / Odtwarzanie",
       order_controls: "Panel sterowania"
+    }
+  };
+
+  // src/translations/ru.json
+  var ru_default = {
+    card: {
+      play_res: "Разрешение",
+      play_res_low: "Низкое",
+      play_res_high: "Высокое",
+      live: "Эфир",
+      playback: "Записи",
+      settings: "Настройки",
+      paused: "Пауза",
+      live_connecting: "Подключение …",
+      live_stalled: "Зависло",
+      live_reconnect: "Подключить снова",
+      sleeping: "Спящий режим",
+      start_live: "Включить эфир",
+      stop_live: "Остановить эфир",
+      fullscreen: "На весь экран",
+      ring_title: "Звонок в дверь",
+      answer: "Ответить",
+      decline: "Отклонить",
+      ptz: "Поворот и наклон",
+      ptz_presets: "Позиции",
+      zoom_in: "Приблизить",
+      zoom_out: "Отдалить",
+      ptz_stop: "Стоп",
+      ev_missing: "За это время записи нет",
+      ev_wait: "Запись ещё сохраняется …",
+      sound_on: "Включить звук",
+      sound_off: "Выключить звук",
+      no_audio: "В потоке этой камеры нет звука",
+      talk: "Говорить",
+      talk_app: "Говорить (откроется приложение Reolink)",
+      hang_up: "Завершить",
+      siren: "Сирена",
+      siren_confirm: "Включить сирену на камере «{name}»?",
+      spotlight: "Прожектор",
+      record: "Запись",
+      snapshot: "Снимок",
+      quality: "Качество",
+      q_fluent: "Плавное",
+      q_balanced: "Среднее",
+      q_clear: "Чёткое",
+      q_tele: "Телеобъектив",
+      dir_u: "вверх",
+      dir_d: "вниз",
+      dir_l: "влево",
+      dir_r: "вправо",
+      q_lens2: "Второй объектив",
+      not_enabled: "не включено – нажмите для справки",
+      q_off_hint: "Поток «{q}» камеры {name} отключён в Home Assistant (интеграция Reolink отключает его по умолчанию). Включите его: Настройки → Устройства и службы → Reolink → {name} → Объекты.",
+      no_talk_url: "Для этого устройства не задана ссылка на приложение Reolink (параметр «talk_url»).",
+      grid: "Все камеры",
+      single: "Одна камера",
+      detected: "Обнаружено: {type} · {name}",
+      evt_person: "Человек",
+      evt_vehicle: "Транспорт",
+      evt_animal: "Животное",
+      evt_motion: "Движение",
+      evt_other: "Запись",
+      evt_doorbell: "Звонок",
+      evt_package: "Посылка",
+      evt_face: "Лицо",
+      evt_smart: "Умное событие",
+      evt_crying: "Плач",
+      all: "Все",
+      today: "Сегодня",
+      yesterday: "Вчера",
+      loading: "Загрузка записей …",
+      loading_day: "Загрузка дня …",
+      no_rec: "На SD-карте записей не найдено.",
+      no_filter: "Нет событий для этого фильтра.",
+      error: "Ошибка",
+      cam_not_found: "Камера не найдена в источнике медиа",
+      play_error: "Не удалось загрузить запись",
+      loading_clip: "Загрузка клипа …",
+      clip_too_big: "Клип слишком большой для предзагрузки – выберите низкое разрешение",
+      hq_unsupported: "Этот браузер не воспроизводит высокое разрешение (H.265) – используется низкое",
+      speed: "Скорость",
+      next: "Следующий клип",
+      download: "Скачать",
+      reset_zoom: "Сбросить масштаб",
+      preview_at: "Кадр {time}",
+      bat_low: "Батарея разряжена · {name} {v} %",
+      temp_high: "Батарея перегрета · {name} {v} {u}",
+      temp_low: "Батарея переохлаждена · {name} {v} {u}",
+      sd: "SD: занято {v} %",
+      scene_off: "Выключено",
+      scene_disarm: "Снято с охраны",
+      scene_home: "Дома",
+      scene_away: "Не дома",
+      g_general: "Общие",
+      g_detect: "Обнаружение",
+      g_image: "Изображение",
+      g_flood: "Прожектор",
+      g_ptz: "PTZ и слежение",
+      g_audio: "Звук и запись",
+      pir: "PIR-датчик",
+      rec: "Запись",
+      push: "Push-уведомления",
+      auto_track: "Автослежение",
+      track_method: "Способ слежения",
+      guard_return: "Возврат в исходную позицию",
+      guard_time: "Возврат через (с)",
+      patrol: "Патрулирование",
+      pir_reduce: "Меньше ложных срабатываний PIR",
+      daynight: "День/ночь",
+      ir: "ИК-подсветка ночью",
+      status_led: "Индикатор состояния",
+      prealarm: "Предварительная тревога",
+      play_btn: "Воспроизвести",
+      restart: "Перезапуск камеры",
+      restart_btn: "Перезапустить",
+      cancel: "Отмена",
+      siren_btn: "Включить",
+      restart_confirm: "Перезапустить камеру «{name}»?",
+      pir_sens: "Чувствительность PIR",
+      ai_person: "Чувствительность ИИ: люди",
+      ai_vehicle: "Чувствительность ИИ: транспорт",
+      ai_animal: "Чувствительность ИИ: животные",
+      img_bright: "Яркость",
+      img_contrast: "Контрастность",
+      img_sat: "Насыщенность",
+      img_sharp: "Резкость",
+      anti_flicker: "Подавление мерцания",
+      ir_bright: "Яркость ИК-подсветки",
+      fl_mode: "Режим",
+      fl_bright: "Яркость при включении",
+      volume: "Громкость",
+      post_rec: "Запись после события",
+      rec_audio: "Записывать звук",
+      siren_event: "Сирена при событии",
+      prealarm_event: "Предварительная тревога при событии",
+      hub_ring_event: "Мелодия хаба при событии",
+      need_cameras: "Укажите «cameras»",
+      need_prefix: "Для каждой камеры нужен «entity» (или «prefix»)",
+      wifi: "Wi-Fi",
+      camera: "Камера",
+      talking: "Разговор",
+      talk_connecting: "Подключение …",
+      talk_failed: "Ошибка двусторонней связи",
+      talk_na_feature: "Двусторонняя связь недоступна – включите «Two-way audio» в Home Assistant: Настройки → Система → Лаборатория",
+      talk_na_https: "Для двусторонней связи нужен HTTPS – откройте Home Assistant через https://",
+      talk_na_webrtc: "Двусторонняя связь работает только с потоком WebRTC",
+      talk_denied: "Нет доступа к микрофону – разрешите его в браузере или приложении",
+      test_on: "Тестовая версия {v} – нажмите, чтобы вернуться к стабильной",
+      test_missing: "Тестовый файл не найден – работает стабильная версия. Нажмите, чтобы завершить тест",
+      test_back: "Вернуться к стабильной версии? Страница перезагрузится.",
+      test_back_btn: "Вернуться",
+      talk_na_nostream: "Для двусторонней связи нужен видеопоток – эта камера передаёт в Home Assistant только отдельные кадры",
+      events: "События",
+      panel_hide: "Скрыть боковую панель",
+      panel_show: "Показать боковую панель",
+      back_live: "Вернуться к эфиру",
+      confirm_action: "Выполнить «{name}»?",
+      confirm_btn: "Выполнить",
+      custom_action: "Действие",
+      sd_full: "SD-карта {name} почти заполнена ({v} %)",
+      hub: "Хаб",
+      battery_history: "История заряда батареи",
+      lens_switch: "Другой объектив",
+      ptt_hold: "Удерживайте, чтобы говорить",
+      ptt_speaking: "Говорите …",
+      no_date: "Без даты",
+      manual_record: "Ручная запись",
+      manual_rec_hint: "Ручная запись идёт, пока вы её не выключите",
+      privacy: "Приватность",
+      privacy_on: "Режим приватности включён – камера не показывает изображение",
+      privacy_off: "Выключить",
+      privacy_waking: "Камера запускается …",
+      play_fallback_low: "Не удалось загрузить запись в высоком разрешении – используется низкое",
+      play_failed_hint: "Не удалось загрузить запись: камера закрыла соединение. Попробуйте позже",
+      pip: "Картинка в картинке",
+      pip_failed: "Режим «Картинка в картинке» здесь недоступен",
+      tl_all: "Весь день",
+      quick_reply: "Быстрый ответ",
+      reply_playing: "Воспроизводится: {msg}",
+      reply_played: "Воспроизведено: {msg}",
+      reply_failed: "Не воспроизведено: {msg}",
+      talk_via: "Разговор через поток «{q}» (связь поддерживает только он)",
+      talk_check: "Проверка двусторонней связи",
+      check_btn: "Проверить",
+      close: "Закрыть",
+      chk_https_ok: "HTTPS: доступ к микрофону даёт браузер (или страница в приложении)",
+      chk_http_app: "HTTP в приложении Companion: приложение само передаёт звук с микрофона",
+      chk_http_oldapp: "HTTP в приложении Companion: эта версия не умеет передавать звук с микрофона – обновите приложение или откройте Home Assistant через https://",
+      chk_http_browser: "HTTP в браузере: браузеры блокируют микрофон – откройте Home Assistant через https:// или используйте приложение Companion",
+      chk_how_app: "Нажмите на трубку, чтобы начать разговор, и ещё раз, чтобы завершить",
+      chk_how_ptt: "Удерживайте кнопку, чтобы говорить, отпустите, чтобы слушать",
+      chk_how_open: "Во время разговора микрофон всегда включён (talk_mode: open)",
+      chk_mic_granted: "Доступ к микрофону разрешён",
+      chk_mic_prompt: "Микрофон: браузер спросит разрешение при первом разговоре",
+      chk_mic_denied: "Микрофон заблокирован – разрешите его в настройках браузера или приложения",
+      chk_mic_unknown: "Доступ к микрофону неизвестен – браузер спросит при первом разговоре",
+      chk_mic_app: "Приложение Companion: доступ к микрофону даёт приложение",
+      chk_twa: "двусторонняя связь",
+      chk_ready: "Готово – нажмите на трубку, чтобы говорить",
+      chk_app: "Для этой камеры трубка открывает приложение Reolink (параметр «talk_app»)",
+      sim_ring: "Имитация звонка – у двери никого нет",
+      sim_answer: "Имитация: при настоящем звонке сейчас началась бы двусторонняя связь",
+      sim_reply: "Имитация: сейчас у двери прозвучало бы «{msg}»",
+      sim_ring_row: "Имитация звонка в дверь",
+      sim_btn: "Тест"
+    },
+    editor: {
+      mode_entity: "Выбор режима сверху (например, input_select для уведомлений)",
+      default_quality: "Качество при запуске",
+      live_timeout: "Ограничение эфира (секунды, 0 = без ограничения)",
+      live_timeout_mode: "Отсчёт ограничения эфира",
+      ltm_fixed: "С начала эфира",
+      ltm_idle: "С последнего нажатия на карточку (бездействие)",
+      auto_live: "Включать эфир автоматически",
+      auto_switch: "Переключаться на камеру при обнаружении",
+      alert_other_only: "Уведомлять об обнаружении только на других камерах",
+      autoplay_next: "Автоматически воспроизводить следующий клип",
+      battery_warning: "Предупреждать о заряде батареи при (%)",
+      temperature_warning: "Предупреждать о температуре при (°C)",
+      show_hub: "Показывать режим сцены и SD-карту",
+      hub_prefix: "Префикс хаба",
+      language: "Язык",
+      prefix: "Камера",
+      doorbell: "Триггер звонка (необязательно, например кнопка или датчик посетителя)",
+      doorbell_timeout: "Показывать звонок (секунды)",
+      doorbell_sound: "Воспроизводить мелодию звонка",
+      name: "Отображаемое имя",
+      media_name: "Имя в источнике медиа (для записей)",
+      lens: "Объектив при запуске",
+      lens_0: "Первый объектив",
+      lens_1: "Второй объектив (телеобъектив)",
+      aspect_ratio: "Формат изображения",
+      ar_169: "16:9 (по умолчанию)",
+      ar_auto: "Автоматически (как у камеры)",
+      ar_43: "4:3",
+      cameras: "Камеры",
+      add: "Добавить камеру",
+      remove: "Удалить",
+      up: "Переместить вверх",
+      auto: "Автоматически",
+      options: "Параметры",
+      audio: "Воспроизведение звука",
+      audio_auto: "Автоматически (звук включается вместе с эфиром)",
+      audio_manual: "Вручную (кнопкой динамика)",
+      layout: "Расположение (на широкой карточке)",
+      layout_auto: "Автоматически (панель справа, если хватает ширины)",
+      layout_right: "Боковая панель справа",
+      layout_left: "Боковая панель слева",
+      layout_bottom: "Всё снизу",
+      playback: "Показывать записи",
+      panel: "Боковая панель при запуске (широкая карточка)",
+      panel_events: "События",
+      panel_settings: "Настройки",
+      panel_none: "Свёрнута",
+      general: "Общие настройки карточки",
+      buttons: "Панель управления",
+      buttons_hint: "Показывайте или скрывайте кнопки и меняйте их порядок стрелками. Кнопка появляется, только если камера поддерживает эту функцию. Кнопка разговора всегда находится посередине: всё, что стоит перед ней, будет слева, а всё, что после, – справа.",
+      own_buttons: "Отдельная панель управления для этой камеры",
+      add_button: "Своя кнопка (например, свет, открытие двери или ссылка)",
+      custom_button: "своя кнопка",
+      down: "Переместить вниз",
+      btn_entity: "Объект (оставьте пустым, если выбрано действие)",
+      btn_name: "Название (необязательно)",
+      btn_icon: "Иконка (необязательно)",
+      btn_service: "Служба (необязательно, например lock.open)",
+      btn_confirm: "Запрашивать подтверждение",
+      btn_tap_action: "Действие при нажатии",
+      grp_display: "Отображение",
+      grp_scene: "Режим сцены и SD-карта",
+      grp_stream: "Трансляция (эфир)",
+      grp_playback: "Записи",
+      grp_doorbell: "Дверной звонок",
+      grp_warn: "Предупреждения",
+      show_scene: "Показывать режим сцены Reolink (только без своего выбора режима)",
+      show_sd: "Показывать заполнение SD-карты",
+      buttons_sub: "Кнопки под изображением",
+      zoom_grp: "Кадрирование (масштаб)",
+      zoom: "Масштаб (1 = всё изображение)",
+      zoom_x: "Центр по горизонтали",
+      zoom_y: "Центр по вертикали",
+      other_cam: "другая камера (эфир и панель управления)",
+      show_camera_tabs: "Показывать выбор камеры сверху",
+      show_live_playback: "Показывать переключатель «Эфир / Записи»",
+      show_controls: "Показывать панель управления под изображением",
+      show_settings: "Показывать настройки",
+      show_mode: "Показывать строку режима",
+      talk_prepare: "Подготавливать двустороннюю связь (быстрее начало, канал открыт во время эфира)",
+      grid_columns: "Столбцы в сетке",
+      start_view: "Вид при запуске",
+      start_single: "Одна камера",
+      start_grid: "Все камеры (сетка)",
+      talk_mode: "Двусторонняя связь",
+      talk_mode_ptt: "Удерживать, чтобы говорить (режим рации)",
+      talk_mode_open: "Микрофон всегда включён (как при телефонном разговоре)",
+      media_folder: "Папка с записями (необязательно, например /media/kuna/front)",
+      talk_app: "Трубка открывает приложение Reolink (например, для камеры с батареей на хабе)",
+      grid_focus: "Сетка: выбранная камера крупно",
+      grid_focus_position: "Сетка: маленькие камеры",
+      gfp_bottom: "Под большой",
+      gfp_right: "Справа от большой",
+      gfp_left: "Слева от большой",
+      grid: "Показывать в сетке",
+      thumbnails: "Миниатюры в списке событий",
+      detections: "Обнаружения (уведомление, переключение на камеру, список событий; пусто = все)",
+      playback_badge: "Показывать время клипа на изображении (записи)",
+      ptz_speed: "Скорость PTZ 1–64 (пусто = по умолчанию из интеграции)",
+      playback_order: "Следующий клип",
+      order_newest: "Более старый (сначала новые)",
+      order_oldest: "Более новый (в хронологическом порядке)",
+      doorbell_fit: "Изображение во время звонка",
+      fit_contain: "Целиком",
+      fit_cover: "Заполнить область (края обрезаются, как в приложении Reolink)",
+      playback_start: "Начинать клипы",
+      split_recordings: "Делить длинные записи на события (непрерывная запись)",
+      start_detection: "С момента обнаружения (как в приложении Reolink)",
+      start_beginning: "С начала клипа",
+      controls_style: "Цвета панели управления",
+      cs_dark: "Тёмные (по умолчанию)",
+      cs_theme: "Как в теме Home Assistant (светлой или тёмной)",
+      cs_custom: "Свои цвета",
+      controls_color: "Цвет панели управления",
+      controls_icon_color: "Цвет иконок",
+      order: "Порядок",
+      order_sub: "Порядок областей сверху вниз",
+      order_hint: "Перемещайте области стрелками. Настройки и записи всегда остаются внизу. Если есть боковая панель (широкая карточка), порядок действует для столбца с изображением.",
+      order_tabs: "Выбор камеры",
+      order_mode: "Режим сцены и SD-карта",
+      order_camera: "Изображение с камеры",
+      order_switch: "Эфир / Записи",
+      order_controls: "Панель управления"
     }
   };
 
@@ -2024,6 +2384,7 @@
       back_live: "Nazaj na prikaz v živo",
       confirm_action: "Ali naj se izvede »{name}«?",
       confirm_btn: "Izvedi",
+      custom_action: "Dejanje",
       sd_full: "Kartica SD {name} je skoraj polna ({v} %)",
       hub: "Hub",
       battery_history: "Zgodovina stanja baterije",
@@ -2123,14 +2484,15 @@
       buttons: "Upravljalna plošča",
       buttons_hint: "Gumbe lahko prikažete ali skrijete in jih razporedite s puščicami. Gumb se prikaže le, če kamera podpira to funkcijo. Gumb za pogovor je vedno na sredini: gumbi pred njim so levo, gumbi za njim pa desno.",
       own_buttons: "Lastna upravljalna plošča za to kamero",
-      add_button: "Gumb po meri (npr. luč ali odpiranje vrat)",
+      add_button: "Lasten gumb (npr. luč, odpiralo vrat ali povezava)",
       custom_button: "gumb po meri",
       down: "Premakni dol",
-      btn_entity: "Entiteta",
+      btn_entity: "Entiteta (pustite prazno, če je izbrano dejanje)",
       btn_name: "Ime (neobvezno)",
       btn_icon: "Ikona (neobvezno)",
       btn_service: "Storitev (neobvezno, npr. lock.open)",
       btn_confirm: "Zahtevaj potrditev",
+      btn_tap_action: "Dejanje ob dotiku",
       grp_display: "Prikaz",
       grp_scene: "Način scene in kartica SD",
       grp_stream: "Pretakanje (prikaz v živo)",
@@ -2161,6 +2523,10 @@
       media_folder: "Mapa s posnetki (neobvezno, npr. /media/kuna/front)",
       talk_app: "Slušalka odpre aplikacijo Reolink (npr. za baterijsko kamero na Hubu)",
       grid_focus: "Mreža: izbrana kamera je velika",
+      grid_focus_position: "Mreža: male kamere",
+      gfp_bottom: "Pod veliko",
+      gfp_right: "Desno od velike",
+      gfp_left: "Levo od velike",
       grid: "Prikaži v mrežnem pogledu",
       thumbnails: "Sličice na seznamu dogodkov",
       detections: "Zaznave (opozorilo, preklop na kamero, seznam dogodkov; prazno = vse)",
@@ -2194,10 +2560,10 @@
   };
 
   // src/i18n.js
-  var ALL = { de: de_default, en: en_default, fr: fr_default, hr: hr_default, pl: pl_default, sl: sl_default };
+  var ALL = { de: de_default, en: en_default, fr: fr_default, hr: hr_default, pl: pl_default, ru: ru_default, sl: sl_default };
   var STR = Object.fromEntries(Object.entries(ALL).map(([l, t]) => [l, t.card]));
-  var LANGS = ["en", "de", "fr", "hr", "pl", "sl"];
-  var LOCALES = { de: "de-CH", fr: "fr-CH", hr: "hr-HR", pl: "pl-PL", sl: "sl-SI", en: void 0 };
+  var LANGS = ["en", "de", "fr", "hr", "pl", "ru", "sl"];
+  var LOCALES = { de: "de-CH", fr: "fr-CH", hr: "hr-HR", pl: "pl-PL", ru: "ru-RU", sl: "sl-SI", en: void 0 };
   var pickLang = (opt, hass) => {
     const l = String((opt && opt !== "auto" ? opt : hass && (hass.locale && hass.locale.language || hass.language)) || "en").toLowerCase();
     return LANGS.find((x) => l.startsWith(x)) || "en";
@@ -2241,6 +2607,7 @@
   var ORDER_DEFAULT = ["tabs", "mode", "camera", "switch", "controls"];
   var BTN_DEFAULT = ["talk", "reply", "siren", "light", "rec", "privacy", "snap", "ptz", "q"];
   var BTN_LABEL = { talk: "talk", reply: "quick_reply", siren: "siren", light: "spotlight", rec: "manual_record", privacy: "privacy", snap: "snapshot", ptz: "ptz", q: "quality" };
+  var ACTION_ICON = { url: "mdi:open-in-new", navigate: "mdi:arrow-right-circle", "perform-action": "mdi:play-circle", "call-service": "mdi:play-circle", assist: "mdi:microphone-message", "more-info": "mdi:information-outline", toggle: "mdi:toggle-switch" };
   var DOMAIN_ICON = {
     light: "mdi:lightbulb",
     switch: "mdi:toggle-switch-variant",
@@ -4021,6 +4388,11 @@
       pic.appendChild(el);
       this._pics[i] = el;
     },
+    /* Kleine Kameras neben der grossen nur, wenn das Raster breit genug ist (sonst darunter) */
+    _gridSide() {
+      const grid = this.$("grid");
+      if (grid) grid.classList.toggle("side", !!grid.dataset.side && grid.clientWidth >= 400);
+    },
     _renderGrid(liveEls) {
       const grid = this.$("grid");
       grid.innerHTML = "";
@@ -4029,6 +4401,15 @@
       const shown = this._cams.filter((_, i) => this._inGrid(i)).length;
       grid.style.setProperty("--cols", gc >= 1 && gc <= 4 ? gc : shown > 4 ? 3 : shown > 1 ? 2 : 1);
       grid.classList.toggle("focus", this._config.grid_focus === true);
+      const pos = this._config.grid_focus === true && ["left", "right"].includes(this._config.grid_focus_position) && shown > 1 ? this._config.grid_focus_position : "";
+      if (pos) {
+        const k = shown - 1, sc = Math.ceil(k / 4), rows = Math.ceil(k / sc);
+        grid.style.setProperty("--rows", rows);
+        grid.style.setProperty("--gtc", pos === "right" ? `${rows}fr repeat(${sc}, 1fr)` : `repeat(${sc}, 1fr) ${rows}fr`);
+        grid.style.setProperty("--selc", pos === "right" ? "1 / 2" : "-2 / -1");
+      }
+      grid.dataset.side = pos;
+      this._gridSide();
       this._cams.forEach((c, i) => {
         if (!this._inGrid(i)) return;
         const cell = document.createElement("div");
@@ -5884,6 +6265,8 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .cell { position: relative; aspect-ratio: 16/9; background: #111; overflow: hidden; cursor: pointer; }
 .cell::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; transition: box-shadow .2s; }
 .grid.focus .cell.sel { grid-column: 1 / -1; order: -1; aspect-ratio: var(--ar, 16/9); }
+.stage.gridmode .grid.focus.side { grid-template-columns: var(--gtc); }
+.grid.focus.side .cell.sel { grid-column: var(--selc); grid-row: 1 / span var(--rows); aspect-ratio: auto; }
 .cell.sel::after { box-shadow: inset 0 0 0 3px var(--primary-color, #1e8bff); }
 .cell.alert::after { box-shadow: inset 0 0 0 3px #ff5b5b; }
 .cell.sel.alert::after { box-shadow: inset 0 0 0 3px #ff5b5b, inset 0 0 0 6px var(--primary-color, #1e8bff); }
@@ -6144,7 +6527,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
 `;
 
   // src/version.js
-  var RAC_VERSION = "0.4.7";
+  var RAC_VERSION = "0.4.8";
 
   // src/card/render.js
   var SIREN_HOLD = 5 * 60 * 1e3;
@@ -6341,12 +6724,15 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
       this.addEventListener("keydown", (e) => this._playbackKey(e));
       this._setupZoom();
       ["tabs", "days", "filters"].forEach((id) => scrollable($(id)));
-      if (window.ResizeObserver) new ResizeObserver(() => this._applyLayout()).observe(root.querySelector("ha-card"));
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => this._applyLayout()).observe(root.querySelector("ha-card"));
+        new ResizeObserver(() => this._gridSide()).observe($("grid"));
+      }
       if (this.isConnected) this._observe();
     },
     /* Knöpfe der Steuerleiste: eingebaute (sofern die Kamera sie kann) und eigene, in der eingestellten Reihenfolge.
        Option buttons (Karte oder pro Kamera): Liste aus eingebauten Namen (talk, siren, light, rec, snap, ptz, q)
-       und eigenen Knöpfen { entity, name, icon, service, confirm }; nicht genannte eingebaute Knöpfe sind ausgeblendet */
+       und eigenen Knöpfen { entity, name, icon, service, tap_action, confirm }; nicht genannte eingebaute Knöpfe sind ausgeblendet */
     _btnList(cam = this._cam) {
       const own = Array.isArray(cam.buttons) ? cam.buttons : Array.isArray(this._config.buttons) ? this._config.buttons : null;
       return { list: own || BTN_DEFAULT, custom: !!own };
@@ -6512,8 +6898,32 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         }
       });
     },
+    /* Eigener Knopf mit einer Aktion von Home Assistant (tap_action: url, navigate, perform-action, more-info, toggle …).
+       Home Assistant führt sie selbst aus, wie bei seinen eigenen Karten; entity ist dann freiwillig */
+    _actionBtn(b) {
+      const id = b.entity, st = this._st(id), act = b.tap_action.action;
+      const domain = id ? id.split(".")[0] : "";
+      const stateless = !st || ["button", "input_button", "scene", "script", "automation"].includes(domain);
+      const label = b.name || st && st.attributes.friendly_name || id || this._t("custom_action");
+      const icon = b.icon || st && st.attributes.icon || st && DOMAIN_ICON[domain] || ACTION_ICON[act] || "mdi:gesture-tap";
+      const fire = () => this.dispatchEvent(new CustomEvent("hass-action", {
+        bubbles: true,
+        composed: true,
+        detail: { config: { ...id ? { entity: id } : {}, tap_action: b.tap_action }, action: "tap" }
+      }));
+      return {
+        icon,
+        label,
+        on: stateless ? void 0 : st.state === "on",
+        run: async () => {
+          if (b.confirm && !await this._ask(this._t("confirm_action", { name: label }), this._t("confirm_btn"))) return;
+          fire();
+        }
+      };
+    },
     /* Eigener Knopf für eine beliebige Entität (Licht, Schalter, Türöffner, Taster, Skript …) */
     _customBtn(b) {
+      if (b && b.tap_action && typeof b.tap_action === "object" && b.tap_action.action && b.tap_action.action !== "none") return this._actionBtn(b);
       const id = b && b.entity, st = this._st(id);
       if (!st) return null;
       const domain = id.split(".")[0];
@@ -7207,7 +7617,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
           // Farben des Bedienpanels: dunkel (Standard), wie das Design oder eigene Farben
           { name: "controls_style", selector: { select: { mode: "dropdown", options: ["dark", "theme", "custom"].map((v) => ({ value: v, label: L[`cs_${v}`] })) } } },
           ...this._config.controls_style === "custom" ? [colorRow] : [],
-          { name: "language", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: L.auto }, { value: "en", label: "English" }, { value: "de", label: "Deutsch" }, { value: "fr", label: "Français" }, { value: "hr", label: "Hrvatski" }, { value: "pl", label: "Polski" }, { value: "sl", label: "Slovenščina" }] } } },
+          { name: "language", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: L.auto }, { value: "en", label: "English" }, { value: "de", label: "Deutsch" }, { value: "fr", label: "Français" }, { value: "hr", label: "Hrvatski" }, { value: "pl", label: "Polski" }, { value: "ru", label: "Русский" }, { value: "sl", label: "Slovenščina" }] } } },
           { type: "grid", name: "", schema: [
             { name: "show_camera_tabs", selector: { boolean: {} } },
             { name: "show_live_playback", selector: { boolean: {} } },
@@ -7216,7 +7626,9 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
             { name: "show_mode", selector: { boolean: {} } },
             { name: "grid_focus", selector: { boolean: {} } },
             { name: "thumbnails", selector: { boolean: {} } }
-          ] }
+          ] },
+          // Lage der kleinen Kameras bei grid_focus: darunter (Standard), rechts oder links daneben
+          ...this._config.grid_focus === true ? [{ name: "grid_focus_position", selector: { select: { mode: "dropdown", options: ["bottom", "right", "left"].map((v) => ({ value: v, label: L[`gfp_${v}`] })) } } }] : []
         ]),
         group("grp_scene", "mdi:shield-home-outline", [
           { name: "mode_entity", selector: { entity: { domain: ["input_select", "select"] } } },
@@ -7290,7 +7702,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
           ] }
         ] }
       ];
-      const defaults = { mode_entity: "", audio: "manual", doorbell_timeout: 30, doorbell_sound: true, default_quality: "fluent", live_timeout: 300, live_timeout_mode: "fixed", auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: "single", talk_mode: "ptt", grid_columns: "auto", grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: void 0, playback_order: "newest_first", playback_start: "detection", split_recordings: true, doorbell_fit: "contain", controls_style: "dark", controls_color: void 0, controls_icon_color: void 0, layout: "auto", panel: "events", playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: "reolink_hub", language: "auto" };
+      const defaults = { mode_entity: "", audio: "manual", doorbell_timeout: 30, doorbell_sound: true, default_quality: "fluent", live_timeout: 300, live_timeout_mode: "fixed", auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: "single", talk_mode: "ptt", grid_columns: "auto", grid_focus: false, grid_focus_position: "bottom", thumbnails: true, playback_badge: true, detections: [], ptz_speed: void 0, playback_order: "newest_first", playback_start: "detection", split_recordings: true, doorbell_fit: "contain", controls_style: "dark", controls_color: void 0, controls_icon_color: void 0, layout: "auto", panel: "events", playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: "reolink_hub", language: "auto" };
       const lensField = { name: "lens", selector: { select: { mode: "dropdown", options: [{ value: "0", label: L.lens_0 }, { value: "1", label: L.lens_1 }] } } };
       const effLens = (c) => c.lens != null && c.lens !== "" ? +c.lens || 0 : lensOf(c.entity);
       const withLens = (c) => ({ ...c, lens: String(effLens(c)) });
@@ -7549,7 +7961,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         onChange(next);
         this._render();
       };
-      const name = (b) => typeof b === "string" ? T[BTN_LABEL[b]] || b : b.name || b.entity && this._hass.states[b.entity] && this._hass.states[b.entity].attributes.friendly_name || b.entity || L.custom_button;
+      const name = (b) => typeof b === "string" ? T[BTN_LABEL[b]] || b : b.name || b.entity && this._hass.states[b.entity] && this._hass.states[b.entity].attributes.friendly_name || b.entity || b.tap_action && (b.tap_action.url_path || b.tap_action.navigation_path || b.tap_action.perform_action) || L.custom_button;
       vis.forEach((b, i) => {
         const row = document.createElement("div");
         row.className = "brow";
@@ -7578,7 +7990,9 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
           form.schema = [
             { name: "entity", selector: { entity: { domain: ["light", "switch", "input_boolean", "lock", "cover", "fan", "button", "input_button", "script", "scene", "automation", "siren"] } } },
             { type: "grid", name: "", schema: [{ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }] },
-            { type: "grid", name: "", schema: [{ name: "service", selector: { text: {} } }, { name: "confirm", selector: { boolean: {} } }] }
+            { type: "grid", name: "", schema: [{ name: "service", selector: { text: {} } }, { name: "confirm", selector: { boolean: {} } }] },
+            // Aktion von Home Assistant (URL, Ansicht, Aktion ausführen …); mit ihr ist die Entität freiwillig
+            { name: "tap_action", selector: { ui_action: {} } }
           ];
           form.data = b;
           form.computeLabel = (sch) => L[`btn_${sch.name}`] || sch.name;
