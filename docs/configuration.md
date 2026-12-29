@@ -69,7 +69,7 @@ Any other `camera.*` entity works the same way, e.g. `entity: camera.terrace_hd_
 | `buttons`                 | all           | Buttons of the control panel and their order, see [Control panel](#control-panel). Can also be set per camera |
 | `hub_prefix`              | automatic     | Common part of the hub entity IDs. Only needed if the hub is not found automatically |
 | `hub_entities`            | –             | Set hub entities individually: `scene`, `storage` |
-| `language`                | `auto`        | `auto`, `en`, `de`, `fr`, `hr`, `pl` or `sl` |
+| `language`                | `auto`        | `auto`, `en`, `de`, `fr`, `hr`, `pl`, `ru` or `sl` |
 | `layout`                  | `auto`        | Arrangement on a wide card (from about 760 px): `auto` (sidebar right), `right`, `left` or `bottom`. Narrow cards and phones always stack everything |
 | `controls_style`          | `dark`        | Colours of the control panel (button bar, PTZ pad, menus): `dark`, `theme` (follows the Home Assistant theme, light or dark) or `custom` with `controls_color` (background) and `controls_icon_color` (icons), as a colour name, `#hex` or `[r, g, b]`. Also per camera. Active buttons keep the accent colour, warnings stay red. In a theme you can also set `reolink-controls-background` and `reolink-controls-icon` |
 | `order`                   | `[tabs, mode, camera, switch, controls]` | Order of the areas from top to bottom: `tabs` (camera selection), `mode` (scene mode and SD card), `camera` (picture with warnings), `switch` (Live / Playback), `controls` (control panel with PTZ). Missing areas are added at the end; settings and recordings always stay at the bottom. With a sidebar the order applies to the picture column. In the editor under **Order** |

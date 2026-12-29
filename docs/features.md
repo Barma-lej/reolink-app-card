@@ -28,6 +28,6 @@ Everything the card can do. What works with which camera is in [Camera compatibi
 - **Battery warnings** for low charge and for battery temperature that is too high or too low. Tap the battery level in the image to open its history.
 - **Visual editor:** cameras are detected automatically and can be added with one click.
 - **Card suggestions:** under *Add to dashboard* on a Reolink camera (or the hub), the card shows up under the community suggestions, ready configured.
-- **English, German, French, Croatian, Polish and Slovenian,** following the Home Assistant language.
+- **English, German, French, Croatian, Polish, Russian and Slovenian,** following the Home Assistant language.
 
 Entries for entities that don't exist or are disabled are hidden automatically.
