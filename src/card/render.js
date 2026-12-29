@@ -1,5 +1,5 @@
 /* Aufbau und Aktualisierung der Ansicht – Methoden der Klasse ReolinkAppCard */
-import { BTN_DEFAULT, DOMAIN_ICON, EVT, ORDER_DEFAULT, Q, Q_ORDER } from '../constants.js';
+import { ACTION_ICON, BTN_DEFAULT, DOMAIN_ICON, EVT, ORDER_DEFAULT, Q, Q_ORDER } from '../constants.js';
 import { modeIcon } from '../entities.js';
 import { LOCALES, STR } from '../i18n.js';
 import { RAC_CSS } from '../styles.js';
@@ -164,13 +164,16 @@ export default {
     this.addEventListener('keydown', (e) => this._playbackKey(e));
     this._setupZoom();
     ['tabs', 'days', 'filters'].forEach((id) => scrollable($(id)));
-    if (window.ResizeObserver) new ResizeObserver(() => this._applyLayout()).observe(root.querySelector('ha-card'));
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => this._applyLayout()).observe(root.querySelector('ha-card'));
+      new ResizeObserver(() => this._gridSide()).observe($('grid'));
+    }
     if (this.isConnected) this._observe();
   },
 
   /* Knöpfe der Steuerleiste: eingebaute (sofern die Kamera sie kann) und eigene, in der eingestellten Reihenfolge.
      Option buttons (Karte oder pro Kamera): Liste aus eingebauten Namen (talk, siren, light, rec, snap, ptz, q)
-     und eigenen Knöpfen { entity, name, icon, service, confirm }; nicht genannte eingebaute Knöpfe sind ausgeblendet */
+     und eigenen Knöpfen { entity, name, icon, service, tap_action, confirm }; nicht genannte eingebaute Knöpfe sind ausgeblendet */
   _btnList(cam = this._cam) {
     const own = Array.isArray(cam.buttons) ? cam.buttons : Array.isArray(this._config.buttons) ? this._config.buttons : null;
     return { list: own || BTN_DEFAULT, custom: !!own };
@@ -263,8 +266,23 @@ export default {
     b.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); up(); } });
   },
 
+  /* Eigener Knopf mit einer Aktion von Home Assistant (tap_action: url, navigate, perform-action, more-info, toggle …).
+     Home Assistant führt sie selbst aus, wie bei seinen eigenen Karten; entity ist dann freiwillig */
+  _actionBtn(b) {
+    const id = b.entity, st = this._st(id), act = b.tap_action.action;
+    const domain = id ? id.split('.')[0] : '';
+    const stateless = !st || ['button', 'input_button', 'scene', 'script', 'automation'].includes(domain);
+    const label = b.name || (st && st.attributes.friendly_name) || id || this._t('custom_action');
+    const icon = b.icon || (st && st.attributes.icon) || (st && DOMAIN_ICON[domain]) || ACTION_ICON[act] || 'mdi:gesture-tap';
+    const fire = () => this.dispatchEvent(new CustomEvent('hass-action', { bubbles: true, composed: true,
+      detail: { config: { ...(id ? { entity: id } : {}), tap_action: b.tap_action }, action: 'tap' } }));
+    return { icon, label, on: stateless ? undefined : st.state === 'on',
+      run: async () => { if (b.confirm && !(await this._ask(this._t('confirm_action', { name: label }), this._t('confirm_btn')))) return; fire(); } };
+  },
+
   /* Eigener Knopf für eine beliebige Entität (Licht, Schalter, Türöffner, Taster, Skript …) */
   _customBtn(b) {
+    if (b && b.tap_action && typeof b.tap_action === 'object' && b.tap_action.action && b.tap_action.action !== 'none') return this._actionBtn(b);
     const id = b && b.entity, st = this._st(id);
     if (!st) return null;
     const domain = id.split('.')[0];

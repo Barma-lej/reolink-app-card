@@ -81,6 +81,8 @@ export class ReolinkAppCardEditor extends HTMLElement {
           { name: 'grid_focus', selector: { boolean: {} } },
           { name: 'thumbnails', selector: { boolean: {} } },
         ] },
+        // Lage der kleinen Kameras bei grid_focus: darunter (Standard), rechts oder links daneben
+        ...(this._config.grid_focus === true ? [{ name: 'grid_focus_position', selector: { select: { mode: 'dropdown', options: ['bottom', 'right', 'left'].map((v) => ({ value: v, label: L[`gfp_${v}`] })) } } }] : []),
       ]),
       group('grp_scene', 'mdi:shield-home-outline', [
         { name: 'mode_entity', selector: { entity: { domain: ['input_select', 'select'] } } },
@@ -154,7 +156,7 @@ export class ReolinkAppCardEditor extends HTMLElement {
         ] },
       ] },
     ];
-    const defaults = { mode_entity: '', audio: 'manual', doorbell_timeout: 30, doorbell_sound: true, default_quality: 'fluent', live_timeout: 300, live_timeout_mode: 'fixed', auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: 'single', talk_mode: 'ptt', grid_columns: 'auto', grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: undefined, playback_order: 'newest_first', playback_start: 'detection', split_recordings: true, doorbell_fit: 'contain', controls_style: 'dark', controls_color: undefined, controls_icon_color: undefined, layout: 'auto', panel: 'events', playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: 'reolink_hub', language: 'auto' };
+    const defaults = { mode_entity: '', audio: 'manual', doorbell_timeout: 30, doorbell_sound: true, default_quality: 'fluent', live_timeout: 300, live_timeout_mode: 'fixed', auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: 'single', talk_mode: 'ptt', grid_columns: 'auto', grid_focus: false, grid_focus_position: 'bottom', thumbnails: true, playback_badge: true, detections: [], ptz_speed: undefined, playback_order: 'newest_first', playback_start: 'detection', split_recordings: true, doorbell_fit: 'contain', controls_style: 'dark', controls_color: undefined, controls_icon_color: undefined, layout: 'auto', panel: 'events', playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: 'reolink_hub', language: 'auto' };
     // Kameras mit zwei Objektiven: Auswahl, welches Objektiv die Kamera zeigt (lens; ergibt sich sonst aus entity)
     const lensField = { name: 'lens', selector: { select: { mode: 'dropdown', options: [{ value: '0', label: L.lens_0 }, { value: '1', label: L.lens_1 }] } } };
     const effLens = (c) => (c.lens != null && c.lens !== '' ? +c.lens || 0 : lensOf(c.entity));
@@ -375,7 +377,8 @@ export class ReolinkAppCardEditor extends HTMLElement {
     const hidden = BTN_DEFAULT.filter((b) => !vis.includes(b));
     const save = (next) => { onChange(next); this._render(); };
     const name = (b) => (typeof b === 'string' ? T[BTN_LABEL[b]] || b
-      : b.name || (b.entity && this._hass.states[b.entity] && this._hass.states[b.entity].attributes.friendly_name) || b.entity || L.custom_button);
+      : b.name || (b.entity && this._hass.states[b.entity] && this._hass.states[b.entity].attributes.friendly_name) || b.entity
+        || (b.tap_action && (b.tap_action.url_path || b.tap_action.navigation_path || b.tap_action.perform_action)) || L.custom_button);
     vis.forEach((b, i) => {
       const row = document.createElement('div');
       row.className = 'brow';
@@ -402,6 +405,8 @@ export class ReolinkAppCardEditor extends HTMLElement {
           { name: 'entity', selector: { entity: { domain: ['light', 'switch', 'input_boolean', 'lock', 'cover', 'fan', 'button', 'input_button', 'script', 'scene', 'automation', 'siren'] } } },
           { type: 'grid', name: '', schema: [{ name: 'name', selector: { text: {} } }, { name: 'icon', selector: { icon: {} } }] },
           { type: 'grid', name: '', schema: [{ name: 'service', selector: { text: {} } }, { name: 'confirm', selector: { boolean: {} } }] },
+          // Aktion von Home Assistant (URL, Ansicht, Aktion ausführen …); mit ihr ist die Entität freiwillig
+          { name: 'tap_action', selector: { ui_action: {} } },
         ];
         form.data = b;
         form.computeLabel = (sch) => L[`btn_${sch.name}`] || sch.name;

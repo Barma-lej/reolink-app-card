@@ -61,6 +61,7 @@ Any other `camera.*` entity works the same way, e.g. `entity: camera.terrace_hd_
 | `start_view`              | `single`      | Start view: `single` (one camera) or `grid` (all cameras in the grid) |
 | `thumbnails`              | `true`        | Recording thumbnails in the event list (Home Assistant 2026.12 and later); the coloured event icon then sits small in the bottom right corner. `false` shows icons only |
 | `grid_focus`              | `false`       | Grid: the selected camera on top at full width, the others small below |
+| `grid_focus_position`     | `bottom`      | With `grid_focus`: the small cameras `bottom` (below), `right` or `left` of the large one. Beside it they form a column as tall as the large picture (from five small cameras several columns); on narrow cards they stay below |
 | `aspect_ratio`            | `16:9`        | Image format of the card: `16:9`, `auto` (taken from the camera image, e.g. 4:3 cameras without black bars) or a fixed format like `4:3`. Can also be set per camera; in the grid it applies to the large tile with `grid_focus` |
 | `grid_columns`            | auto          | Columns in the grid view (`1`–`4`). Automatic: 2, or 3 with more than four cameras |
 | `show_mode`               | `true`        | Show the mode row (your own `mode_entity` or the Reolink scene mode). The SD card usage stays |
@@ -117,17 +118,36 @@ Cameras from other makers have none of these entities automatically. Each one ca
 
 `buttons` lists the buttons of the control panel under the image in the order you want. Built-in buttons: `talk`, `reply` (quick reply), `siren`, `light`, `rec`, `privacy`, `snap`, `ptz`, `q`. A built-in button you leave out is hidden; it only appears if the camera has the feature. The talk button always sits in the middle, the other buttons are spread evenly to its left and right in the listed order.
 
-Your own buttons take any entity:
+Your own buttons take an entity or a Home Assistant action:
 
 | Key       | Description |
 | --------- | ----------- |
-| `entity`  | **Required.** Light, switch, lock, cover, fan, button, script, scene or automation |
+| `entity`  | Light, switch, lock, cover, fan, button, script, scene or automation. **Required** without `tap_action` |
 | `name`    | Label (tooltip). Default: name of the entity |
 | `icon`    | Icon. Default: icon of the entity |
 | `service` | Service to call instead of the default, e.g. `lock.open` for a door opener |
+| `tap_action` | A standard Home Assistant action, as in the built-in cards: `url`, `navigate`, `perform-action`, `more-info`, `toggle`, `assist` … Home Assistant runs it itself. Takes precedence over `service` |
 | `confirm` | Ask before running. Default: on for unlocking a lock |
 
 By default a button toggles lights, switches, fans and covers, presses buttons, runs scripts and scenes, and locks or unlocks locks. It lights up while the entity is on or unlocked.
+
+With `tap_action` a button can open a web page, switch to another view or run an action – no entity needed:
+
+```yaml
+buttons:
+  - talk
+  - snap
+  - name: Camera web UI
+    icon: mdi:web
+    tap_action: { action: url, url_path: https://192.168.1.50/ }
+  - name: Home
+    icon: mdi:home
+    tap_action: { action: navigate, navigation_path: /lovelace/0 }
+  - name: Night mode
+    icon: mdi:weather-night
+    confirm: true
+    tap_action: { action: perform-action, perform_action: script.camera_night_mode }
+```
 
 ```yaml
 type: custom:reolink-app-card

@@ -51,11 +51,21 @@ Die Standard-Kamerakarte von Home Assistant zeigt ein Bild. Diese Karte ist eine
 
 Alle Funktionen: **[docs/features.md](docs/features.md)** (Englisch)
 
-| Schwenken, Neigen & Zoomen | Wiedergabe | Türklingel |
-| :-: | :-: | :-: |
-| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/live.webp" width="250" alt="Schwenken, Neigen und Zoomen mit gespeicherten Positionen"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/playback.webp" width="250" alt="Wiedergabe mit Zeitleiste"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/doorbell.webp" width="250" alt="Klingel-Anrufbildschirm"> |
-| **Helles Design** | **Dunkles Design** | **Raster** |
-| <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/light.webp" width="250" alt="Helles Design"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/dark.webp" width="250" alt="Dunkles Design"> | <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/grid.webp" width="250" alt="Rasteransicht"> |
+<p align="center">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/live.webp" width="32%" alt="Schwenken, Neigen und Zoomen mit gespeicherten Positionen">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/playback.webp" width="32%" alt="Wiedergabe mit Zeitleiste">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/doorbell.webp" width="32%" alt="Klingel-Anrufbildschirm">
+  <br>
+  <b>Schwenken, Neigen & Zoomen</b> · <b>Wiedergabe</b> · <b>Türklingel</b>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/light.webp" width="32%" alt="Helles Design">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/dark.webp" width="32%" alt="Dunkles Design">
+  <img src="https://raw.githubusercontent.com/niondevelop/reolink-app-card/main/images/grid.webp" width="32%" alt="Rasteransicht">
+  <br>
+  <b>Helles Design</b> · <b>Dunkles Design</b> · <b>Raster</b>
+</p>
 
 **Handy, Tablet und Desktop:** schmale Karten zeigen alles untereinander, breite Karten bekommen eine Seitenleiste.
 
@@ -106,17 +116,20 @@ Unter *Zum Dashboard hinzufügen* bei einer Reolink-Kamera wird die Karte auch f
 
 Nicht nötig mit `talk_app: true` (der Hörer öffnet die Reolink-App) oder `talk_url` (eigener Link).
 
-| Geöffnet in | Adresse | Geht es? | Wer stellt das Mikrofon | Bedienung |
-| --- | --- | :-: | --- | --- |
-| Browser (PC, Handy) | **HTTPS** (Nabu Casa, Reverse Proxy, eigenes Zertifikat) | ✅ | Der Browser, über den WebRTC-Player von Home Assistant (fragt einmal nach der Berechtigung) | Halten zum Sprechen (Standard) oder `talk_mode: open` |
-| Browser | **HTTP** (z. B. `http://homeassistant.local:8123`) | ❌ | Browser sperren das Mikrofon ohne HTTPS | – |
-| Companion-App | **HTTPS** (z. B. externe URL über Nabu Casa) | ✅ | Die Seite in der App, wie im Browser (die App braucht die Mikrofon-Berechtigung) | Halten zum Sprechen oder `talk_mode: open` |
-| Companion-App | **HTTP** (lokale interne URL) | ✅ neuere Apps | Die App sendet das Mikrofon selbst | Tippen zum Anrufen, nochmals tippen zum Auflegen |
-| Fully Kiosk Browser (Wandtablet) | **HTTPS** | ✅ | Der Browser in Fully – unter *Web Content Settings → Enable Microphone Access* einschalten und Fully in Android das Mikrofon erlauben | Halten zum Sprechen oder `talk_mode: open` |
-| Fully Kiosk Browser | **HTTP** | ❌ | Wie jeder Browser kein Mikrofon ohne HTTPS | – |
-| Kiosk Satellite (Wandtablet) | **HTTPS** | ✅ | Die Seite in der App – *Enable microphone access* an (Standard) und der App in Android das Mikrofon erlauben; die Wake-Word-Erkennung pausiert während des Gesprächs | Halten zum Sprechen oder `talk_mode: open` |
-| Kiosk Satellite | **HTTP** | ❌ | Wie im Browser kein Mikrofon ohne HTTPS (die App bietet den Mikrofon-Weg der Companion-App nicht) | – |
-| Unterwegs | meist HTTPS über Nabu Casa | ✅ wenn WebRTC verbindet | wie bei HTTPS | wie bei HTTPS |
+| Geöffnet in | HTTPS | HTTP |
+| --- | :-: | :-: |
+| Browser (PC, Handy) | ✅ | ❌ |
+| Companion-App | ✅ | ✅ ¹ |
+| Fully Kiosk Browser | ✅ ² | ❌ |
+| Kiosk Satellite | ✅ ³ | ❌ |
+| Unterwegs | ✅ ⁴ | – |
+
+- **HTTPS** (Nabu Casa, Reverse Proxy, eigenes Zertifikat): Der Browser bzw. die Seite in der App stellt das Mikrofon über den WebRTC-Player von Home Assistant und fragt einmal nach der Berechtigung. Halten zum Sprechen (Standard) oder `talk_mode: open`.
+- **HTTP** (z. B. `http://homeassistant.local:8123`): Browser sperren das Mikrofon ohne HTTPS.
+- ¹ Neuere Companion-Apps senden das Mikrofon selbst. Auf den Hörer tippen zum Anrufen, nochmals tippen zum Auflegen.
+- ² In Fully *Web Content Settings → Enable Microphone Access* einschalten und Fully in Android das Mikrofon erlauben.
+- ³ *Enable microphone access* an (Standard) und der App in Android das Mikrofon erlauben. Die Wake-Word-Erkennung pausiert während des Gesprächs.
+- ⁴ Meist HTTPS über Nabu Casa; geht, wenn WebRTC verbindet.
 
 **Gegensprechen prüfen** am Ende der Kamera-Einstellungen zeigt, was auf dem gerade benutzten Gerät gilt: HTTPS oder HTTP mit der Companion-App, Mikrofon-Berechtigung sowie Zwei-Wege-Audio und WebRTC je Stream. Details: [Setup notes](docs/troubleshooting.md#setup-notes) (Englisch).
 

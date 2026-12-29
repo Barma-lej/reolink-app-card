@@ -58,6 +58,9 @@ export const BTN_DEFAULT = ['talk', 'reply', 'siren', 'light', 'rec', 'privacy',
 /* Bezeichnung der eingebauten Knöpfe (Schlüssel der Übersetzungen) */
 export const BTN_LABEL = { talk: 'talk', reply: 'quick_reply', siren: 'siren', light: 'spotlight', rec: 'manual_record', privacy: 'privacy', snap: 'snapshot', ptz: 'ptz', q: 'quality' };
 /* Symbol eigener Knöpfe je Domain, wenn die Entität keines hat */
+/* Symbol eines eigenen Knopfs mit tap_action ohne Entität, je nach Aktion */
+export const ACTION_ICON = { url: 'mdi:open-in-new', navigate: 'mdi:arrow-right-circle', 'perform-action': 'mdi:play-circle', 'call-service': 'mdi:play-circle', assist: 'mdi:microphone-message', 'more-info': 'mdi:information-outline', toggle: 'mdi:toggle-switch' };
+
 export const DOMAIN_ICON = {
   light: 'mdi:lightbulb', switch: 'mdi:toggle-switch-variant', input_boolean: 'mdi:toggle-switch-variant', fan: 'mdi:fan',
   lock: 'mdi:lock', cover: 'mdi:garage', button: 'mdi:gesture-tap-button', input_button: 'mdi:gesture-tap-button',

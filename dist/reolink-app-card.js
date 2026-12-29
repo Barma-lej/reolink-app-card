@@ -404,6 +404,7 @@
       back_live: "Zurück zum Livebild",
       confirm_action: "„{name}“ ausführen?",
       confirm_btn: "Ausführen",
+      custom_action: "Aktion",
       sd_full: "SD-Karte {name} fast voll ({v} %)",
       hub: "Hub",
       battery_history: "Verlauf des Ladestands",
@@ -511,6 +512,7 @@
       btn_icon: "Symbol (optional)",
       btn_service: "Dienst (optional, z. B. lock.open)",
       btn_confirm: "Mit Rückfrage",
+      btn_tap_action: "Aktion beim Antippen",
       grp_display: "Darstellung",
       grp_scene: "Szenenmodus & SD-Karte",
       grp_stream: "Streaming (Livebild)",
@@ -541,6 +543,10 @@
       media_folder: "Ordner mit Aufnahmen (optional, z. B. /media/kuna/vorne)",
       talk_app: "Hörer öffnet die Reolink-App (z. B. Akku-Kamera am Hub)",
       grid_focus: "Raster: gewählte Kamera gross",
+      grid_focus_position: "Raster: kleine Kameras",
+      gfp_bottom: "Unter der grossen",
+      gfp_right: "Rechts neben der grossen",
+      gfp_left: "Links neben der grossen",
       grid: "In der Rasteransicht zeigen",
       thumbnails: "Vorschaubilder in der Ereignisliste",
       detections: "Erkennungen (Hinweis, Sprung zur Kamera, Ereignisliste; leer = alle)",
@@ -728,6 +734,7 @@
       back_live: "Back to live view",
       confirm_action: "Run “{name}”?",
       confirm_btn: "Run",
+      custom_action: "Action",
       sd_full: "SD card {name} almost full ({v} %)",
       hub: "Hub",
       battery_history: "Battery level history",
@@ -835,6 +842,7 @@
       btn_icon: "Icon (optional)",
       btn_service: "Service (optional, e.g. lock.open)",
       btn_confirm: "Ask for confirmation",
+      btn_tap_action: "Action on tap",
       grp_display: "Display",
       grp_scene: "Scene mode & SD card",
       grp_stream: "Streaming (live view)",
@@ -865,6 +873,10 @@
       media_folder: "Folder with recordings (optional, e.g. /media/kuna/front)",
       talk_app: "Handset opens the Reolink app (e.g. battery camera on a hub)",
       grid_focus: "Grid: selected camera large",
+      grid_focus_position: "Grid: small cameras",
+      gfp_bottom: "Below the large one",
+      gfp_right: "Right of the large one",
+      gfp_left: "Left of the large one",
       grid: "Show in grid view",
       thumbnails: "Thumbnails in the event list",
       detections: "Detections (alert, jump to camera, event list; empty = all)",
@@ -1052,6 +1064,7 @@
       back_live: "Retour au direct",
       confirm_action: "Exécuter « {name} » ?",
       confirm_btn: "Exécuter",
+      custom_action: "Action",
       sd_full: "Carte SD {name} presque pleine ({v} %)",
       hub: "Hub",
       battery_history: "Historique de la batterie",
@@ -1159,6 +1172,7 @@
       btn_icon: "Icône (facultatif)",
       btn_service: "Service (facultatif, p. ex. lock.open)",
       btn_confirm: "Demander une confirmation",
+      btn_tap_action: "Action au toucher",
       grp_display: "Affichage",
       grp_scene: "Mode scène & carte SD",
       grp_stream: "Streaming (direct)",
@@ -1189,6 +1203,10 @@
       media_folder: "Dossier des enregistrements (optionnel, p. ex. /media/kuna/avant)",
       talk_app: "Le combiné ouvre l’app Reolink (p. ex. caméra sur batterie au hub)",
       grid_focus: "Grille : caméra choisie en grand",
+      grid_focus_position: "Grille : petites caméras",
+      gfp_bottom: "Sous la grande",
+      gfp_right: "À droite de la grande",
+      gfp_left: "À gauche de la grande",
       grid: "Afficher dans la grille",
       thumbnails: "Miniatures dans la liste des événements",
       detections: "Détections (alerte, passage à la caméra, liste des événements ; vide = toutes)",
@@ -1376,6 +1394,7 @@
       back_live: "Natrag na prikaz uživo",
       confirm_action: "Pokrenuti „{name}”?",
       confirm_btn: "Pokreni",
+      custom_action: "Radnja",
       sd_full: "SD kartica {name} gotovo puna ({v} %)",
       hub: "Hub",
       battery_history: "Povijest razine baterije",
@@ -1483,6 +1502,7 @@
       btn_icon: "Ikona (neobavezno)",
       btn_service: "Usluga (neobavezno, npr. lock.open)",
       btn_confirm: "Traži potvrdu",
+      btn_tap_action: "Radnja na dodir",
       grp_display: "Prikaz",
       grp_scene: "Način scene i SD kartica",
       grp_stream: "Streaming (uživo)",
@@ -1513,6 +1533,10 @@
       media_folder: "Mapa sa snimkama (neobavezno, npr. /media/kuna/front)",
       talk_app: "Slušalica otvara Reolink aplikaciju (npr. kamera na baterije spojena na hub)",
       grid_focus: "Mreža: odabrana kamera velika",
+      grid_focus_position: "Mreža: male kamere",
+      gfp_bottom: "Ispod velike",
+      gfp_right: "Desno od velike",
+      gfp_left: "Lijevo od velike",
       grid: "Prikaži u prikazu mreže",
       thumbnails: "Sličice u popisu događaja",
       detections: "Detekcije (obavijest, prelazak na kameru, popis događaja; prazno = sve)",
@@ -1700,6 +1724,7 @@
       back_live: "Wróć do podglądu na żywo",
       confirm_action: "Uruchomić „{name}”?",
       confirm_btn: "Uruchom",
+      custom_action: "Akcja",
       sd_full: "Karta SD {name} prawie pełna ({v} %)",
       hub: "Centrala",
       battery_history: "Historia poziomu baterii",
@@ -1807,6 +1832,7 @@
       btn_icon: "Ikona (opcjonalnie)",
       btn_service: "Usługa (opcjonalnie, np. lock.open)",
       btn_confirm: "Pytaj o potwierdzenie",
+      btn_tap_action: "Akcja po dotknięciu",
       grp_display: "Wyświetlanie",
       grp_scene: "Tryb sceny i karta SD",
       grp_stream: "Strumieniowanie (podgląd na żywo)",
@@ -1837,6 +1863,10 @@
       media_folder: "Folder z nagraniami (opcjonalnie, np. /media/kuna/front)",
       talk_app: "Słuchawka otwiera aplikację Reolink (np. kamera bateryjna z centralą)",
       grid_focus: "Siatka: wybrana kamera powiększona",
+      grid_focus_position: "Siatka: małe kamery",
+      gfp_bottom: "Pod dużą",
+      gfp_right: "Na prawo od dużej",
+      gfp_left: "Na lewo od dużej",
       grid: "Pokaż w widoku siatki",
       thumbnails: "Miniatury na liście zdarzeń",
       detections: "Detekcje (alert, przejście do kamery, lista zdarzeń; puste = wszystkie)",
@@ -2024,6 +2054,7 @@
       back_live: "Nazaj na prikaz v živo",
       confirm_action: "Ali naj se izvede »{name}«?",
       confirm_btn: "Izvedi",
+      custom_action: "Dejanje",
       sd_full: "Kartica SD {name} je skoraj polna ({v} %)",
       hub: "Hub",
       battery_history: "Zgodovina stanja baterije",
@@ -2131,6 +2162,7 @@
       btn_icon: "Ikona (neobvezno)",
       btn_service: "Storitev (neobvezno, npr. lock.open)",
       btn_confirm: "Zahtevaj potrditev",
+      btn_tap_action: "Dejanje ob dotiku",
       grp_display: "Prikaz",
       grp_scene: "Način scene in kartica SD",
       grp_stream: "Pretakanje (prikaz v živo)",
@@ -2161,6 +2193,10 @@
       media_folder: "Mapa s posnetki (neobvezno, npr. /media/kuna/front)",
       talk_app: "Slušalka odpre aplikacijo Reolink (npr. za baterijsko kamero na Hubu)",
       grid_focus: "Mreža: izbrana kamera je velika",
+      grid_focus_position: "Mreža: male kamere",
+      gfp_bottom: "Pod veliko",
+      gfp_right: "Desno od velike",
+      gfp_left: "Levo od velike",
       grid: "Prikaži v mrežnem pogledu",
       thumbnails: "Sličice na seznamu dogodkov",
       detections: "Zaznave (opozorilo, preklop na kamero, seznam dogodkov; prazno = vse)",
@@ -2241,6 +2277,7 @@
   var ORDER_DEFAULT = ["tabs", "mode", "camera", "switch", "controls"];
   var BTN_DEFAULT = ["talk", "reply", "siren", "light", "rec", "privacy", "snap", "ptz", "q"];
   var BTN_LABEL = { talk: "talk", reply: "quick_reply", siren: "siren", light: "spotlight", rec: "manual_record", privacy: "privacy", snap: "snapshot", ptz: "ptz", q: "quality" };
+  var ACTION_ICON = { url: "mdi:open-in-new", navigate: "mdi:arrow-right-circle", "perform-action": "mdi:play-circle", "call-service": "mdi:play-circle", assist: "mdi:microphone-message", "more-info": "mdi:information-outline", toggle: "mdi:toggle-switch" };
   var DOMAIN_ICON = {
     light: "mdi:lightbulb",
     switch: "mdi:toggle-switch-variant",
@@ -4021,6 +4058,11 @@
       pic.appendChild(el);
       this._pics[i] = el;
     },
+    /* Kleine Kameras neben der grossen nur, wenn das Raster breit genug ist (sonst darunter) */
+    _gridSide() {
+      const grid = this.$("grid");
+      if (grid) grid.classList.toggle("side", !!grid.dataset.side && grid.clientWidth >= 400);
+    },
     _renderGrid(liveEls) {
       const grid = this.$("grid");
       grid.innerHTML = "";
@@ -4029,6 +4071,15 @@
       const shown = this._cams.filter((_, i) => this._inGrid(i)).length;
       grid.style.setProperty("--cols", gc >= 1 && gc <= 4 ? gc : shown > 4 ? 3 : shown > 1 ? 2 : 1);
       grid.classList.toggle("focus", this._config.grid_focus === true);
+      const pos = this._config.grid_focus === true && ["left", "right"].includes(this._config.grid_focus_position) && shown > 1 ? this._config.grid_focus_position : "";
+      if (pos) {
+        const k = shown - 1, sc = Math.ceil(k / 4), rows = Math.ceil(k / sc);
+        grid.style.setProperty("--rows", rows);
+        grid.style.setProperty("--gtc", pos === "right" ? `${rows}fr repeat(${sc}, 1fr)` : `repeat(${sc}, 1fr) ${rows}fr`);
+        grid.style.setProperty("--selc", pos === "right" ? "1 / 2" : "-2 / -1");
+      }
+      grid.dataset.side = pos;
+      this._gridSide();
       this._cams.forEach((c, i) => {
         if (!this._inGrid(i)) return;
         const cell = document.createElement("div");
@@ -5884,6 +5935,8 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .cell { position: relative; aspect-ratio: 16/9; background: #111; overflow: hidden; cursor: pointer; }
 .cell::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; transition: box-shadow .2s; }
 .grid.focus .cell.sel { grid-column: 1 / -1; order: -1; aspect-ratio: var(--ar, 16/9); }
+.stage.gridmode .grid.focus.side { grid-template-columns: var(--gtc); }
+.grid.focus.side .cell.sel { grid-column: var(--selc); grid-row: 1 / span var(--rows); aspect-ratio: auto; }
 .cell.sel::after { box-shadow: inset 0 0 0 3px var(--primary-color, #1e8bff); }
 .cell.alert::after { box-shadow: inset 0 0 0 3px #ff5b5b; }
 .cell.sel.alert::after { box-shadow: inset 0 0 0 3px #ff5b5b, inset 0 0 0 6px var(--primary-color, #1e8bff); }
@@ -6144,7 +6197,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
 `;
 
   // src/version.js
-  var RAC_VERSION = "0.4.7";
+  var RAC_VERSION = "0.4.8";
 
   // src/card/render.js
   var SIREN_HOLD = 5 * 60 * 1e3;
@@ -6341,12 +6394,15 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
       this.addEventListener("keydown", (e) => this._playbackKey(e));
       this._setupZoom();
       ["tabs", "days", "filters"].forEach((id) => scrollable($(id)));
-      if (window.ResizeObserver) new ResizeObserver(() => this._applyLayout()).observe(root.querySelector("ha-card"));
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => this._applyLayout()).observe(root.querySelector("ha-card"));
+        new ResizeObserver(() => this._gridSide()).observe($("grid"));
+      }
       if (this.isConnected) this._observe();
     },
     /* Knöpfe der Steuerleiste: eingebaute (sofern die Kamera sie kann) und eigene, in der eingestellten Reihenfolge.
        Option buttons (Karte oder pro Kamera): Liste aus eingebauten Namen (talk, siren, light, rec, snap, ptz, q)
-       und eigenen Knöpfen { entity, name, icon, service, confirm }; nicht genannte eingebaute Knöpfe sind ausgeblendet */
+       und eigenen Knöpfen { entity, name, icon, service, tap_action, confirm }; nicht genannte eingebaute Knöpfe sind ausgeblendet */
     _btnList(cam = this._cam) {
       const own = Array.isArray(cam.buttons) ? cam.buttons : Array.isArray(this._config.buttons) ? this._config.buttons : null;
       return { list: own || BTN_DEFAULT, custom: !!own };
@@ -6512,8 +6568,32 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         }
       });
     },
+    /* Eigener Knopf mit einer Aktion von Home Assistant (tap_action: url, navigate, perform-action, more-info, toggle …).
+       Home Assistant führt sie selbst aus, wie bei seinen eigenen Karten; entity ist dann freiwillig */
+    _actionBtn(b) {
+      const id = b.entity, st = this._st(id), act = b.tap_action.action;
+      const domain = id ? id.split(".")[0] : "";
+      const stateless = !st || ["button", "input_button", "scene", "script", "automation"].includes(domain);
+      const label = b.name || st && st.attributes.friendly_name || id || this._t("custom_action");
+      const icon = b.icon || st && st.attributes.icon || st && DOMAIN_ICON[domain] || ACTION_ICON[act] || "mdi:gesture-tap";
+      const fire = () => this.dispatchEvent(new CustomEvent("hass-action", {
+        bubbles: true,
+        composed: true,
+        detail: { config: { ...id ? { entity: id } : {}, tap_action: b.tap_action }, action: "tap" }
+      }));
+      return {
+        icon,
+        label,
+        on: stateless ? void 0 : st.state === "on",
+        run: async () => {
+          if (b.confirm && !await this._ask(this._t("confirm_action", { name: label }), this._t("confirm_btn"))) return;
+          fire();
+        }
+      };
+    },
     /* Eigener Knopf für eine beliebige Entität (Licht, Schalter, Türöffner, Taster, Skript …) */
     _customBtn(b) {
+      if (b && b.tap_action && typeof b.tap_action === "object" && b.tap_action.action && b.tap_action.action !== "none") return this._actionBtn(b);
       const id = b && b.entity, st = this._st(id);
       if (!st) return null;
       const domain = id.split(".")[0];
@@ -7216,7 +7296,9 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
             { name: "show_mode", selector: { boolean: {} } },
             { name: "grid_focus", selector: { boolean: {} } },
             { name: "thumbnails", selector: { boolean: {} } }
-          ] }
+          ] },
+          // Lage der kleinen Kameras bei grid_focus: darunter (Standard), rechts oder links daneben
+          ...this._config.grid_focus === true ? [{ name: "grid_focus_position", selector: { select: { mode: "dropdown", options: ["bottom", "right", "left"].map((v) => ({ value: v, label: L[`gfp_${v}`] })) } } }] : []
         ]),
         group("grp_scene", "mdi:shield-home-outline", [
           { name: "mode_entity", selector: { entity: { domain: ["input_select", "select"] } } },
@@ -7290,7 +7372,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
           ] }
         ] }
       ];
-      const defaults = { mode_entity: "", audio: "manual", doorbell_timeout: 30, doorbell_sound: true, default_quality: "fluent", live_timeout: 300, live_timeout_mode: "fixed", auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: "single", talk_mode: "ptt", grid_columns: "auto", grid_focus: false, thumbnails: true, playback_badge: true, detections: [], ptz_speed: void 0, playback_order: "newest_first", playback_start: "detection", split_recordings: true, doorbell_fit: "contain", controls_style: "dark", controls_color: void 0, controls_icon_color: void 0, layout: "auto", panel: "events", playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: "reolink_hub", language: "auto" };
+      const defaults = { mode_entity: "", audio: "manual", doorbell_timeout: 30, doorbell_sound: true, default_quality: "fluent", live_timeout: 300, live_timeout_mode: "fixed", auto_live: true, auto_switch: true, alert_other_only: false, autoplay_next: true, show_scene: true, show_sd: true, show_camera_tabs: true, show_live_playback: true, show_controls: true, show_settings: true, show_mode: true, start_view: "single", talk_mode: "ptt", grid_columns: "auto", grid_focus: false, grid_focus_position: "bottom", thumbnails: true, playback_badge: true, detections: [], ptz_speed: void 0, playback_order: "newest_first", playback_start: "detection", split_recordings: true, doorbell_fit: "contain", controls_style: "dark", controls_color: void 0, controls_icon_color: void 0, layout: "auto", panel: "events", playback: true, battery_warning: 20, temperature_warning: 45, hub_prefix: "reolink_hub", language: "auto" };
       const lensField = { name: "lens", selector: { select: { mode: "dropdown", options: [{ value: "0", label: L.lens_0 }, { value: "1", label: L.lens_1 }] } } };
       const effLens = (c) => c.lens != null && c.lens !== "" ? +c.lens || 0 : lensOf(c.entity);
       const withLens = (c) => ({ ...c, lens: String(effLens(c)) });
@@ -7549,7 +7631,7 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
         onChange(next);
         this._render();
       };
-      const name = (b) => typeof b === "string" ? T[BTN_LABEL[b]] || b : b.name || b.entity && this._hass.states[b.entity] && this._hass.states[b.entity].attributes.friendly_name || b.entity || L.custom_button;
+      const name = (b) => typeof b === "string" ? T[BTN_LABEL[b]] || b : b.name || b.entity && this._hass.states[b.entity] && this._hass.states[b.entity].attributes.friendly_name || b.entity || b.tap_action && (b.tap_action.url_path || b.tap_action.navigation_path || b.tap_action.perform_action) || L.custom_button;
       vis.forEach((b, i) => {
         const row = document.createElement("div");
         row.className = "brow";
@@ -7578,7 +7660,9 @@ ha-card.lay-bottom .list { display: grid; grid-template-columns: 1fr 1fr; column
           form.schema = [
             { name: "entity", selector: { entity: { domain: ["light", "switch", "input_boolean", "lock", "cover", "fan", "button", "input_button", "script", "scene", "automation", "siren"] } } },
             { type: "grid", name: "", schema: [{ name: "name", selector: { text: {} } }, { name: "icon", selector: { icon: {} } }] },
-            { type: "grid", name: "", schema: [{ name: "service", selector: { text: {} } }, { name: "confirm", selector: { boolean: {} } }] }
+            { type: "grid", name: "", schema: [{ name: "service", selector: { text: {} } }, { name: "confirm", selector: { boolean: {} } }] },
+            // Aktion von Home Assistant (URL, Ansicht, Aktion ausführen …); mit ihr ist die Entität freiwillig
+            { name: "tap_action", selector: { ui_action: {} } }
           ];
           form.data = b;
           form.computeLabel = (sch) => L[`btn_${sch.name}`] || sch.name;
