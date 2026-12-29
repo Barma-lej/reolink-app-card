@@ -25,6 +25,31 @@ Ursprünglich von der Reolink-App inspiriert, gemacht für jede Kamera-Entität 
 > [!NOTE]
 > Die Karte ist noch in Arbeit. Wenn etwas nicht funktioniert, bitte [ein Issue eröffnen](https://github.com/niondevelop/reolink-app-card/issues/new/choose). 🐛
 
+## Gegensprechen
+
+1. **Labs-Funktion einschalten** (einmal, gilt für alle Geräte): ab Home Assistant 2026.11 unter *Einstellungen → System → Labs → Zwei-Wege-Audio* (Admin-Konto). Ohne sie meldet Home Assistant bei keiner Kamera Zwei-Wege-Audio, und der Hörer bleibt ausgegraut.
+2. **Der Kamera-Stream** muss Zwei-Wege-Audio melden und über **WebRTC** laufen.
+3. **Home Assistant so öffnen**, wie es die Tabelle zeigt.
+
+Nicht nötig mit `talk_app: true` (der Hörer öffnet die Reolink-App) oder `talk_url` (eigener Link).
+
+| Geöffnet in | HTTPS | HTTP |
+| --- | :-: | :-: |
+| Browser (PC, Handy) | ✅ | ❌ |
+| Companion-App | ✅ | ✅ ¹ |
+| Fully Kiosk Browser | ✅ ² | ❌ |
+| Kiosk Satellite | ✅ ³ | ❌ |
+| Unterwegs | ✅ ⁴ | – |
+
+- **HTTPS** (Nabu Casa, Reverse Proxy, eigenes Zertifikat): Der Browser bzw. die Seite in der App stellt das Mikrofon über den WebRTC-Player von Home Assistant und fragt einmal nach der Berechtigung. Halten zum Sprechen (Standard) oder `talk_mode: open`.
+- **HTTP** (z. B. `http://homeassistant.local:8123`): Browser sperren das Mikrofon ohne HTTPS.
+- ¹ Neuere Companion-Apps senden das Mikrofon selbst. Auf den Hörer tippen zum Anrufen, nochmals tippen zum Auflegen.
+- ² In Fully *Web Content Settings → Enable Microphone Access* einschalten und Fully in Android das Mikrofon erlauben.
+- ³ *Enable microphone access* an (Standard) und der App in Android das Mikrofon erlauben. Die Wake-Word-Erkennung pausiert während des Gesprächs.
+- ⁴ Meist HTTPS über Nabu Casa; geht, wenn WebRTC verbindet.
+
+**Gegensprechen prüfen** am Ende der Kamera-Einstellungen zeigt, was auf dem gerade benutzten Gerät gilt: HTTPS oder HTTP mit der Companion-App, Mikrofon-Berechtigung sowie Zwei-Wege-Audio und WebRTC je Stream. Details: [Setup notes](docs/troubleshooting.md#setup-notes) (Englisch).
+
 ## Eine Karte. Kameras verschiedener Hersteller.
 
 **Reolink** · **Tapo** · **UniFi Protect** · **Hikvision** · **ONVIF** · **jede Kamera in Home Assistant**
@@ -107,31 +132,6 @@ cameras:
 ```
 
 Unter *Zum Dashboard hinzufügen* bei einer Reolink-Kamera wird die Karte auch fertig eingerichtet vorgeschlagen.
-
-## Gegensprechen
-
-1. **Labs-Funktion einschalten** (einmal, gilt für alle Geräte): ab Home Assistant 2026.11 unter *Einstellungen → System → Labs → Zwei-Wege-Audio* (Admin-Konto). Ohne sie meldet Home Assistant bei keiner Kamera Zwei-Wege-Audio, und der Hörer bleibt ausgegraut.
-2. **Der Kamera-Stream** muss Zwei-Wege-Audio melden und über **WebRTC** laufen.
-3. **Home Assistant so öffnen**, wie es die Tabelle zeigt.
-
-Nicht nötig mit `talk_app: true` (der Hörer öffnet die Reolink-App) oder `talk_url` (eigener Link).
-
-| Geöffnet in | HTTPS | HTTP |
-| --- | :-: | :-: |
-| Browser (PC, Handy) | ✅ | ❌ |
-| Companion-App | ✅ | ✅ ¹ |
-| Fully Kiosk Browser | ✅ ² | ❌ |
-| Kiosk Satellite | ✅ ³ | ❌ |
-| Unterwegs | ✅ ⁴ | – |
-
-- **HTTPS** (Nabu Casa, Reverse Proxy, eigenes Zertifikat): Der Browser bzw. die Seite in der App stellt das Mikrofon über den WebRTC-Player von Home Assistant und fragt einmal nach der Berechtigung. Halten zum Sprechen (Standard) oder `talk_mode: open`.
-- **HTTP** (z. B. `http://homeassistant.local:8123`): Browser sperren das Mikrofon ohne HTTPS.
-- ¹ Neuere Companion-Apps senden das Mikrofon selbst. Auf den Hörer tippen zum Anrufen, nochmals tippen zum Auflegen.
-- ² In Fully *Web Content Settings → Enable Microphone Access* einschalten und Fully in Android das Mikrofon erlauben.
-- ³ *Enable microphone access* an (Standard) und der App in Android das Mikrofon erlauben. Die Wake-Word-Erkennung pausiert während des Gesprächs.
-- ⁴ Meist HTTPS über Nabu Casa; geht, wenn WebRTC verbindet.
-
-**Gegensprechen prüfen** am Ende der Kamera-Einstellungen zeigt, was auf dem gerade benutzten Gerät gilt: HTTPS oder HTTP mit der Companion-App, Mikrofon-Berechtigung sowie Zwei-Wege-Audio und WebRTC je Stream. Details: [Setup notes](docs/troubleshooting.md#setup-notes) (Englisch).
 
 ## Dokumentation
 
