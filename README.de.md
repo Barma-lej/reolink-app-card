@@ -100,7 +100,11 @@ Unter *Zum Dashboard hinzufügen* bei einer Reolink-Kamera wird die Karte auch f
 
 ## Gegensprechen
 
-Braucht Home Assistant 2026.11 oder neuer mit eingeschaltetem **Zwei-Wege-Audio** unter *Einstellungen → System → Labs* und einen Kamera-Stream, der Zwei-Wege-Audio über **WebRTC** meldet.
+1. **Labs-Funktion einschalten** (einmal, gilt für alle Geräte): ab Home Assistant 2026.11 unter *Einstellungen → System → Labs → Zwei-Wege-Audio* (Admin-Konto). Ohne sie meldet Home Assistant bei keiner Kamera Zwei-Wege-Audio, und der Hörer bleibt ausgegraut.
+2. **Der Kamera-Stream** muss Zwei-Wege-Audio melden und über **WebRTC** laufen.
+3. **Home Assistant so öffnen**, wie es die Tabelle zeigt.
+
+Nicht nötig mit `talk_app: true` (der Hörer öffnet die Reolink-App) oder `talk_url` (eigener Link).
 
 | Geöffnet in | Adresse | Geht es? | Wer stellt das Mikrofon | Bedienung |
 | --- | --- | :-: | --- | --- |

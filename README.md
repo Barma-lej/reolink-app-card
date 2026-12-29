@@ -100,7 +100,11 @@ Under *Add to dashboard* on a Reolink camera, the card is also offered ready con
 
 ## Two-way audio
 
-Needs Home Assistant 2026.11 or later with **two-way audio** turned on under *Settings → System → Labs*, and a camera stream that reports two-way audio over **WebRTC**.
+1. **Turn on the Labs feature** (once, for all devices): in Home Assistant 2026.11 or later under *Settings → System → Labs → Two-way audio* (admin account). Without it Home Assistant reports two-way audio for no camera, and the handset stays greyed out.
+2. **The camera stream** must report two-way audio and play over **WebRTC**.
+3. **Open Home Assistant** the way the table shows.
+
+Not needed with `talk_app: true` (the handset opens the Reolink app) or `talk_url` (your own link).
 
 | Opened in | Address | Works? | Who provides the microphone | How to talk |
 | --- | --- | :-: | --- | --- |
