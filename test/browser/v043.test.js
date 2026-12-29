@@ -214,6 +214,17 @@ test('Sprache Polnisch: Karte und Sprache von Home Assistant', async () => {
   await d.close();
 });
 
+/* ---------- Russisch ---------- */
+test('Sprache Russisch: Karte und Sprache von Home Assistant', async () => {
+  const c = await openCard(browser, server, { config: { cameras: [{ name: 'Garten', prefix: 'garten' }], auto_live: false, show_hub: false, language: 'ru' }, hass: { states: CAM_STATES } });
+  const s = await c.run(() => { const r = window.__card.shadowRoot; return { live: r.getElementById('m-live').textContent.trim(), play: r.getElementById('m-play').textContent.trim() }; });
+  assert.deepEqual(s, { live: 'Эфир', play: 'Записи' });
+  await c.close();
+  const d = await openCard(browser, server, { config: { cameras: [{ name: 'Garten', prefix: 'garten' }] }, hass: { states: CAM_STATES, language: 'ru' } });
+  assert.equal(await d.run(() => window.__card._lang), 'ru');
+  await d.close();
+});
+
 /* ---------- LIVE nur, wenn das Video wirklich läuft ---------- */
 // Video im (nachgebildeten) Player: läuft weiter, solange window.__run[i] gesetzt ist
 const fakeVideos = (c) => c.run(() => {

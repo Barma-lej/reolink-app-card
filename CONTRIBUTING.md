@@ -17,7 +17,7 @@ Thanks for helping! Issues and pull requests are welcome.
 | `src/card/render.js` | HTML of the card |
 | `src/editor.js` | Visual editor |
 | `src/channel.js` | Per-browser switch to a test file in `/local/reolink-test/` |
-| `src/translations/*.json` | Texts in English, German, French, Croatian, Polish and Slovenian (`card` and `editor`); `src/i18n.js` loads them |
+| `src/translations/*.json` | Texts in English, German, French, Croatian, Polish, Russian and Slovenian (`card` and `editor`); `src/i18n.js` loads them |
 | `src/entities.js`, `constants.js`, `suggestions.js`, `styles.js`, `util.js` | Shared helpers |
 | `dist/reolink-app-card.js` | **Generated** – the file HACS installs. Don't edit it by hand |
 | `test/unit/` | Unit tests (Node test runner) |
