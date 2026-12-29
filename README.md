@@ -98,6 +98,28 @@ cameras:
 
 Under *Add to dashboard* on a Reolink camera, the card is also offered ready configured.
 
+## Two-way audio
+
+1. **Turn on the Labs feature** (once, for all devices): in Home Assistant 2026.11 or later under *Settings → System → Labs → Two-way audio* (admin account). Without it Home Assistant reports two-way audio for no camera, and the handset stays greyed out.
+2. **The camera stream** must report two-way audio and play over **WebRTC**.
+3. **Open Home Assistant** the way the table shows.
+
+Not needed with `talk_app: true` (the handset opens the Reolink app) or `talk_url` (your own link).
+
+| Opened in | Address | Works? | Who provides the microphone | How to talk |
+| --- | --- | :-: | --- | --- |
+| Browser (PC, phone) | **HTTPS** (Nabu Casa, reverse proxy, own certificate) | ✅ | The browser, through Home Assistant's WebRTC player (asks once for permission) | Hold to talk (default) or `talk_mode: open` |
+| Browser | **HTTP** (e.g. `http://homeassistant.local:8123`) | ❌ | Browsers block the microphone without HTTPS | – |
+| Companion app | **HTTPS** (e.g. external URL via Nabu Casa) | ✅ | The page in the app, like in a browser (the app needs microphone permission) | Hold to talk or `talk_mode: open` |
+| Companion app | **HTTP** (local internal URL) | ✅ recent apps | The app itself sends the microphone | Tap to call, tap again to hang up |
+| Fully Kiosk Browser (wall tablet) | **HTTPS** | ✅ | The browser in Fully – turn on *Web Content Settings → Enable Microphone Access* and allow the microphone for Fully in Android | Hold to talk or `talk_mode: open` |
+| Fully Kiosk Browser | **HTTP** | ❌ | Like any browser, no microphone without HTTPS | – |
+| Kiosk Satellite (wall tablet) | **HTTPS** | ✅ | The page in the app – *Enable microphone access* on (default) and the microphone allowed for the app in Android; wake word detection pauses while you talk | Hold to talk or `talk_mode: open` |
+| Kiosk Satellite | **HTTP** | ❌ | Like a browser, no microphone without HTTPS (the app does not offer the Companion app microphone) | – |
+| Away from home | usually HTTPS via Nabu Casa | ✅ if WebRTC connects | as with HTTPS | as with HTTPS |
+
+**Check two-way audio** at the end of the camera settings shows what applies on the device you are using: HTTPS or HTTP with the Companion app, microphone permission, and two-way audio and WebRTC for each stream. Details: [Setup notes](docs/troubleshooting.md#setup-notes).
+
 ## Documentation
 
 | | |

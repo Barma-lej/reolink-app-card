@@ -267,6 +267,7 @@ ha-hls-player.hls { position: absolute; inset: 0; width: 100%; height: 100%; bac
 .tlreset[hidden] { display: none; }
 .tlreset ha-icon { --mdc-icon-size: 14px; }
 .tlbar i { position: absolute; top: 3px; bottom: 3px; min-width: 3px; border-radius: 2px; cursor: pointer; }
+.tlbar i.cont { top: 8px; bottom: 8px; background: var(--secondary-text-color); opacity: .35; }
 .tlbar i.cur { top: 0; bottom: 0; box-shadow: 0 0 0 2px var(--primary-text-color); }
 .tlbar .ph { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--primary-text-color); pointer-events: none; }
 .tlh { position: relative; height: 14px; margin-top: 2px; font-size: 10px; color: var(--secondary-text-color); }

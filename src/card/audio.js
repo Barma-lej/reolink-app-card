@@ -180,8 +180,13 @@ export default {
     if (this._talkApp()) add(null, t('chk_app'));
     if (this._snapOnly()) add(false, t('talk_na_nostream'));
     else {
-      const https = window.isSecureContext || app;
-      add(https, https ? t('chk_https_ok') : t('talk_na_https'));
+      // Verbindung: HTTPS (Browser bzw. Ansicht der App stellt das Mikrofon), HTTP in der Companion-App (die App sendet es
+      // selbst, sofern sie es kann) oder HTTP im Browser (geht nicht)
+      const inApp = !!(this._hass && this._hass.auth && this._hass.auth.external);
+      if (window.isSecureContext) add(true, t('chk_https_ok'));
+      else if (app) add(true, t('chk_http_app'));
+      else add(false, t(inApp ? 'chk_http_oldapp' : 'chk_http_browser'));
+      add(null, t(app ? 'chk_how_app' : this._ptt ? 'chk_how_ptt' : 'chk_how_open'));
       let perm = 'unknown';
       if (!app) { try { perm = (await navigator.permissions.query({ name: 'microphone' })).state || 'unknown'; } catch (_) { /* nicht unterstützt */ } }
       if (!['granted', 'prompt', 'denied'].includes(perm)) perm = 'unknown';

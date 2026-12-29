@@ -98,6 +98,28 @@ cameras:
 
 Unter *Zum Dashboard hinzufügen* bei einer Reolink-Kamera wird die Karte auch fertig eingerichtet vorgeschlagen.
 
+## Gegensprechen
+
+1. **Labs-Funktion einschalten** (einmal, gilt für alle Geräte): ab Home Assistant 2026.11 unter *Einstellungen → System → Labs → Zwei-Wege-Audio* (Admin-Konto). Ohne sie meldet Home Assistant bei keiner Kamera Zwei-Wege-Audio, und der Hörer bleibt ausgegraut.
+2. **Der Kamera-Stream** muss Zwei-Wege-Audio melden und über **WebRTC** laufen.
+3. **Home Assistant so öffnen**, wie es die Tabelle zeigt.
+
+Nicht nötig mit `talk_app: true` (der Hörer öffnet die Reolink-App) oder `talk_url` (eigener Link).
+
+| Geöffnet in | Adresse | Geht es? | Wer stellt das Mikrofon | Bedienung |
+| --- | --- | :-: | --- | --- |
+| Browser (PC, Handy) | **HTTPS** (Nabu Casa, Reverse Proxy, eigenes Zertifikat) | ✅ | Der Browser, über den WebRTC-Player von Home Assistant (fragt einmal nach der Berechtigung) | Halten zum Sprechen (Standard) oder `talk_mode: open` |
+| Browser | **HTTP** (z. B. `http://homeassistant.local:8123`) | ❌ | Browser sperren das Mikrofon ohne HTTPS | – |
+| Companion-App | **HTTPS** (z. B. externe URL über Nabu Casa) | ✅ | Die Seite in der App, wie im Browser (die App braucht die Mikrofon-Berechtigung) | Halten zum Sprechen oder `talk_mode: open` |
+| Companion-App | **HTTP** (lokale interne URL) | ✅ neuere Apps | Die App sendet das Mikrofon selbst | Tippen zum Anrufen, nochmals tippen zum Auflegen |
+| Fully Kiosk Browser (Wandtablet) | **HTTPS** | ✅ | Der Browser in Fully – unter *Web Content Settings → Enable Microphone Access* einschalten und Fully in Android das Mikrofon erlauben | Halten zum Sprechen oder `talk_mode: open` |
+| Fully Kiosk Browser | **HTTP** | ❌ | Wie jeder Browser kein Mikrofon ohne HTTPS | – |
+| Kiosk Satellite (Wandtablet) | **HTTPS** | ✅ | Die Seite in der App – *Enable microphone access* an (Standard) und der App in Android das Mikrofon erlauben; die Wake-Word-Erkennung pausiert während des Gesprächs | Halten zum Sprechen oder `talk_mode: open` |
+| Kiosk Satellite | **HTTP** | ❌ | Wie im Browser kein Mikrofon ohne HTTPS (die App bietet den Mikrofon-Weg der Companion-App nicht) | – |
+| Unterwegs | meist HTTPS über Nabu Casa | ✅ wenn WebRTC verbindet | wie bei HTTPS | wie bei HTTPS |
+
+**Gegensprechen prüfen** am Ende der Kamera-Einstellungen zeigt, was auf dem gerade benutzten Gerät gilt: HTTPS oder HTTP mit der Companion-App, Mikrofon-Berechtigung sowie Zwei-Wege-Audio und WebRTC je Stream. Details: [Setup notes](docs/troubleshooting.md#setup-notes) (Englisch).
+
 ## Dokumentation
 
 Die ausführliche Dokumentation ist auf Englisch.
