@@ -430,7 +430,13 @@
       talk_check: "Gegensprechen prüfen",
       check_btn: "Prüfen",
       close: "Schliessen",
-      chk_https_ok: "Über HTTPS geöffnet",
+      chk_https_ok: "HTTPS: Der Browser (bzw. die Seite in der App) stellt das Mikrofon",
+      chk_http_app: "HTTP in der Companion-App: Die App sendet das Mikrofon selbst",
+      chk_http_oldapp: "HTTP in der Companion-App: Diese App-Version kann das Mikrofon nicht senden – App aktualisieren oder Home Assistant über https:// öffnen",
+      chk_http_browser: "HTTP im Browser: Browser sperren das Mikrofon – Home Assistant über https:// öffnen oder die Companion-App verwenden",
+      chk_how_app: "Auf den Hörer tippen zum Anrufen, nochmals tippen zum Auflegen",
+      chk_how_ptt: "Knopf halten zum Sprechen, loslassen zum Zuhören",
+      chk_how_open: "Mikrofon bleibt während des Gesprächs an (talk_mode: open)",
       chk_mic_granted: "Mikrofon erlaubt",
       chk_mic_prompt: "Mikrofon: Der Browser fragt beim ersten Gespräch",
       chk_mic_denied: "Mikrofon blockiert – in den Einstellungen von Browser oder App erlauben",
@@ -748,7 +754,13 @@
       talk_check: "Check two-way audio",
       check_btn: "Check",
       close: "Close",
-      chk_https_ok: "Opened via HTTPS",
+      chk_https_ok: "HTTPS: the browser (or the app’s page) provides the microphone",
+      chk_http_app: "HTTP in the Companion app: the app sends the microphone itself",
+      chk_http_oldapp: "HTTP in the Companion app: this app version can’t send the microphone – update the app or open Home Assistant via https://",
+      chk_http_browser: "HTTP in a browser: browsers block the microphone – open Home Assistant via https:// or use the Companion app",
+      chk_how_app: "Tap the handset to call, tap again to hang up",
+      chk_how_ptt: "Hold the button to talk, release to listen",
+      chk_how_open: "Microphone stays on during the call (talk_mode: open)",
       chk_mic_granted: "Microphone allowed",
       chk_mic_prompt: "Microphone: the browser will ask on the first call",
       chk_mic_denied: "Microphone blocked – allow it in the browser or app settings",
@@ -1066,7 +1078,13 @@
       talk_check: "Vérifier l’interphone",
       check_btn: "Vérifier",
       close: "Fermer",
-      chk_https_ok: "Ouvert en HTTPS",
+      chk_https_ok: "HTTPS : le navigateur (ou la page dans l’app) fournit le micro",
+      chk_http_app: "HTTP dans l’app Companion : l’app envoie elle-même le micro",
+      chk_http_oldapp: "HTTP dans l’app Companion : cette version de l’app ne peut pas envoyer le micro – mettez l’app à jour ou ouvrez Home Assistant via https://",
+      chk_http_browser: "HTTP dans un navigateur : les navigateurs bloquent le micro – ouvrez Home Assistant via https:// ou utilisez l’app Companion",
+      chk_how_app: "Touchez le combiné pour appeler, à nouveau pour raccrocher",
+      chk_how_ptt: "Maintenez le bouton pour parler, relâchez pour écouter",
+      chk_how_open: "Le micro reste actif pendant l’appel (talk_mode: open)",
       chk_mic_granted: "Micro autorisé",
       chk_mic_prompt: "Micro : le navigateur demandera au premier appel",
       chk_mic_denied: "Micro bloqué – autorisez-le dans les réglages du navigateur ou de l’app",
@@ -1384,7 +1402,13 @@
       talk_check: "Provjeri dvosmjerni zvuk",
       check_btn: "Provjeri",
       close: "Zatvori",
-      chk_https_ok: "Otvoreno preko HTTPS-a",
+      chk_https_ok: "HTTPS: preglednik (ili stranica u aplikaciji) daje mikrofon",
+      chk_http_app: "HTTP u Companion aplikaciji: aplikacija sama šalje mikrofon",
+      chk_http_oldapp: "HTTP u Companion aplikaciji: ova verzija aplikacije ne može slati mikrofon – ažuriraj aplikaciju ili otvori Home Assistant preko https://",
+      chk_http_browser: "HTTP u pregledniku: preglednici blokiraju mikrofon – otvori Home Assistant preko https:// ili koristi Companion aplikaciju",
+      chk_how_app: "Dodirni slušalicu za poziv, ponovno za prekid",
+      chk_how_ptt: "Drži gumb za govor, pusti za slušanje",
+      chk_how_open: "Mikrofon ostaje uključen tijekom razgovora (talk_mode: open)",
       chk_mic_granted: "Mikrofon dopušten",
       chk_mic_prompt: "Mikrofon: preglednik će pitati pri prvom razgovoru",
       chk_mic_denied: "Mikrofon blokiran – dopustite ga u postavkama preglednika ili aplikacije",
@@ -1702,7 +1726,13 @@
       talk_check: "Sprawdź dwukierunkowe audio",
       check_btn: "Sprawdź",
       close: "Zamknij",
-      chk_https_ok: "Otwarte przez HTTPS",
+      chk_https_ok: "HTTPS: mikrofon zapewnia przeglądarka (lub strona w aplikacji)",
+      chk_http_app: "HTTP w aplikacji Companion: aplikacja sama przesyła mikrofon",
+      chk_http_oldapp: "HTTP w aplikacji Companion: ta wersja aplikacji nie może przesyłać mikrofonu – zaktualizuj aplikację lub otwórz Home Assistant przez https://",
+      chk_http_browser: "HTTP w przeglądarce: przeglądarki blokują mikrofon – otwórz Home Assistant przez https:// lub użyj aplikacji Companion",
+      chk_how_app: "Dotknij słuchawki, aby zadzwonić, ponownie, aby się rozłączyć",
+      chk_how_ptt: "Przytrzymaj przycisk, aby mówić, puść, aby słuchać",
+      chk_how_open: "Mikrofon pozostaje włączony podczas rozmowy (talk_mode: open)",
       chk_mic_granted: "Mikrofon dozwolony",
       chk_mic_prompt: "Mikrofon: przeglądarka zapyta przy pierwszej rozmowie",
       chk_mic_denied: "Mikrofon zablokowany – zezwól na niego w ustawieniach przeglądarki lub aplikacji",
@@ -2020,7 +2050,13 @@
       talk_check: "Preveri dvosmerni zvok",
       check_btn: "Preveri",
       close: "Zapri",
-      chk_https_ok: "Odprto prek HTTPS",
+      chk_https_ok: "HTTPS: mikrofon zagotovi brskalnik (ali stran v aplikaciji)",
+      chk_http_app: "HTTP v aplikaciji Companion: aplikacija sama pošilja mikrofon",
+      chk_http_oldapp: "HTTP v aplikaciji Companion: ta različica aplikacije ne more pošiljati mikrofona – posodobite aplikacijo ali odprite Home Assistant prek https://",
+      chk_http_browser: "HTTP v brskalniku: brskalniki blokirajo mikrofon – odprite Home Assistant prek https:// ali uporabite aplikacijo Companion",
+      chk_how_app: "Tapnite slušalko za klic, znova za prekinitev",
+      chk_how_ptt: "Držite gumb za govor, spustite za poslušanje",
+      chk_how_open: "Mikrofon ostane vklopljen med pogovorom (talk_mode: open)",
       chk_mic_granted: "Mikrofon dovoljen",
       chk_mic_prompt: "Mikrofon: brskalnik bo vprašal ob prvem pogovoru",
       chk_mic_denied: "Mikrofon blokiran – dovolite ga v nastavitvah brskalnika ali aplikacije",
@@ -2524,8 +2560,11 @@
       if (this._talkApp()) add(null, t("chk_app"));
       if (this._snapOnly()) add(false, t("talk_na_nostream"));
       else {
-        const https = window.isSecureContext || app;
-        add(https, https ? t("chk_https_ok") : t("talk_na_https"));
+        const inApp = !!(this._hass && this._hass.auth && this._hass.auth.external);
+        if (window.isSecureContext) add(true, t("chk_https_ok"));
+        else if (app) add(true, t("chk_http_app"));
+        else add(false, t(inApp ? "chk_http_oldapp" : "chk_http_browser"));
+        add(null, t(app ? "chk_how_app" : this._ptt ? "chk_how_ptt" : "chk_how_open"));
         let perm = "unknown";
         if (!app) {
           try {

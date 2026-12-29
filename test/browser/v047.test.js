@@ -140,3 +140,25 @@ test('Daueraufnahme aus einem Ordner (media_folder, andere Kamera): Länge aus d
   assert.deepEqual(c.errors, []);
   await c.close();
 });
+
+/* ---------- Gegensprechen prüfen: Verbindung HTTPS / HTTP mit Companion-App / HTTP im Browser ---------- */
+const talkRows = async (opts, before) => {
+  const c = await openCard(browser, server, { config: { cameras: [{ prefix: 'garten' }], auto_live: false, show_hub: false }, hass: { states: CAM_STATES, ...opts.hass }, insecure: opts.insecure });
+  if (before) await c.run(before);
+  const rows = await c.run(async () => (await window.__card._checkTalk()).map(([ok, x]) => `${ok}|${x}`));
+  await c.close();
+  return rows;
+};
+
+test('Gegensprechen prüfen: HTTPS, HTTP mit Companion-App, alte App über HTTP und Browser über HTTP', async () => {
+  let r = await talkRows({});
+  assert.ok(r.includes('true|HTTPS: Der Browser (bzw. die Seite in der App) stellt das Mikrofon'), r.join('\n'));
+  assert.ok(r.includes('null|Knopf halten zum Sprechen, loslassen zum Zuhören'), r.join('\n'));
+  r = await talkRows({ insecure: true, hass: { appMic: true } });
+  assert.ok(r.includes('true|HTTP in der Companion-App: Die App sendet das Mikrofon selbst'), r.join('\n'));
+  assert.ok(r.includes('null|Auf den Hörer tippen zum Anrufen, nochmals tippen zum Auflegen'), r.join('\n'));
+  r = await talkRows({ insecure: true }, () => { window.__card._hass.auth.external = { config: {} }; });
+  assert.ok(r.some((x) => x.startsWith('false|HTTP in der Companion-App: Diese App-Version')), r.join('\n'));
+  r = await talkRows({ insecure: true });
+  assert.ok(r.some((x) => x.startsWith('false|HTTP im Browser: Browser sperren das Mikrofon')), r.join('\n'));
+});
