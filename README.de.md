@@ -110,6 +110,8 @@ Braucht Home Assistant 2026.11 oder neuer mit eingeschaltetem **Zwei-Wege-Audio*
 | Companion-App | **HTTP** (lokale interne URL) | ✅ neuere Apps | Die App sendet das Mikrofon selbst | Tippen zum Anrufen, nochmals tippen zum Auflegen |
 | Fully Kiosk Browser (Wandtablet) | **HTTPS** | ✅ | Der Browser in Fully – unter *Web Content Settings → Enable Microphone Access* einschalten und Fully in Android das Mikrofon erlauben | Halten zum Sprechen oder `talk_mode: open` |
 | Fully Kiosk Browser | **HTTP** | ❌ | Wie jeder Browser kein Mikrofon ohne HTTPS | – |
+| Kiosk Satellite (Wandtablet) | **HTTPS** | ✅ | Die Seite in der App – *Enable microphone access* an (Standard) und der App in Android das Mikrofon erlauben; die Wake-Word-Erkennung pausiert während des Gesprächs | Halten zum Sprechen oder `talk_mode: open` |
+| Kiosk Satellite | **HTTP** | ❌ | Wie im Browser kein Mikrofon ohne HTTPS (die App bietet den Mikrofon-Weg der Companion-App nicht) | – |
 | Unterwegs | meist HTTPS über Nabu Casa | ✅ wenn WebRTC verbindet | wie bei HTTPS | wie bei HTTPS |
 
 **Gegensprechen prüfen** am Ende der Kamera-Einstellungen zeigt, was auf dem gerade benutzten Gerät gilt: HTTPS oder HTTP mit der Companion-App, Mikrofon-Berechtigung sowie Zwei-Wege-Audio und WebRTC je Stream. Details: [Setup notes](docs/troubleshooting.md#setup-notes) (Englisch).
