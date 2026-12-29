@@ -71,7 +71,7 @@ export class ReolinkAppCardEditor extends HTMLElement {
         // Farben des Bedienpanels: dunkel (Standard), wie das Design oder eigene Farben
         { name: 'controls_style', selector: { select: { mode: 'dropdown', options: ['dark', 'theme', 'custom'].map((v) => ({ value: v, label: L[`cs_${v}`] })) } } },
         ...(this._config.controls_style === 'custom' ? [colorRow] : []),
-        { name: 'language', selector: { select: { mode: 'dropdown', options: [{ value: 'auto', label: L.auto }, { value: 'en', label: 'English' }, { value: 'de', label: 'Deutsch' }, { value: 'fr', label: 'Français' }, { value: 'hr', label: 'Hrvatski' }, { value: 'pl', label: 'Polski' }, { value: 'sl', label: 'Slovenščina' }] } } },
+        { name: 'language', selector: { select: { mode: 'dropdown', options: [{ value: 'auto', label: L.auto }, { value: 'en', label: 'English' }, { value: 'de', label: 'Deutsch' }, { value: 'fr', label: 'Français' }, { value: 'hr', label: 'Hrvatski' }, { value: 'pl', label: 'Polski' }, { value: 'ru', label: 'Русский' }, { value: 'sl', label: 'Slovenščina' }] } } },
         { type: 'grid', name: '', schema: [
           { name: 'show_camera_tabs', selector: { boolean: {} } },
           { name: 'show_live_playback', selector: { boolean: {} } },

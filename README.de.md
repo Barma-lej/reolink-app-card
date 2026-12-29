@@ -47,7 +47,7 @@ Die Standard-Kamerakarte von Home Assistant zeigt ein Bild. Diese Karte ist eine
 - **Alle Kameras auf einmal:** Rasteransicht; auf breiten Bildschirmen eine Seitenleiste mit Ereignissen und Einstellungen.
 - **Dein eigenes Bedienpanel:** eingebaute Knöpfe in beliebiger Reihenfolge, dazu dein Türöffner oder das Terrassenlicht; Farben aus deinem Design oder eigene.
 - **In einer Minute eingerichtet:** der visuelle Editor findet deine Kameras; YAML ist nicht nötig.
-- **Sechs Sprachen:** Englisch, Deutsch, Französisch, Kroatisch, Polnisch und Slowenisch.
+- **Sieben Sprachen:** Englisch, Deutsch, Französisch, Kroatisch, Polnisch, Russisch und Slowenisch.
 
 Alle Funktionen: **[docs/features.md](docs/features.md)** (Englisch)
 

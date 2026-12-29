@@ -47,7 +47,7 @@ The standard camera card of Home Assistant shows one picture. This card is a com
 - **All cameras at once:** grid view; on wide screens a sidebar with events and settings.
 - **Your own control panel:** built-in buttons in any order, plus your door opener or patio light; colours from your theme or your own.
 - **Set up in a minute:** the visual editor finds your cameras; no YAML needed.
-- **Six languages:** English, German, French, Croatian, Polish and Slovenian.
+- **Seven languages:** English, German, French, Croatian, Polish, Russian and Slovenian.
 
 All features: **[docs/features.md](docs/features.md)**
 
